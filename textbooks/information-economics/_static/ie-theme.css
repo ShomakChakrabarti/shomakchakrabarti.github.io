@@ -121,3 +121,7 @@ figcaption, .caption{font-size:.92em; color:var(--ie-muted)}
 .pretext .ptx-banner .subtitle{font-weight:300}
 .pretext .ptx-banner .byline{font-family:var(--ie-sans); color:var(--ie-muted)}
 .pretext .ptx-navbar{background:#fff; border-bottom:1px solid var(--ie-rule)}
+
+/* Sustainability lens boxes */
+.bd-article .admonition.sustainability{border-left-color:#2E7D32!important; background:#F1F8F1!important}
+.bd-article .admonition.sustainability > .admonition-title{color:#2E7D32}

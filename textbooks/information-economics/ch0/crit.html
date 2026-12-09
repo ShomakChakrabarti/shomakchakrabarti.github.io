@@ -41,9 +41,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=f9b83eea" />
-    <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=8cf9fc12" />
-    <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=735ce3e5" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=5f0ff93c" />
+    <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=6bbf379e" />
+    <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3c07919a" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -67,12 +67,14 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "ah": "\\bar a", "al": "\\underline a", "muh": "\\bar\\mu", "mul": "\\underline\\mu", "Dpi": "\\Delta_\\pi", "Dy": "\\Delta_y", "uo": "u_0", "hinv": "h", "PC": "\\text{(PC)}", "IC": "\\text{(IC)}", "FB": "\\text{FB}", "SB": "\\text{SB}", "Var": "\\operatorname{Var}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}", "mh": "\\bar\\mu", "ml": "\\underline\\mu", "Dp": "\\Delta_\\pi"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch0/crit';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
     <script src="../_static/text-width.js?v=cdcadc06"></script>
     <script src="../_static/slides.js?v=3ad947fa"></script>
-    <script src="../_static/protect.js?v=ab799764"></script>
+    <script src="../_static/protect.js?v=1baf89a1"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="How to read the results of a model" href="read.html" />
@@ -219,6 +221,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before you start</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../before-you-start.html">Before you start: why an AI summary will not teach you this</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary of key terms</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 0 · Economic models</span></p>
 <ul class="current nav bd-sidenav">
@@ -454,6 +457,11 @@
 <div class="seealso admonition">
 <p class="admonition-title">Advanced</p>
 <p><strong>Why realistic assumptions matter for policy.</strong> A model whose assumptions are false can still predict well while circumstances stay as they were. Lucas (1976) pointed out that this is not enough for evaluating a new policy: if people’s behaviour adapts to the policy, a model fitted to past behaviour will mispredict, however well it fitted. A model whose assumptions describe how people decide, rather than how they happened to behave, is the one to trust when the rules change. This is a reason to care about assumptions that Friedman’s view underrates.</p>
+</div>
+<div class="sustainability admonition">
+<p class="admonition-title">Sustainability lens · SDGs 3, 12 and 13</p>
+<p><strong>What sustainability means in this book.</strong> The usual definition, from the Brundtland Report (1987), is development that meets the needs of the present without compromising the ability of future generations to meet their own needs. It has three dimensions, environmental, social and economic, and economics has tools for all three. This book uses a version in its own language: <em>A decision is sustainable when it meets today’s needs without pushing costs onto future generations or onto the people left out of the decision.</em> The first half is about time, the subject of Chapter 1. The second half is the question the Price of Free project asks every week: who is left out?</p>
+<p><strong>What the model leaves out.</strong> The model of the cigarette tax counts only the surgeon’s own costs and benefits. Smoking also harms other people, through second-hand smoke, discarded filters and the cost of treating smoking-related illness. Models of petrol, flights or meat have the same gap. None of them is wrong for leaving these costs out: each answers the question it was built for. But none can answer a different question, <em>is the amount consumed good for society?</em>, because the assumption “nobody else is affected” decides the answer. Name that assumption, add a cost <span class="math notranslate nohighlight">\(d\)</span> per unit that falls on others, and the efficient amount is lower than the amount people choose (<a class="reference internal" href="ex.html#ex-em-sus"><span class="std std-numref">Exercise 7</span></a>). This is the most common way an economic model misses a sustainability problem, and the remedy is habit (T2): find the assumption doing the work.</p>
 </div>
 </section>
 </section>

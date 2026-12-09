@@ -103,3 +103,9 @@
 .vote-btn.chosen b { color: #fff; }
 .vote-msg { flex-basis: 100%; margin: 0.2em 0 0; min-height: 1.3em; font-size: 0.85em; color: #0E6B60; text-align: center; }
 
+
+/* tables (from \begin{tabular}); booktabs rules become borders */
+.stab{border-collapse:collapse;margin:.4em 0;font-size:.92em}
+.stab td{padding:.18em .7em;vertical-align:top}
+.stab tr.rule td{border-top:1.5px solid currentColor}
+.stab.bottom tr:last-child td{border-bottom:1.5px solid currentColor}

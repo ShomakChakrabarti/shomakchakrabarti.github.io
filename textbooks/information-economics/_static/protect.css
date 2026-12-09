@@ -62,3 +62,35 @@ input, textarea, select, [contenteditable="true"] {
     color: #2F3034;
   }
 }
+
+/* ---------- 4. Dynamic watermark (protect.js) ----------
+   Drawn above the content but transparent and click-through, so it shows in
+   screenshots without blocking anything. The static watermark is switched
+   off while the dynamic one runs. */
+.ie-wm-dyn {
+  position: fixed; inset: 0; z-index: 1500; pointer-events: none;
+  background-repeat: repeat; -webkit-user-select: none; user-select: none;
+}
+.ie-wm-on .bd-article-container, .ie-wm-on .bd-article { background-image: none; }
+
+/* ---------- 5. Pause on focus loss (protect.js) ---------- */
+.ie-paused body > *:not(.ie-veil):not(.ie-wm-dyn),
+.ie-paused :fullscreen > *:not(.ie-veil):not(.ie-wm-dyn) { filter: blur(14px); }
+.ie-veil {
+  position: fixed; inset: 0; z-index: 2500; display: flex; align-items: center; justify-content: center;
+  background: rgba(43, 10, 74, 0.35); cursor: pointer;
+}
+.ie-veil[hidden] { display: none; }
+.ie-veil-box {
+  max-width: 30rem; margin: 1rem; padding: 1.1rem 1.3rem; border-radius: 12px; background: #fff; color: #2F3034;
+  font: 1rem/1.5 var(--ie-sans, system-ui, sans-serif); box-shadow: 0 8px 30px rgba(0,0,0,0.2); text-align: left;
+}
+.ie-veil-box p { margin: 0 0 0.6rem 0; }
+.ie-veil-title { font-weight: 700; font-size: 1.15rem; color: #660099; }
+.ie-veil-off {
+  font: inherit; font-size: 0.9rem; padding: 0.3rem 0.6rem; border: 1px solid #660099; border-radius: 6px;
+  background: #fff; color: #660099; cursor: pointer;
+}
+.ie-veil-off:focus-visible { outline: 3px solid #1A7F6E; outline-offset: 2px; }
+@media print { .ie-wm-dyn, .ie-veil { display: none !important; } }
+
