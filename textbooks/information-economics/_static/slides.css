@@ -104,8 +104,28 @@
 .vote-msg { flex-basis: 100%; margin: 0.2em 0 0; min-height: 1.3em; font-size: 0.85em; color: #0E6B60; text-align: center; }
 
 
-/* tables (from \begin{tabular}); booktabs rules become borders */
-.stab{border-collapse:collapse;margin:.4em 0;font-size:.92em}
-.stab td{padding:.18em .7em;vertical-align:top}
-.stab tr.rule td{border-top:1.5px solid currentColor}
-.stab.bottom tr:last-child td{border-bottom:1.5px solid currentColor}
+/* jump buttons (\jump, \jumpback) and the skip row (\navbar) */
+.ie-deck a.jump{display:inline-block!important;width:auto!important;max-width:max-content;font-family:var(--ie-sans,system-ui,sans-serif);font-size:.78em;line-height:1.3;
+  padding:.12em .55em;margin:.15em .3em .15em 0;border:1px solid #8C2F5A;border-radius:999px;color:#8C2F5A;
+  text-decoration:none;background:#fff;white-space:nowrap}
+.ie-deck a.jump:hover,.ie-deck a.jump:focus-visible{background:#8C2F5A;color:#fff;outline:none}
+.ie-deck .navbar{font-family:var(--ie-sans,system-ui,sans-serif);font-size:.8em;color:#6D6E71;margin-top:.5em}
+
+/* Full screen inside a frame or where the browser refuses it: fill the window */
+.ie-deck.ie-max { position: fixed; inset: 0; z-index: 2147483000; margin: 0; background: #1d1d1f;
+  display: flex; flex-direction: column; justify-content: center; padding: 1rem; overflow: auto; }
+.ie-deck.ie-max .deck-stage { width: min(100%, calc((100vh - 4rem) * 1.334)); margin: 0 auto; border: 0; }
+.ie-deck.ie-max .deck-bar { justify-content: center; }
+.ie-deck.ie-max .deck-bar button { background: #2c2c2e; color: #f2f2f2; border-color: #444; }
+.ie-deck.ie-max .d-pos { color: #bbb; }
+html.ie-max-on, html.ie-max-on body { overflow: hidden; }
+/* Without JavaScript: every slide in order, with all its steps shown */
+.nojs-note { display: none; }
+html:not(.js) .nojs-note { display: block; }
+html:not(.js) .ie-deck .deck-stage { aspect-ratio: auto; overflow: visible; background: transparent; border: 0; }
+html:not(.js) .ie-deck .slide { position: relative; display: flex !important; aspect-ratio: 133.4 / 100;
+  background: #fff; border: 1px solid var(--hair); margin: 0 0 1rem; }
+html:not(.js) .ie-deck .ov-off, html:not(.js) .ie-deck [data-ov] { visibility: visible !important; }
+html:not(.js) .ie-deck .deck-bar { display: none; }
+html:not(.js) .ie-deck .overprint { display: block; }
+html:not(.js) .ie-deck .overprint > .op { margin-bottom: 0.4em; }

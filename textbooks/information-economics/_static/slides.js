@@ -10,21 +10,29 @@
      each student's notes are private to their own device. */
 (function () {
   'use strict';
+  /* Marks that scripts run. Without it (a host that blocks JavaScript) the CSS
+     lists every slide in order, so the slides can still be read by scrolling. */
+  document.documentElement.classList.add('js');
   var OVRX = /(?:^|\s)ov-(\d+)-(\d+)(?:\s|$)/;
   var COLOURS = [['#8C2F5A', 'Plum'], ['#1F4E9A', 'Blue'], ['#B03A2E', 'Red'], ['#2F3034', 'Black']];
   var HIGHLIGHT = 'rgba(232, 178, 30, 0.38)';
 
+  /* Saved in the browser where it allows it; otherwise kept in memory for this
+     visit (some hosts block browser storage), so the pen still works. */
+  var memory = {};
   function store(key, val) {
-    try {
-      if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null');
-      if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val));
-    } catch (e) { return null; }
+    if (val === undefined) {
+      try { var v = localStorage.getItem(key); if (v !== null) return JSON.parse(v); } catch (e) {}
+      return memory.hasOwnProperty(key) ? JSON.parse(memory[key]) : null;
+    }
+    if (val === null) delete memory[key]; else memory[key] = JSON.stringify(val);
+    try { if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
 
   function Deck(root, idx) {
     var self = this;
     this.root = root;
-    this.slug = (location.pathname.split('/').pop() || 'deck').replace(/\.html$/, '') + '-' + idx;
+    this.slug = root.getAttribute('data-deck') || (location.pathname.split('/').pop() || 'deck').replace(/\.html$/, '') + '-' + idx;
     this.slides = Array.prototype.slice.call(root.querySelectorAll('.slide'));
     this.k = 0; this.step = 1;
     this.pos = root.querySelector('.d-pos');
@@ -47,9 +55,25 @@
       if (!on) self.show();
     });
     root.querySelector('.d-full').addEventListener('click', function () { self.fullscreen(); });
+    // \jump{label}{text} buttons: move to the slide with that label (proof sketches, summary, appendix)
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a.jump') : null;
+      if (!a || !root.contains(a)) return;
+      e.preventDefault();
+      var t = a.getAttribute('data-goto');
+      for (var i = 0; i < self.slides.length; i++) {
+        if (self.slides[i].getAttribute('data-label') === t) {
+          if (root.classList.contains('all-steps')) { self.slides[i].scrollIntoView({ block: 'start' }); }
+          else { self.go(i, 1); }
+          try { root.focus({ preventScroll: true }); } catch (err) { root.focus(); }
+          return;
+        }
+      }
+    });
     this.buildInk();
     document.addEventListener('keydown', function (e) { self.key(e); });
     document.addEventListener('fullscreenchange', function () { self.redraw(); });
+    document.addEventListener('webkitfullscreenchange', function () { self.redraw(); });
     window.addEventListener('resize', function () { self.redraw(); });
     this.show();
     if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
@@ -58,8 +82,24 @@
   }
 
   Deck.prototype.active = function () {
-    return document.fullscreenElement === this.root || this.root.contains(document.activeElement);
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs === this.root || this.root.classList.contains('ie-max') || this.root.contains(document.activeElement)) return true;
+    if (fs || document.querySelector('.ie-deck.ie-max')) return false;
+    /* Nothing has focus (for example the page was just opened): the arrow keys
+       move the deck that is most visible on screen. */
+    var a = document.activeElement;
+    if (a && a !== document.body && a !== document.documentElement) return false;
+    return mostVisible() === this;
   };
+  function mostVisible() {
+    var best = null, bestH = 0, vh = window.innerHeight || 800;
+    document.querySelectorAll('.ie-deck').forEach(function (d) {
+      if (!d._deck || !d.offsetParent) return;
+      var r = d.getBoundingClientRect(), h = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (h > bestH) { bestH = h; best = d._deck; }
+    });
+    return best;
+  }
   Deck.prototype.key = function (e) {
     if (!this.active() || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
@@ -73,7 +113,11 @@
     else if (k === 'p' || k === 'P') { this.setTool('pen'); }
     else if (k === 'h' || k === 'H') { this.setTool('hl'); }
     else if (k === 'e' || k === 'E') { this.setTool('erase'); }
-    else if (k === 'Escape') { if (this.tool) { this.setTool(null); } else return; }
+    else if (k === 'Escape') {
+      if (this.tool) { this.setTool(null); }
+      else if (this.root.classList.contains('ie-max')) { this.maximise(false); }
+      else return;
+    }
     else return;
     e.preventDefault();
   };
@@ -111,9 +155,29 @@
     store('ie-slide-pos:' + this.slug, { k: this.k });
     this.redraw();
   };
+  /* Full screen: the browser's full-screen mode where it is allowed; otherwise
+     (for example inside a frame) the deck fills the browser window instead. */
   Deck.prototype.fullscreen = function () {
-    if (document.fullscreenElement) { document.exitFullscreen(); }
-    else if (this.root.requestFullscreen) { this.root.requestFullscreen(); this.root.focus(); }
+    var self = this, r = this.root;
+    if (r.classList.contains('ie-max')) { this.maximise(false); return; }
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+      return;
+    }
+    var req = r.requestFullscreen || r.webkitRequestFullscreen;
+    var enabled = document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
+    if (!req || !enabled) { this.maximise(true); return; }
+    try {
+      var p = req.call(r);
+      if (p && p.then) p.then(null, function () { self.maximise(true); });
+    } catch (e) { this.maximise(true); return; }
+    try { r.focus({ preventScroll: true }); } catch (e) { r.focus(); }
+  };
+  Deck.prototype.maximise = function (on) {
+    this.root.classList.toggle('ie-max', on);
+    document.documentElement.classList.toggle('ie-max-on', on);
+    try { this.root.focus({ preventScroll: true }); } catch (e) { this.root.focus(); }
+    this.redraw();
   };
 
   /* ---------------- annotation ---------------- */
@@ -203,8 +267,13 @@
   };
 
   function init() {
-    document.querySelectorAll('.ie-deck').forEach(function (d, i) { if (!d._deck) d._deck = new Deck(d, i); });
-    initVotes();
+    /* each deck is set up on its own, so a problem in one cannot stop the others */
+    document.querySelectorAll('.ie-deck').forEach(function (d, i) {
+      if (d._deck) return;
+      try { d._deck = new Deck(d, i); }
+      catch (e) { if (window.console) console.error('Slides: deck ' + i + ' could not start', e); }
+    });
+    try { initVotes(); } catch (e) {}
   }
   /* ---------------- class votes ----------------
      \vote{id}{A}{B} in a deck becomes two buttons. A student's choice is kept
