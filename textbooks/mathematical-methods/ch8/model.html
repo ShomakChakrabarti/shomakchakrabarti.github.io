@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.8. Choosing the mathematical structure: a modeller’s guide &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch8/model';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.9. Exercises" href="ex.html" />
+    <link rel="prev" title="8.7. Weak convergence of probability measures" href="wconv.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">8. Why topology, and general topology</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Choosing the mathematical structure: a modeller’s guide</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#six-questions-to-ask-of-any-model">8.8.1. Six questions to ask of any model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recognising-the-needed-tool-from-the-shape-of-the-problem">8.8.2. Recognising the needed tool from the shape of the problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cases">8.8.3. Cases</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="choosing-the-mathematical-structure-a-modellers-guide">
+<span id="sec-gt-model"></span><h1><span class="section-number">8.8. </span>Choosing the mathematical structure: a modeller’s guide<a class="headerlink" href="#choosing-the-mathematical-structure-a-modellers-guide" title="Link to this heading">#</a></h1>
+<p>Students meet the theorems of this chapter as finished products. Researchers meet them the other way round: they have an economic question, a half-built model, and a proof that does not quite go through. The skill that matters is knowing <em>which</em> mathematical structure the model needs, and recognising when a technical difficulty is really an economic assumption in disguise. This section collects the questions to ask, in the order in which they usually arise, and illustrates them with cases from the literature.</p>
+<section id="six-questions-to-ask-of-any-model">
+<h2><span class="section-number">8.8.1. </span>Six questions to ask of any model<a class="headerlink" href="#six-questions-to-ask-of-any-model" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>What is the object being chosen or predicted, and where does it live?</strong> A bundle lives in <span class="math notranslate nohighlight">\(\R^n_+\)</span>; a consumption path in a sequence or function space; a mixed strategy in a simplex or in <span class="math notranslate nohighlight">\(\mathcal P(S)\)</span>; a contract in a space of functions of output; a belief in <span class="math notranslate nohighlight">\(\mathcal P(\Theta)\)</span>; an equilibrium is a fixed point in a product of these. Write the space down explicitly. Many confusions in seminars are disagreements about the space, not about the argument.</p></li>
+<li><p><strong>What does “close” mean for this object, economically?</strong> Before choosing a norm or a topology, ask what perturbations the economics regards as small. A small change in consumption at every date (sup norm)? A small change in present value (a discounted norm)? A change that only affects the far future (a myopic topology)? Agreement of beliefs up to some finite order (product topology on hierarchies) or similarity of strategic behaviour (the strategic topology)? The answer fixes the topology, and the topology fixes which theorems are available.</p></li>
+<li><p><strong>Does the question require existence, uniqueness, continuity, computation or convergence?</strong> Existence calls for compactness and (semi)continuity, or for a fixed-point theorem. Uniqueness calls for strict concavity, a contraction or a dominance argument. Comparative statics call for Berge (continuity) or Topkis (monotonicity). Computation calls for a contraction with a known modulus. Convergence of estimators or learning calls for a notion of convergence of random objects (<a class="reference internal" href="../ch10/index.html#ch-mp"><span class="std std-ref">Measure, probability and information</span></a>).</p></li>
+<li><p><strong>Is the structure that a theorem needs present, and if not, which economic assumption would supply it?</strong> Compactness is often supplied by bounded resources, bounded transfers, limited liability or finitely many types. Convexity is supplied by mixing (mixed strategies, lotteries, a continuum of agents), by divisibility, or by concave payoffs. Continuity is supplied by noise (smoothing), tie-breaking rules, or absolutely continuous information. Monotonicity is supplied by complementarities. Each of these is an economic assumption, and it should be defended as such.</p></li>
+<li><p><strong>What happens at the boundary?</strong> Zero prices, zero income, degenerate beliefs, corner solutions and the infinite horizon are where hemicontinuity, compactness and Inada conditions bite. Check the boundary first; most failures of existence happen there.</p></li>
+<li><p><strong>Which conclusions survive if the structure is weakened?</strong> Distinguish results that are robust (they hold on an open set of models, or under any reasonable topology) from results that are knife-edge (they depend on a particular metric, a particular tie-breaking rule, or common knowledge of an exact parameter). The former are findings; the latter are warnings.</p></li>
+</ol>
+</section>
+<section id="recognising-the-needed-tool-from-the-shape-of-the-problem">
+<h2><span class="section-number">8.8.2. </span>Recognising the needed tool from the shape of the problem<a class="headerlink" href="#recognising-the-needed-tool-from-the-shape-of-the-problem" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>If the problem looks like …</p></th>
+<th class="head"><p>reach for …</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>maximise a continuous objective over a closed, bounded set in <span class="math notranslate nohighlight">\(\R^n\)</span></p></td>
+<td><p>Weierstrass (<a class="reference internal" href="../ch4/compact.html#thm-fs-weier">Theorem 4.6</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>how does the optimum move with parameters?</p></td>
+<td><p>Berge (<a class="reference internal" href="../ch4/corr.html#thm-fs-berge">Theorem 4.9</a>); Topkis if there are complementarities</p></td>
+</tr>
+<tr class="row-even"><td><p>a value function defined by its own recursion</p></td>
+<td><p>Blackwell and Banach (<a class="reference internal" href="../ch7/dp.html#thm-fs-bellman">Theorem 7.4</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>each agent best-responds; best responses are increasing in others’ actions</p></td>
+<td><p>Tarski (<a class="reference internal" href="fixed.html#thm-gt-tarski">Theorem 8.4</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p>each agent best-responds; best responses are convex sets</p></td>
+<td><p>Kakutani (<a class="reference internal" href="fixed.html#thm-gt-kakutani">Theorem 8.6</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>prices adjust to clear markets</p></td>
+<td><p>excess demand and Kakutani (<a class="reference internal" href="fixed.html#thm-gt-walras">Theorem 8.8</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p>the choice variable is a function or a path</p></td>
+<td><p>weak topologies and the direct method (<a class="reference internal" href="weak.html#thm-gt-direct">Theorem 8.14</a>); <a class="reference internal" href="../ch9/index.html#ch-op"><span class="std std-ref">Optimisation in function spaces</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>the choice variable is a probability distribution</p></td>
+<td><p>weak<span class="math notranslate nohighlight">\(^*\)</span> compactness of <span class="math notranslate nohighlight">\(\mathcal P(S)\)</span> (<a class="reference internal" href="wconv.html#thm-gt-prok">Theorem 8.18</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p>payoffs jump (auctions, price competition)</p></td>
+<td><p>semicontinuity, tie-breaking, Reny’s better-reply security</p></td>
+</tr>
+<tr class="row-odd"><td><p>“for almost all economies” or “robust to small perturbations”</p></td>
+<td><p>open dense or residual sets (<a class="reference internal" href="why.html#sec-gt-why"><span class="std std-ref">Why topology, and why more than metrics</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cases">
+<h2><span class="section-number">8.8.3. </span>Cases<a class="headerlink" href="#cases" title="Link to this heading">#</a></h2>
+<p><strong>Case 1: an optimal contract that does not exist.</strong> Mirrlees (1975) showed that in a moral hazard problem with normally distributed output and unbounded punishments, the principal can approach the first-best profit arbitrarily closely but never attain it: a large penalty imposed after very low outputs, which are much more likely under shirking, deters shirking at vanishing risk cost. In the language of this chapter the supremum exists (completeness) but is not attained, because the contract space is not compact and the objective’s supremum is approached by an escaping sequence of contracts. The modelling responses are each an economic assumption: limited liability (a lower bound on wages restores compactness), bounded likelihood ratios (the monotone likelihood ratio property with bounded support), or restricting attention to linear contracts (Holmström and Milgrom 1987, who justify linearity by a dynamic model). Which response is appropriate depends on the application, not on the mathematics.</p>
+<p><strong>Case 2: pure-strategy equilibrium without quasiconcavity.</strong> A model of entry with fixed costs has non-convex best responses, so Kakutani does not apply and pure equilibria may fail to exist. Two routes are available. Mixing restores convexity at the cost of interpretation (what does it mean for a firm to randomise entry?). Complementarities restore existence without convexity: if payoffs have increasing differences (entry by others raises my return to investing in a shared technology), Tarski applies. The choice between the routes is an empirical claim about the industry.</p>
+<p><strong>Case 3: equilibrium with infinitely many dates.</strong> An overlapping generations economy has infinitely many dates and agents. The commodity space is <span class="math notranslate nohighlight">\(\ell^\infty\)</span>, the sup-norm topology makes prices potentially pathological, and the first welfare theorem can fail (Samuelson’s consumption-loan model, where money has value and competitive equilibria without money are inefficient). The failure is traced to a topological fact: the economy’s aggregate endowment has infinite value at the equilibrium prices, so the accounting step of <a class="reference internal" href="../ch1/tech.html#thm-lp-fwt">Theorem 1.3</a> (summing budgets) is invalid. The choice of commodity space and topology is therefore a choice about whether the model admits bubbles and dynamic inefficiency.</p>
+<p><strong>Case 4: robustness of predictions in games of incomplete information.</strong> Rubinstein’s email game shows that equilibrium predictions can change discontinuously when common knowledge is replaced by “almost common knowledge” in the product topology on beliefs. A researcher who wants predictions that survive small misspecification of higher-order beliefs must either use a finer topology (the strategic topology) or focus on solution concepts that are continuous in the product topology (rationalisability with a global-games structure, where noise in private signals selects a unique equilibrium; Carlsson and van Damme 1993; Morris and Shin 1998). <a class="reference internal" href="../ch10/index.html#ch-mp"><span class="std std-ref">Measure, probability and information</span></a> develops the probability theory these arguments need.</p>
+<p><strong>Case 5: an estimator whose limit is not normal.</strong> A researcher testing for a unit root finds that the <span class="math notranslate nohighlight">\(t\)</span>-statistic does not have its usual normal limit. The reason is that the relevant random objects (scaled partial sums) converge not in <span class="math notranslate nohighlight">\(\R\)</span> but in a space of functions, to Brownian motion, and the statistic is a continuous functional of the whole path. The tools are weak convergence in a function space and the continuous mapping theorem (<a class="reference internal" href="wconv.html#sec-gt-wconv"><span class="std std-ref">Weak convergence of probability measures</span></a>). Recognising that the object lives in an infinite-dimensional space is the step that unlocks the analysis.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common mistake</p>
+<p>Two habits cause most technical errors in student papers. The first is assuming compactness without saying where it comes from (“assume strategy sets are compact” when they are <span class="math notranslate nohighlight">\(\R_+\)</span> and nothing bounds them). The second is proving continuity in one topology and using it in another (for example, proving continuity of a value function in the sup norm and then taking limits of strategies that converge only pointwise). State the space, the topology and the source of every compactness or continuity property, and most of these errors disappear.</p>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch8"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="wconv.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">8.7. </span>Weak convergence of probability measures</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ex.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">8.9. </span>Exercises</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#six-questions-to-ask-of-any-model">8.8.1. Six questions to ask of any model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recognising-the-needed-tool-from-the-shape-of-the-problem">8.8.2. Recognising the needed tool from the shape of the problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cases">8.8.3. Cases</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

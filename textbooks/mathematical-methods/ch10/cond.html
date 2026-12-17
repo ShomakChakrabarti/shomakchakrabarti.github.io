@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>10.5. Information, conditioning and Bayes’ rule &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch10/cond';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="10.6. Modes of convergence and the laws of large numbers" href="limits.html" />
+    <link rel="prev" title="10.4. Integration and the convergence theorems" href="int.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. Why topology, and general topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">10. Measure, probability and information</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Information, conditioning and Bayes’ rule</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conditional-expectation">10.5.1. Conditional expectation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#densities-likelihood-ratios-and-bayes-rule">10.5.2. Densities, likelihood ratios and Bayes’ rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-information">10.5.3. Comparing information</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="information-conditioning-and-bayes-rule">
+<span id="sec-mp-cond"></span><h1><span class="section-number">10.5. </span>Information, conditioning and Bayes’ rule<a class="headerlink" href="#information-conditioning-and-bayes-rule" title="Link to this heading">#</a></h1>
+<section id="conditional-expectation">
+<h2><span class="section-number">10.5.1. </span>Conditional expectation<a class="headerlink" href="#conditional-expectation" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="def-mp-condexp">
+<p class="admonition-title"><span class="caption-number">Definition 10.3 </span> (Conditional expectation)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be integrable on <span class="math notranslate nohighlight">\((\Omega,\mathcal F,\Prob)\)</span> and <span class="math notranslate nohighlight">\(\mathcal G\subseteq\mathcal F\)</span> a sub-<span class="math notranslate nohighlight">\(\sigma\)</span>-algebra. A <em>conditional expectation</em> <span class="math notranslate nohighlight">\(\E[X\mid\mathcal G]\)</span> is a <span class="math notranslate nohighlight">\(\mathcal G\)</span>-measurable random variable <span class="math notranslate nohighlight">\(Y\)</span> with <span class="math notranslate nohighlight">\(\E[Y\mathbf 1_G]=\E[X\mathbf 1_G]\)</span> for every <span class="math notranslate nohighlight">\(G\in\mathcal G\)</span>. It exists and is unique up to a.s. equality. The conditional probability of <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(\Prob(A\mid\mathcal G)=\E[\mathbf 1_A\mid\mathcal G]\)</span>.</p>
+</section>
+</div><p>The definition says: <span class="math notranslate nohighlight">\(Y\)</span> uses only the information in <span class="math notranslate nohighlight">\(\mathcal G\)</span>, and on every event the agent can verify, <span class="math notranslate nohighlight">\(Y\)</span> has the same average as <span class="math notranslate nohighlight">\(X\)</span>. In a finite model with partition <span class="math notranslate nohighlight">\(\Pi\)</span>, <span class="math notranslate nohighlight">\(\E[X\mid\sigma(\Pi)]\)</span> is the function that equals <span class="math notranslate nohighlight">\(\E[X\mathbf 1_C]/\Prob(C)\)</span> on each cell <span class="math notranslate nohighlight">\(C\)</span> of positive probability: the elementary conditional expectation, cell by cell. The general definition is the only one that extends to continuous signals.</p>
+<div class="proof theorem admonition" id="thm-mp-condprops">
+<p class="admonition-title"><span class="caption-number">Theorem 10.6 </span> (Existence and properties)</p>
+<section class="theorem-content" id="proof-content">
+<p>Conditional expectations exist. For integrable <span class="math notranslate nohighlight">\(X,Z\)</span> and <span class="math notranslate nohighlight">\(\mathcal H\subseteq\mathcal G\)</span>: (a) linearity and monotonicity; (b) <span class="math notranslate nohighlight">\(\E[\E[X\mid\mathcal G]]=\E X\)</span>; (c) the <em>tower property</em> <span class="math notranslate nohighlight">\(\E[\E[X\mid\mathcal G]\mid\mathcal H]=\E[X\mid\mathcal H]\)</span>; (d) <em>taking out what is known</em>: if <span class="math notranslate nohighlight">\(Z\)</span> is <span class="math notranslate nohighlight">\(\mathcal G\)</span>-measurable and <span class="math notranslate nohighlight">\(ZX\)</span> integrable, <span class="math notranslate nohighlight">\(\E[ZX\mid\mathcal G]=Z\,\E[X\mid\mathcal G]\)</span>; (e) if <span class="math notranslate nohighlight">\(X\)</span> is independent of <span class="math notranslate nohighlight">\(\mathcal G\)</span>, <span class="math notranslate nohighlight">\(\E[X\mid\mathcal G]=\E X\)</span>; (f) for square-integrable <span class="math notranslate nohighlight">\(X\)</span>, <span class="math notranslate nohighlight">\(\E[X\mid\mathcal G]\)</span> is the orthogonal projection of <span class="math notranslate nohighlight">\(X\)</span> onto <span class="math notranslate nohighlight">\(L^2(\Omega,\mathcal G,\Prob)\)</span> and minimises <span class="math notranslate nohighlight">\(\E[(X-Y)^2]\)</span> over <span class="math notranslate nohighlight">\(\mathcal G\)</span>-measurable <span class="math notranslate nohighlight">\(Y\)</span>; (g) Jensen: for convex <span class="math notranslate nohighlight">\(\phi\)</span>, <span class="math notranslate nohighlight">\(\phi(\E[X\mid\mathcal G])\le\E[\phi(X)\mid\mathcal G]\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-mp-condprops">Theorem 10.6</a>)</p>
+<p>Existence has two classical proofs. The <em>geometric</em> proof (M4) takes <span class="math notranslate nohighlight">\(X\in L^2\)</span>, projects onto the closed subspace of <span class="math notranslate nohighlight">\(\mathcal G\)</span>-measurable square-integrable variables (<a class="reference internal" href="../ch9/deriv.html#thm-op-proj">Theorem 9.4</a>), checks the defining property by testing orthogonality against indicators, and extends to <span class="math notranslate nohighlight">\(L^1\)</span> by truncation and monotone convergence. The <em>measure-theoretic</em> proof applies the Radon–Nikodym theorem to the measure <span class="math notranslate nohighlight">\(G\mapsto\E[X\mathbf 1_G]\)</span> on <span class="math notranslate nohighlight">\(\mathcal G\)</span>. The geometric proof explains the interpretation (best predictor); the Radon–Nikodym proof explains Bayes’ rule.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-mp-condprops">Theorem 10.6</a></p>
+<p><strong>Step 1: existence in <span class="math notranslate nohighlight">\(L^2\)</span> (M4).</strong> Let <span class="math notranslate nohighlight">\(M=L^2(\Omega,\mathcal G,\Prob)\)</span>, a closed subspace of <span class="math notranslate nohighlight">\(L^2(\Omega,\mathcal F,\Prob)\)</span>, and <span class="math notranslate nohighlight">\(Y\)</span> the projection of <span class="math notranslate nohighlight">\(X\)</span> onto <span class="math notranslate nohighlight">\(M\)</span>. Orthogonality gives <span class="math notranslate nohighlight">\(\E[(X-Y)Z]=0\)</span> for all <span class="math notranslate nohighlight">\(Z\in M\)</span>; taking <span class="math notranslate nohighlight">\(Z=\mathbf 1_G\)</span> gives the defining property, and (f) holds by construction.</p>
+<p><strong>Step 2: the properties.</strong> (b) is the defining property with <span class="math notranslate nohighlight">\(G=\Omega\)</span>. For (c), <span class="math notranslate nohighlight">\(\E[X\mid\mathcal H]\)</span> is <span class="math notranslate nohighlight">\(\mathcal H\)</span>-measurable and, for <span class="math notranslate nohighlight">\(H\in\mathcal H\subseteq\mathcal G\)</span>, <span class="math notranslate nohighlight">\(\E[\E[X\mid\mathcal G]\mathbf 1_H]=\E[X\mathbf 1_H]\)</span>, so it satisfies the defining property of <span class="math notranslate nohighlight">\(\E[\E[X\mid\mathcal G]\mid\mathcal H]\)</span>. For (d), check indicators <span class="math notranslate nohighlight">\(Z=\mathbf 1_{G'}\)</span> first (<span class="math notranslate nohighlight">\(\mathbf 1_{G'}\mathbf 1_G=\mathbf 1_{G'\cap G}\)</span>), then simple <span class="math notranslate nohighlight">\(Z\)</span>, then limits (M2).</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Every property is proved the same way: exhibit a candidate that is measurable with respect to the right <span class="math notranslate nohighlight">\(\sigma\)</span>-algebra and verify the defining averages. Uniqueness does the rest.</p>
+</div>
+</div>
+<p>The tower property is the mathematical form of a basic fact of rational learning: <em>what you expect today about what you will believe tomorrow is what you believe today</em>. It is why beliefs are martingales (<a class="reference internal" href="mart.html#sec-mp-mart"><span class="std std-ref">Martingales and learning</span></a>), why you cannot expect to change your mind in a predictable direction, and why the splitting lemma of Bayesian persuasion holds (<a class="reference internal" href="games.html#sec-mp-games"><span class="std std-ref">Games of incomplete information</span></a>).</p>
+</section>
+<section id="densities-likelihood-ratios-and-bayes-rule">
+<h2><span class="section-number">10.5.2. </span>Densities, likelihood ratios and Bayes’ rule<a class="headerlink" href="#densities-likelihood-ratios-and-bayes-rule" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-mp-rn">
+<p class="admonition-title"><span class="caption-number">Theorem 10.7 </span> (Radon–Nikodym)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\mu,\nu\)</span> be <span class="math notranslate nohighlight">\(\sigma\)</span>-finite measures on <span class="math notranslate nohighlight">\((\Omega,\mathcal F)\)</span> with <span class="math notranslate nohighlight">\(\nu\)</span> <em>absolutely continuous</em> with respect to <span class="math notranslate nohighlight">\(\mu\)</span> (<span class="math notranslate nohighlight">\(\mu(A)=0\Rightarrow\nu(A)=0\)</span>, written <span class="math notranslate nohighlight">\(\nu\ll\mu\)</span>). Then there is a measurable <span class="math notranslate nohighlight">\(f\ge0\)</span>, unique <span class="math notranslate nohighlight">\(\mu\)</span>-a.e., with <span class="math notranslate nohighlight">\(\nu(A)=\int_Af\,d\mu\)</span> for all <span class="math notranslate nohighlight">\(A\)</span>. We write <span class="math notranslate nohighlight">\(f=d\nu/d\mu\)</span>.</p>
+</section>
+</div><p>A density is a Radon–Nikodym derivative with respect to Lebesgue measure; a probability mass function is one with respect to counting measure; a <em>likelihood ratio</em> is one between two probability measures. Absolute continuity is an economically meaningful condition: <span class="math notranslate nohighlight">\(\nu\ll\mu\)</span> means that anything impossible under <span class="math notranslate nohighlight">\(\mu\)</span> is impossible under <span class="math notranslate nohighlight">\(\nu\)</span>, so an agent with prior <span class="math notranslate nohighlight">\(\mu\)</span> is never completely surprised by data generated by <span class="math notranslate nohighlight">\(\nu\)</span>.</p>
+<div class="proof proposition admonition" id="prop-mp-bayes">
+<p class="admonition-title"><span class="caption-number">Proposition 10.2 </span> (Bayes’ rule as a change of measure)</p>
+<section class="proposition-content" id="proof-content">
+<p>Let the state <span class="math notranslate nohighlight">\(\theta\)</span> have prior <span class="math notranslate nohighlight">\(\pi\)</span> on <span class="math notranslate nohighlight">\(\Theta\)</span> and the signal <span class="math notranslate nohighlight">\(s\)</span> have law <span class="math notranslate nohighlight">\(P_\theta\)</span> given <span class="math notranslate nohighlight">\(\theta\)</span>, with <span class="math notranslate nohighlight">\(P_\theta\ll Q\)</span> for a common <span class="math notranslate nohighlight">\(Q\)</span> and density <span class="math notranslate nohighlight">\(\ell(s\mid\theta)=dP_\theta/dQ\)</span>. Then the posterior given <span class="math notranslate nohighlight">\(s\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+\pi(d\theta\mid s)=\frac{\ell(s\mid\theta)\,\pi(d\theta)}{\int_\Theta\ell(s\mid\theta')\,\pi(d\theta')},
+\]</div>
+<p>for <span class="math notranslate nohighlight">\(Q\)</span>-almost every <span class="math notranslate nohighlight">\(s\)</span> with positive denominator. With two states, the posterior odds are the prior odds times the likelihood ratio: <span class="math notranslate nohighlight">\(\frac{p(s)}{1-p(s)}=\frac{p}{1-p}\cdot\frac{\ell(s\mid1)}{\ell(s\mid0)}\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-mp-bayes">Proposition 10.2</a></p>
+<p><strong>Verify the defining property.</strong> The candidate is measurable in <span class="math notranslate nohighlight">\(s\)</span>. For a measurable set of signals <span class="math notranslate nohighlight">\(B\)</span> and of states <span class="math notranslate nohighlight">\(A\)</span>, Fubini gives <span class="math notranslate nohighlight">\(\int_B\big[\int_A\ell(s\mid\theta)\pi(d\theta)\big]Q(ds)=\int_AP_\theta(B)\pi(d\theta)=\Prob(\theta\in A,\ s\in B)\)</span>, which is exactly the statement that the candidate integrates to the joint probability over every signal event: the defining property of <span class="math notranslate nohighlight">\(\Prob(\theta\in A\mid s)\)</span>.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common mistake</p>
+<p><em>The Borel–Kolmogorov paradox.</em> Let a point be uniform on the sphere, and condition on its lying on a given great circle, a probability-zero event. Parametrise the circle as a meridian (fix longitude, condition on the longitude <span class="math notranslate nohighlight">\(\sigma\)</span>-algebra) and the conditional distribution of latitude is proportional to <span class="math notranslate nohighlight">\(\cos(\text{latitude})\)</span>: concentrated near the equator. Parametrise the same circle as the equator (condition on the latitude <span class="math notranslate nohighlight">\(\sigma\)</span>-algebra) and the conditional distribution is uniform. Conditioning on a single null event is not defined; only conditioning on a <span class="math notranslate nohighlight">\(\sigma\)</span>-algebra is, and different <span class="math notranslate nohighlight">\(\sigma\)</span>-algebras containing the same null event give different answers. In games this is why beliefs at information sets reached with probability zero are not pinned down by Bayes’ rule, why perfect Bayesian equilibrium must specify them separately, and why refinements (sequential equilibrium, the intuitive criterion, divinity) impose restrictions on them through limits of perturbed strategies: a particular way of approaching the null event.</p>
+</div>
+</section>
+<section id="comparing-information">
+<h2><span class="section-number">10.5.3. </span>Comparing information<a class="headerlink" href="#comparing-information" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-mp-blackwell">
+<p class="admonition-title"><span class="caption-number">Theorem 10.8 </span> (Blackwell 1953)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let experiments <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> give signals about a finite state <span class="math notranslate nohighlight">\(\theta\)</span>. The following are equivalent: (a) every decision maker, whatever her prior and payoff function, weakly prefers to observe <span class="math notranslate nohighlight">\(E\)</span>; (b) <span class="math notranslate nohighlight">\(F\)</span> is a <em>garbling</em> of <span class="math notranslate nohighlight">\(E\)</span>: <span class="math notranslate nohighlight">\(F\)</span>’s signal can be generated from <span class="math notranslate nohighlight">\(E\)</span>’s signal by an additional randomisation that does not depend on <span class="math notranslate nohighlight">\(\theta\)</span>; (c) for every prior, the distribution of posteriors under <span class="math notranslate nohighlight">\(E\)</span> is a mean-preserving spread of the distribution of posteriors under <span class="math notranslate nohighlight">\(F\)</span>.</p>
+</section>
+</div><p>Blackwell’s theorem is the foundation of the economics of information: “more informative” is a partial order, it coincides with “more valuable for every decision problem”, and it is characterised by the dispersion of posteriors. Condition (c) is a statement about martingales: the posteriors under <span class="math notranslate nohighlight">\(F\)</span> are a conditional expectation of the posteriors under <span class="math notranslate nohighlight">\(E\)</span>. Many pairs of experiments are not ranked; comparing them requires specifying the decision problem, which is the starting point of information design (<a class="reference internal" href="games.html#sec-mp-games"><span class="std std-ref">Games of incomplete information</span></a>) and of rational inattention.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch10"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="int.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">10.4. </span>Integration and the convergence theorems</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="limits.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">10.6. </span>Modes of convergence and the laws of large numbers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conditional-expectation">10.5.1. Conditional expectation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#densities-likelihood-ratios-and-bayes-rule">10.5.2. Densities, likelihood ratios and Bayes’ rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-information">10.5.3. Comparing information</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

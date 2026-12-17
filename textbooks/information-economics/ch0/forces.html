@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Economic forces, and how a model isolates them &#8212; Information Economics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=f9b83eea" />
+    <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
+    <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3c07919a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "ah": "\\bar a", "al": "\\underline a", "muh": "\\bar\\mu", "mul": "\\underline\\mu", "Dpi": "\\Delta_\\pi", "Dy": "\\Delta_y", "uo": "u_0", "hinv": "h", "PC": "\\text{(PC)}", "IC": "\\text{(IC)}", "FB": "\\text{FB}", "SB": "\\text{SB}", "Var": "\\operatorname{Var}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}", "mh": "\\bar\\mu", "ml": "\\underline\\mu", "Dp": "\\Delta_\\pi"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch0/forces';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/slides.js?v=e6a28245"></script>
+    <script src="../_static/protect.js?v=1baf89a1"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Simplicity, realism and competing models" href="tradeoff.html" />
+    <link rel="prev" title="How the models in this book are built" href="build.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Information Economics</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before you start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../before-you-start.html">Before you start: why an AI summary will not teach you this</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary of key terms</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 0 · Economic models</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part-models.html">Introduction to economic models</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Economic models: what they are and how to judge them</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="what.html">What a model is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build.html">How the models in this book are built</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Economic forces, and how a model isolates them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tradeoff.html">Simplicity, realism and competing models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crit.html">Testing and criticising a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="read.html">How to read the results of a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part I · Choice over time</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part0-time.html">Introduction to choice over time</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Factor markets: saving, investment and the future</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model.html">1.2. The two-period model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/saving.html">1.3. The best plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rate.html">1.4. A change in the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/npv.html">1.5. From households to firms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/forces.html">1.6. The forces that shape saving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/unc.html">1.7. What the model assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/gen.html">1.8. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.9. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/errata.html">1.10. Corrections relative to the lecture slides</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1b/index.html">2. Firms and investment: net present value and the cost of capital</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/firm.html">2.2. What a firm should maximise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/npv.html">2.3. Present value and the net present value rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/capital.html">2.4. How much capital should a firm hold?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/invest.html">2.5. Investment over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/market.html">2.6. Investment, saving and the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/finance.html">2.7. How a firm is financed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/unc.html">2.8. What the chapter assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/gen.html">2.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/ex.html">2.10. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/errata.html">2.11. Corrections relative to the lecture slides</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part II · Choice under uncertainty</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part1-uncertainty.html">Introduction to choice under uncertainty</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">3. Choice under uncertainty</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/model.html">3.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eu.html">3.3. Expected utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/risk.html">3.4. Attitudes towards risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ins.html">3.5. The demand for insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/forces.html">3.6. The forces behind risk aversion and insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/cases.html">3.7. The theory meets the data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/gen.html">3.8. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">3.9. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/errata.html">3.10. Corrections relative to the lecture slides</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part III · Asymmetric information</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part2-asymmetric.html">Introduction to asymmetric information</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">4. Hidden actions: moral hazard</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/model.html">4.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/fb.html">4.3. The first best: contractible actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/sb.html">4.4. The second best: hidden actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/welfare.html">4.5. Welfare and the cost of hidden action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/forces.html">4.6. The forces that shape the contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/cases.html">4.7. The model meets the data: two cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/gen.html">4.8. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/approach.html">4.9. How to approach a new contract problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">4.10. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/errata.html">4.11. Corrections relative to the lecture slides</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">5. Hidden information: adverse selection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/model.html">5.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/bench.html">5.3. Benchmarks: symmetric information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/asym.html">5.4. Asymmetric information: the market for lemons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/remedies.html">5.5. Remedies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/welfare.html">5.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/forces.html">5.7. The forces behind adverse selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cases.html">5.8. The model meets the data: two cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/gen.html">5.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">5.10. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/errata.html">5.11. Corrections relative to the lecture slides</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">6. Hidden information: signalling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/model.html">6.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/bench.html">6.3. Benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/sep.html">6.4. Separating equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/pool.html">6.5. Pooling equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/welfare.html">6.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/forces.html">6.7. The forces behind signalling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/cases.html">6.8. The model meets the data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/gen.html">6.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">6.10. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/errata.html">6.11. Corrections relative to the lecture slides</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture slides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../slides-on-canvas.html">Lecture slides</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Economic forces, and how a model isolates them</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-we-mean-by-an-economic-force">What we mean by an economic force</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-an-optimum-to-a-prediction">From an optimum to a prediction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-others-respond-equilibrium">When others respond: equilibrium</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="economic-forces-and-how-a-model-isolates-them">
+<span id="sec-em-forces"></span><h1>Economic forces, and how a model isolates them<a class="headerlink" href="#economic-forces-and-how-a-model-isolates-them" title="Link to this heading">#</a></h1>
+<section id="what-we-mean-by-an-economic-force">
+<h2>What we mean by an economic force<a class="headerlink" href="#what-we-mean-by-an-economic-force" title="Link to this heading">#</a></h2>
+<p>Throughout this book we speak of the <em>economic forces</em> at work in a model. By an economic force we mean a reason, rooted in what some person wants, knows or can do, why a quantity changes when circumstances change. A force is not a correlation in the data; it is an explanation of behaviour from first principles. The surgeon smokes less when the price rises <em>because</em> the last packet she bought was only just worth its price to her, and at the higher price it is no longer worth buying.</p>
+<p>Four forces recur in every chapter, and it is worth naming them at the outset.</p>
+<ol class="arabic simple">
+<li><p><strong>Comparison at the margin.</strong> A person who chooses how much of something to do compares the benefit of a little more with its cost. She stops where the two are equal. Every first-order condition in this book is a statement of this kind.</p></li>
+<li><p><strong>Opportunity cost.</strong> The cost of a choice is what must be given up to make it. A pound spent today is a pound not lent at interest (<a class="reference internal" href="../ch1/index.html#ch-fm"><span class="std std-ref">Factor markets: saving, investment and the future</span></a> and <a class="reference internal" href="../ch1b/index.html#ch-fi"><span class="std std-ref">Firms and investment: net present value and the cost of capital</span></a>); a pound of pay that depends on luck is worth less to a worker than a pound paid for certain (<a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> and <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a>).</p></li>
+<li><p><strong>Equilibrium feedback.</strong> One person’s choice changes the conditions others face, and their responses come back to her. A price that clears a market, or a belief that is confirmed by the behaviour it predicts, is the outcome of this feedback.</p></li>
+<li><p><strong>Selection.</strong> When a price or a contract changes, it changes not only how much each person does but also <em>who</em> takes part. This force is the subject of <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> and <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a>.</p></li>
+</ol>
+</section>
+<section id="from-an-optimum-to-a-prediction">
+<h2>From an optimum to a prediction<a class="headerlink" href="#from-an-optimum-to-a-prediction" title="Link to this heading">#</a></h2>
+<p>Most predictions in this book take the same form: if a parameter changes, in which direction does the chosen action move? The following result answers that question for a single decision, and it explains why the answer depends only on how the parameter changes the <em>marginal</em> benefit of the action.</p>
+<div class="proof proposition admonition" id="prop-em-cs">
+<p class="admonition-title"><span class="caption-number">Proposition 2 </span> (Comparative statics of an optimum)</p>
+<section class="proposition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(x^*(\theta)\)</span> maximise <span class="math notranslate nohighlight">\(f(x,\theta)\)</span> over <span class="math notranslate nohighlight">\(x\)</span>, where <span class="math notranslate nohighlight">\(f\)</span> is twice continuously differentiable, <span class="math notranslate nohighlight">\(f_{xx}&lt;0\)</span>, and <span class="math notranslate nohighlight">\(x^*(\theta)\)</span> is interior. Then</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{dx^*}{d\theta}=-\frac{f_{x\theta}(x^*,\theta)}{f_{xx}(x^*,\theta)},
+\]</div>
+<p>which has the same sign as <span class="math notranslate nohighlight">\(f_{x\theta}\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-em-cs">Proposition 2</a>)</p>
+<p>The optimum is described by the first-order condition <span class="math notranslate nohighlight">\(f_x=0\)</span>. As <span class="math notranslate nohighlight">\(\theta\)</span> changes, <span class="math notranslate nohighlight">\(x^*\)</span> must move so that this condition continues to hold. Differentiating the condition tells us how.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-em-cs">Proposition 2</a></p>
+<p><strong>Step 1: the condition that defines the optimum.</strong> At an interior maximum, <span class="math notranslate nohighlight">\(f_x\big(x^*(\theta),\theta\big)=0\)</span> for every <span class="math notranslate nohighlight">\(\theta\)</span>.</p>
+<p><strong>Step 2: differentiate it.</strong> Differentiating with respect to <span class="math notranslate nohighlight">\(\theta\)</span>, <span class="math notranslate nohighlight">\(f_{xx}\,\dfrac{dx^*}{d\theta}+f_{x\theta}=0\)</span>, which rearranges to the formula. Since <span class="math notranslate nohighlight">\(f_{xx}&lt;0\)</span>, the sign of <span class="math notranslate nohighlight">\(dx^*/d\theta\)</span> is the sign of <span class="math notranslate nohighlight">\(f_{x\theta}\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The implicit function theorem guarantees that <span class="math notranslate nohighlight">\(x^*\)</span> is differentiable here, because <span class="math notranslate nohighlight">\(f_{xx}\neq0\)</span>.</p>
+</div>
+</div>
+<p><strong>Interpretation.</strong> The term <span class="math notranslate nohighlight">\(f_{x\theta}\)</span> measures how a change in <span class="math notranslate nohighlight">\(\theta\)</span> alters the <em>marginal</em> benefit of <span class="math notranslate nohighlight">\(x\)</span>. If it raises the gain from a little more <span class="math notranslate nohighlight">\(x\)</span>, the person does more; if it lowers it, she does less. Nothing else about <span class="math notranslate nohighlight">\(f\)</span> matters for the direction of the response. This is why economists ask of every change, “what does it do at the margin?”</p>
+<div class="proof example admonition" id="ex-em-cs">
+<p class="admonition-title"><span class="caption-number">Example 2 </span> (The cigarette model)</p>
+<section class="example-content" id="proof-content">
+<p>The surgeon chooses <span class="math notranslate nohighlight">\(x\)</span> to maximise <span class="math notranslate nohighlight">\(f(x;p,a)=a\ln x-px\)</span>. Here <span class="math notranslate nohighlight">\(f_{xx}=-a/x^2&lt;0\)</span>, <span class="math notranslate nohighlight">\(f_{xp}=-1&lt;0\)</span> and <span class="math notranslate nohighlight">\(f_{xa}=1/x&gt;0\)</span>. By <a class="reference internal" href="#prop-em-cs">Proposition 2</a>, a higher price lowers her smoking, and a higher taste parameter raises it. When both change at once, the total change is, to a first approximation,</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x\approx\frac{\partial x^*}{\partial p}\,\Delta p
+  +\frac{\partial x^*}{\partial a}\,\Delta a ,
+\]</div>
+<p>which separates the effect of the tax from the effect of her workload. The question of <a class="reference internal" href="intro.html#sec-em-intro"><span class="std std-ref">Introduction</span></a> asks for the first term alone.</p>
+</section>
+</div></section>
+<section id="when-others-respond-equilibrium">
+<h2>When others respond: equilibrium<a class="headerlink" href="#when-others-respond-equilibrium" title="Link to this heading">#</a></h2>
+<p>A single decision is only half of most models. In a market, the price that one buyer takes as given is set by the choices of all buyers and sellers together. The comparative statics of an equilibrium therefore combine the responses of several people. <a class="reference internal" href="../ch1b/market.html#sec-fi-market"><span class="std std-ref">Investment, saving and the interest rate</span></a> gives an example: when the government borrows more, the interest rate rises, and the size of the rise depends on how strongly savers and investors respond. A useful habit is to ask, for each change, first how one person would respond if nothing else moved, and then how the responses of others alter that first answer.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch0"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="build.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How the models in this book are built</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tradeoff.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Simplicity, realism and competing models</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-we-mean-by-an-economic-force">What we mean by an economic force</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-an-optimum-to-a-prediction">From an optimum to a prediction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-others-respond-equilibrium">When others respond: equilibrium</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

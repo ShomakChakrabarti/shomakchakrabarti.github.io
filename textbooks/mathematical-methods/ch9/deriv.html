@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>9.3. Derivatives and projections in normed spaces &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch9/deriv';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="9.4. Lagrange duality in normed spaces" href="dual.html" />
+    <link rel="prev" title="9.2. The finite-dimensional benchmark" href="kkt.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. Why topology, and general topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">9. Optimisation in function spaces</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Derivatives and projections in normed spaces</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="derivatives-and-projections-in-normed-spaces">
+<span id="sec-op-deriv"></span><h1><span class="section-number">9.3. </span>Derivatives and projections in normed spaces<a class="headerlink" href="#derivatives-and-projections-in-normed-spaces" title="Link to this heading">#</a></h1>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a normed space and <span class="math notranslate nohighlight">\(J:X\to\R\)</span>.</p>
+<div class="proof definition admonition" id="def-op-deriv">
+<p class="admonition-title"><span class="caption-number">Definition 9.1 </span> (Gateaux and Fréchet derivatives)</p>
+<section class="definition-content" id="proof-content">
+<p>The <em>Gateaux derivative</em> of <span class="math notranslate nohighlight">\(J\)</span> at <span class="math notranslate nohighlight">\(x\)</span> in direction <span class="math notranslate nohighlight">\(h\)</span> is <span class="math notranslate nohighlight">\(\delta J(x;h)=\lim_{\varepsilon\to0}\frac{J(x+\varepsilon h)-J(x)}{\varepsilon}\)</span>. <span class="math notranslate nohighlight">\(J\)</span> is <em>Fréchet differentiable</em> at <span class="math notranslate nohighlight">\(x\)</span> if there is a continuous linear <span class="math notranslate nohighlight">\(DJ(x):X\to\R\)</span> with <span class="math notranslate nohighlight">\(J(x+h)=J(x)+DJ(x)h+o(\|h\|)\)</span>.</p>
+</section>
+</div><div class="proof theorem admonition" id="thm-op-foc">
+<p class="admonition-title"><span class="caption-number">Theorem 9.3 </span> (First-order condition)</p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(x^*\)</span> is a local extremum of <span class="math notranslate nohighlight">\(J\)</span> on an open set and <span class="math notranslate nohighlight">\(\delta J(x^*;h)\)</span> exists, then <span class="math notranslate nohighlight">\(\delta J(x^*;h)=0\)</span>. If <span class="math notranslate nohighlight">\(J\)</span> is concave, <span class="math notranslate nohighlight">\(\delta J(x^*;h)\le0\)</span> for every <span class="math notranslate nohighlight">\(h\)</span> (or <span class="math notranslate nohighlight">\(=0\)</span> for every <span class="math notranslate nohighlight">\(h\)</span>) is also sufficient for a global maximum.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-op-foc">Theorem 9.3</a></p>
+<p><strong>Step 1: reduce to one variable (O1).</strong> <span class="math notranslate nohighlight">\(\phi(\varepsilon)=J(x^*+\varepsilon h)\)</span> has a local extremum at <span class="math notranslate nohighlight">\(\varepsilon=0\)</span>, so <span class="math notranslate nohighlight">\(\phi'(0)=\delta J(x^*;h)=0\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Every infinite-dimensional first-order condition is proved this way: restrict to a line through the candidate, where ordinary calculus applies.</p>
+</div>
+<p><strong>Step 2: sufficiency (O5).</strong> If <span class="math notranslate nohighlight">\(J\)</span> is concave, <span class="math notranslate nohighlight">\(\phi(\varepsilon)=J(x^*+\varepsilon(x-x^*))\)</span> is concave in <span class="math notranslate nohighlight">\(\varepsilon\in[0,1]\)</span>, so <span class="math notranslate nohighlight">\(J(x)-J(x^*)=\phi(1)-\phi(0)\le\phi'(0)=\delta J(x^*;x-x^*)\le0\)</span>.</p>
+</div>
+<div class="proof theorem admonition" id="thm-op-proj">
+<p class="admonition-title"><span class="caption-number">Theorem 9.4 </span> (Projection theorem in Hilbert space)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(H\)</span> be a Hilbert space and <span class="math notranslate nohighlight">\(M\subseteq H\)</span> a closed subspace. For every <span class="math notranslate nohighlight">\(y\in H\)</span> there is a unique <span class="math notranslate nohighlight">\(\hat y\in M\)</span> with <span class="math notranslate nohighlight">\(\|y-\hat y\|=\min_{m\in M}\|y-m\|\)</span>, characterised by <span class="math notranslate nohighlight">\(y-\hat y\perp M\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-op-proj">Theorem 9.4</a>)</p>
+<p>In <span class="math notranslate nohighlight">\(\R^T\)</span> (<a class="reference internal" href="../ch2/proj.html#thm-la-proj">Theorem 2.1</a>) existence came from solving the normal equations. In infinite dimensions there is nothing to solve, and a minimising sequence need not converge in a merely normed space. The parallelogram law, which is special to inner-product spaces, shows that a minimising sequence is Cauchy; completeness and closedness of <span class="math notranslate nohighlight">\(M\)</span> supply the limit (T3 of <a class="reference internal" href="../ch3/index.html#ch-ra"><span class="std std-ref">Limits, sequences, and open and closed sets</span></a>). Orthogonality then follows from the first-order condition (O1).</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-op-proj">Theorem 9.4</a></p>
+<p><strong>Step 1: a Cauchy minimising sequence.</strong> Let <span class="math notranslate nohighlight">\(\delta=\inf_M\|y-m\|\)</span> and <span class="math notranslate nohighlight">\(\|y-m_n\|\to\delta\)</span>. The parallelogram law gives <span class="math notranslate nohighlight">\(\|m_n-m_k\|^2=2\|y-m_n\|^2+2\|y-m_k\|^2-4\|y-\tfrac{m_n+m_k}2\|^2\le2\|y-m_n\|^2+2\|y-m_k\|^2-4\delta^2\to0\)</span>, using <span class="math notranslate nohighlight">\(\tfrac{m_n+m_k}2\in M\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Convexity of <span class="math notranslate nohighlight">\(M\)</span> keeps midpoints feasible, so their distance is at least <span class="math notranslate nohighlight">\(\delta\)</span>; the parallelogram law converts that into a bound on the distance between the points themselves.</p>
+</div>
+<p><strong>Step 2: the limit.</strong> <span class="math notranslate nohighlight">\(H\)</span> is complete and <span class="math notranslate nohighlight">\(M\)</span> closed, so <span class="math notranslate nohighlight">\(m_n\to\hat y\in M\)</span> with <span class="math notranslate nohighlight">\(\|y-\hat y\|=\delta\)</span>.</p>
+<p><strong>Step 3: orthogonality (O1).</strong> For <span class="math notranslate nohighlight">\(m\in M\)</span>, <span class="math notranslate nohighlight">\(\phi(\varepsilon)=\|y-\hat y-\varepsilon m\|^2\)</span> is minimised at 0, so <span class="math notranslate nohighlight">\(\phi'(0)=-2\langle y-\hat y,m\rangle=0\)</span>. Uniqueness follows from Pythagoras as in <a class="reference internal" href="../ch2/proj.html#thm-la-proj">Theorem 2.1</a>.</p>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: conditional expectation is a projection</p>
+<p>In <span class="math notranslate nohighlight">\(L^2(\Omega,\mathcal F,\Prob)\)</span> with <span class="math notranslate nohighlight">\(\langle X,Y\rangle=\E[XY]\)</span>, the <span class="math notranslate nohighlight">\(\mathcal G\)</span>-measurable square-integrable variables form a closed subspace <span class="math notranslate nohighlight">\(M\)</span>. The projection of <span class="math notranslate nohighlight">\(Y\)</span> onto <span class="math notranslate nohighlight">\(M\)</span> is <span class="math notranslate nohighlight">\(\E[Y\mid\mathcal G]\)</span>: the orthogonality condition <span class="math notranslate nohighlight">\(\E[(Y-\hat Y)Z]=0\)</span> for all <span class="math notranslate nohighlight">\(\mathcal G\)</span>-measurable <span class="math notranslate nohighlight">\(Z\)</span> is the defining property of conditional expectation. So <span class="math notranslate nohighlight">\(\E[Y\mid\mathcal G]\)</span> is the best <span class="math notranslate nohighlight">\(\mathcal G\)</span>-measurable predictor in mean square, the best linear predictor is the projection onto the span of the regressors, and OLS is its sample analogue. The law of iterated expectations is the statement that projecting onto a smaller subspace can be done in two steps.</p>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch9"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="kkt.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">9.2. </span>The finite-dimensional benchmark</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="dual.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">9.4. </span>Lagrange duality in normed spaces</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

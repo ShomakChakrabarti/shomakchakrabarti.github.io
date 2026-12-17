@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.5. Hemicontinuity and the maximum theorem &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch4/corr';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.6. Exercises" href="ex.html" />
+    <link rel="prev" title="4.4. Compactness" href="compact.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. Why topology, and general topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Hemicontinuity and the maximum theorem</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correspondences">4.5.1. Correspondences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-continuous-correspondences">4.5.2. Building continuous correspondences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#berges-maximum-theorem">4.5.3. Berge’s maximum theorem</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="hemicontinuity-and-the-maximum-theorem">
+<span id="sec-ct-corr"></span><h1><span class="section-number">4.5. </span>Hemicontinuity and the maximum theorem<a class="headerlink" href="#hemicontinuity-and-the-maximum-theorem" title="Link to this heading">#</a></h1>
+<section id="correspondences">
+<h2><span class="section-number">4.5.1. </span>Correspondences<a class="headerlink" href="#correspondences" title="Link to this heading">#</a></h2>
+<p>Demand sets, best-response sets, budget sets and equilibrium sets are <em>sets</em> that vary with parameters. A <em>correspondence</em> <span class="math notranslate nohighlight">\(\Gamma:\Theta\rightrightarrows X\)</span> assigns to each <span class="math notranslate nohighlight">\(\theta\)</span> a subset <span class="math notranslate nohighlight">\(\Gamma(\theta)\subseteq X\)</span>; its <em>graph</em> is <span class="math notranslate nohighlight">\(\operatorname{gr}\Gamma=\{(\theta,x):\ x\in\Gamma(\theta)\}\)</span>. There are two distinct ways for a set to “move continuously”, and both matter.</p>
+<div class="proof definition admonition" id="def-fs-hemi">
+<p class="admonition-title"><span class="caption-number">Definition 4.4 </span> (Hemicontinuity)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\Theta\)</span> and <span class="math notranslate nohighlight">\(X\)</span> be metric spaces.</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> <span class="math notranslate nohighlight">\(\Gamma\)</span> is <em>upper hemicontinuous</em> (uhc) at <span class="math notranslate nohighlight">\(\theta\)</span> if for every open <span class="math notranslate nohighlight">\(V\supseteq\Gamma(\theta)\)</span> there is a neighbourhood <span class="math notranslate nohighlight">\(W\)</span> of <span class="math notranslate nohighlight">\(\theta\)</span> with <span class="math notranslate nohighlight">\(\Gamma(\theta')\subseteq V\)</span> for all <span class="math notranslate nohighlight">\(\theta'\in W\)</span>. The set cannot suddenly <em>explode</em>.</p></li>
+<li><p><strong>(b)</strong> <span class="math notranslate nohighlight">\(\Gamma\)</span> is <em>lower hemicontinuous</em> (lhc) at <span class="math notranslate nohighlight">\(\theta\)</span> if for every open <span class="math notranslate nohighlight">\(V\)</span> with <span class="math notranslate nohighlight">\(V\cap\Gamma(\theta)\ne\varnothing\)</span> there is a neighbourhood <span class="math notranslate nohighlight">\(W\)</span> of <span class="math notranslate nohighlight">\(\theta\)</span> with <span class="math notranslate nohighlight">\(\Gamma(\theta')\cap V\ne\varnothing\)</span> for all <span class="math notranslate nohighlight">\(\theta'\in W\)</span>. The set cannot suddenly <em>implode</em>.</p></li>
+<li><p><strong>(c)</strong> <span class="math notranslate nohighlight">\(\Gamma\)</span> is <em>continuous</em> if it is both, and has a <em>closed graph</em> if <span class="math notranslate nohighlight">\(\operatorname{gr}\Gamma\)</span> is closed in <span class="math notranslate nohighlight">\(\Theta\times X\)</span>.</p></li>
+</ul>
+</section>
+</div><p>Two examples on <span class="math notranslate nohighlight">\(\Theta=X=[0,1]\)</span> show that the notions are different. Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\Gamma_1(\theta)=\begin{cases}\{0\}&amp;\theta&lt;\tfrac12\\[1pt][0,1]&amp;\theta\ge\tfrac12\end{cases}
+  \qquad
+  \Gamma_2(\theta)=\begin{cases}\{0\}&amp;\theta\le\tfrac12\\[1pt][0,1]&amp;\theta&gt;\tfrac12.\end{cases}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\Gamma_1\)</span> is uhc everywhere: at <span class="math notranslate nohighlight">\(\theta=\tfrac12\)</span> any open <span class="math notranslate nohighlight">\(V\supseteq[0,1]\)</span> contains every nearby value. But it is not lhc at <span class="math notranslate nohighlight">\(\tfrac12\)</span>: the point <span class="math notranslate nohighlight">\(x=1\in\Gamma_1(\tfrac12)\)</span> cannot be approached by points of <span class="math notranslate nohighlight">\(\Gamma_1(\theta)\)</span> for <span class="math notranslate nohighlight">\(\theta&lt;\tfrac12\)</span>. <span class="math notranslate nohighlight">\(\Gamma_2\)</span> is the mirror image: it is lhc everywhere but not uhc at <span class="math notranslate nohighlight">\(\tfrac12\)</span>, since <span class="math notranslate nohighlight">\(V=(-\tfrac14,\tfrac14)\)</span> contains <span class="math notranslate nohighlight">\(\Gamma_2(\tfrac12)=\{0\}\)</span> but not <span class="math notranslate nohighlight">\(\Gamma_2(\theta)\)</span> for <span class="math notranslate nohighlight">\(\theta&gt;\tfrac12\)</span>. The rule of thumb: <em>an uhc correspondence may jump up exactly at a point but not just after it; an lhc correspondence may jump down exactly at a point but not just after it.</em> A demand correspondence that becomes a whole budget line at the price where the consumer is indifferent is uhc; a feasible set that suddenly loses options is not lhc.</p>
+<div class="think think-reading admonition">
+<p class="admonition-title">Reading the definition: the sequential forms</p>
+<p>For correspondences with compact values, <a class="reference internal" href="#prop-fs-hemiseq">Proposition 4.4</a> turns the open-set definitions into statements about sequences, and these are the ones used in proofs. <em>Upper:</em> “if <span class="math notranslate nohighlight">\(\theta_n\to\theta\)</span> and <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span>, some subsequence of <span class="math notranslate nohighlight">\(x_n\)</span> converges to a point of <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span>.” Read it as: <em>wherever the choices along the way go, they cannot end up outside the limit set</em>. It controls points <em>in</em> the moving sets. <em>Lower:</em> “if <span class="math notranslate nohighlight">\(\theta_n\to\theta\)</span> and <span class="math notranslate nohighlight">\(x\in\Gamma(\theta)\)</span>, there are <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span> converging to <span class="math notranslate nohighlight">\(x\)</span>.” Read it as: <em>every point of the limit set can be reached from along the way</em>. It controls points of the limit set. The quantifiers are arranged differently, and that is the difference: uhc starts from points of <span class="math notranslate nohighlight">\(\Gamma(\theta_n)\)</span>, lhc from points of <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span>.</p>
+</div>
+<div class="think think-misconception admonition">
+<p class="admonition-title">Misconception: “uhc is the set-valued version of usc”</p>
+<p>The names suggest it, but the definitions do not match. A single-valued correspondence <span class="math notranslate nohighlight">\(\{f(\theta)\}\)</span> is uhc exactly when <span class="math notranslate nohighlight">\(f\)</span> is continuous. Upper hemicontinuity is about the set not <em>expanding</em> suddenly, which in the pictures of <a class="reference internal" href="#def-fs-hemi">Definition 4.4</a> looks like a jump <em>up</em> at the point, while an usc function may also jump up at the point. The analogy is suggestive and unreliable; work from the sequential forms.</p>
+</div>
+<div class="proof proposition admonition" id="prop-fs-hemiseq">
+<p class="admonition-title"><span class="caption-number">Proposition 4.4 </span> (Sequential characterisations)</p>
+<section class="proposition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\Gamma\)</span> have non-empty compact values.</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> <span class="math notranslate nohighlight">\(\Gamma\)</span> is uhc at <span class="math notranslate nohighlight">\(\theta\)</span> iff whenever <span class="math notranslate nohighlight">\(\theta_n\to\theta\)</span> and <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span>, some subsequence of <span class="math notranslate nohighlight">\(x_n\)</span> converges to a point of <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span>.</p></li>
+<li><p><strong>(b)</strong> <span class="math notranslate nohighlight">\(\Gamma\)</span> is lhc at <span class="math notranslate nohighlight">\(\theta\)</span> iff whenever <span class="math notranslate nohighlight">\(\theta_n\to\theta\)</span> and <span class="math notranslate nohighlight">\(x\in\Gamma(\theta)\)</span>, there are <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span> with <span class="math notranslate nohighlight">\(x_n\to x\)</span>.</p></li>
+<li><p><strong>(c)</strong> If <span class="math notranslate nohighlight">\(X\)</span> is compact, <span class="math notranslate nohighlight">\(\Gamma\)</span> is uhc with closed values iff it has a closed graph.</p></li>
+</ul>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fs-hemiseq">Proposition 4.4</a></p>
+<p><strong>Step 1: (a), <span class="math notranslate nohighlight">\(\Rightarrow\)</span>.</strong> Suppose no subsequence of <span class="math notranslate nohighlight">\(x_n\)</span> approaches <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span>. Then for some <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> infinitely many <span class="math notranslate nohighlight">\(x_n\)</span> lie outside the open <span class="math notranslate nohighlight">\(\varepsilon\)</span>-neighbourhood <span class="math notranslate nohighlight">\(V=\{x:\ d(x,\Gamma(\theta))&lt;\varepsilon\}\)</span>, contradicting uhc. Compactness of <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span> then gives a convergent subsequence: points within <span class="math notranslate nohighlight">\(\varepsilon_k\to0\)</span> of the compact set have a subsequence converging into it.</p>
+<p><strong>Step 2: (b), <span class="math notranslate nohighlight">\(\Rightarrow\)</span>.</strong> Apply lhc with <span class="math notranslate nohighlight">\(V=B_{1/k}(x)\)</span> to get, for <span class="math notranslate nohighlight">\(n\)</span> large, points of <span class="math notranslate nohighlight">\(\Gamma(\theta_n)\)</span> within <span class="math notranslate nohighlight">\(1/k\)</span> of <span class="math notranslate nohighlight">\(x\)</span>; choose <span class="math notranslate nohighlight">\(x_n\)</span> with <span class="math notranslate nohighlight">\(k\)</span> increasing slowly.</p>
+<p><strong>Step 3: (c).</strong> If <span class="math notranslate nohighlight">\(\Gamma\)</span> is uhc with closed values and <span class="math notranslate nohighlight">\((\theta_n,x_n)\to(\theta,x)\)</span> with <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span>, by (a) a subsequence converges into <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span>, and its limit is <span class="math notranslate nohighlight">\(x\)</span>. Conversely, with <span class="math notranslate nohighlight">\(X\)</span> compact and the graph closed, any sequence <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span> has a convergent subsequence (compactness of <span class="math notranslate nohighlight">\(X\)</span>) whose limit lies in <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span> (closed graph); this is the criterion in (a). The converse directions of (a) and (b) are proved by the same bad-sequence arguments.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common mistake</p>
+<p>A closed graph does <em>not</em> imply uhc when the range is not compact: <span class="math notranslate nohighlight">\(\Gamma(\theta)=\{1/\theta\}\)</span> for <span class="math notranslate nohighlight">\(\theta&gt;0\)</span> and <span class="math notranslate nohighlight">\(\{0\}\)</span> at <span class="math notranslate nohighlight">\(\theta=0\)</span> has a closed graph in <span class="math notranslate nohighlight">\([0,\infty)^2\)</span> but explodes at 0. Nor does uhc imply lhc or conversely. In applications the safe route is: establish a closed graph, then establish that everything lives in a compact set.</p>
+</div>
+</section>
+<section id="building-continuous-correspondences">
+<h2><span class="section-number">4.5.2. </span>Building continuous correspondences<a class="headerlink" href="#building-continuous-correspondences" title="Link to this heading">#</a></h2>
+<p>In applications, hemicontinuity is rarely checked from the definition; it is assembled from a few rules.</p>
+<div class="proof proposition admonition" id="prop-fs-corrops">
+<p class="admonition-title"><span class="caption-number">Proposition 4.5 </span> (Operations on correspondences)</p>
+<section class="proposition-content" id="proof-content">
+<p>Let all correspondences have non-empty compact values.</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> A continuous function <span class="math notranslate nohighlight">\(g\)</span> defines a continuous correspondence <span class="math notranslate nohighlight">\(\theta\mapsto\{g(\theta)\}\)</span>.</p></li>
+<li><p><strong>(b)</strong> If <span class="math notranslate nohighlight">\(\Gamma\)</span> and <span class="math notranslate nohighlight">\(\Delta\)</span> are uhc (lhc), so is the product <span class="math notranslate nohighlight">\(\theta\mapsto\Gamma(\theta)\times\Delta(\theta)\)</span>, and so is the composition <span class="math notranslate nohighlight">\(\theta\mapsto\Delta(\Gamma(\theta))=\bigcup_{x\in\Gamma(\theta)}\Delta(x)\)</span>.</p></li>
+<li><p><strong>(c)</strong> If <span class="math notranslate nohighlight">\(\Gamma\)</span> is uhc and <span class="math notranslate nohighlight">\(\Delta\)</span> has a closed graph, then <span class="math notranslate nohighlight">\(\theta\mapsto\Gamma(\theta)\cap\Delta(\theta)\)</span> is uhc (whenever non-empty). Intersections of lhc correspondences need not be lhc.</p></li>
+<li><p><strong>(d)</strong> If <span class="math notranslate nohighlight">\(\Gamma\)</span> is lhc and <span class="math notranslate nohighlight">\(\Delta\)</span> has an <em>open</em> graph, then <span class="math notranslate nohighlight">\(\Gamma\cap\Delta\)</span> is lhc (whenever non-empty).</p></li>
+<li><p><strong>(e)</strong> <span class="math notranslate nohighlight">\(\Gamma\)</span> is continuous at <span class="math notranslate nohighlight">\(\theta\)</span> iff it is continuous as a function into the space of non-empty compact sets with the Hausdorff metric of <a class="reference internal" href="../ch3/metric.html#ex-ra-spaces">Example 3.2</a>(f).</p></li>
+</ul>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fs-corrops">Proposition 4.5</a></p>
+<p><strong>Step 1: products and compositions.</strong> Use the sequential characterisations. For uhc of a composition: if <span class="math notranslate nohighlight">\(\theta_n\to\theta\)</span> and <span class="math notranslate nohighlight">\(y_n\in\Delta(x_n)\)</span> with <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span>, extract <span class="math notranslate nohighlight">\(x_n\to x\in\Gamma(\theta)\)</span> by uhc of <span class="math notranslate nohighlight">\(\Gamma\)</span>, then extract <span class="math notranslate nohighlight">\(y_n\to y\in\Delta(x)\)</span> by uhc of <span class="math notranslate nohighlight">\(\Delta\)</span>. For lhc: approximate <span class="math notranslate nohighlight">\(x\in\Gamma(\theta)\)</span> by <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span>, then <span class="math notranslate nohighlight">\(y\in\Delta(x)\)</span> by <span class="math notranslate nohighlight">\(y_n\in\Delta(x_n)\)</span>.</p>
+<p><strong>Step 2: intersections.</strong> If <span class="math notranslate nohighlight">\(\theta_n\to\theta\)</span> and <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\cap\Delta(\theta_n)\)</span>, uhc of <span class="math notranslate nohighlight">\(\Gamma\)</span> gives a subsequence <span class="math notranslate nohighlight">\(x_n\to x\in\Gamma(\theta)\)</span>, and the closed graph of <span class="math notranslate nohighlight">\(\Delta\)</span> gives <span class="math notranslate nohighlight">\(x\in\Delta(\theta)\)</span>. For (d), approximate <span class="math notranslate nohighlight">\(x\in\Gamma(\theta)\cap\Delta(\theta)\)</span> by <span class="math notranslate nohighlight">\(x_n\in\Gamma(\theta_n)\)</span>; since the graph of <span class="math notranslate nohighlight">\(\Delta\)</span> is open, <span class="math notranslate nohighlight">\((\theta_n,x_n)\)</span> lies in it for large <span class="math notranslate nohighlight">\(n\)</span>. For the failure of lhc in (c), take in <span class="math notranslate nohighlight">\(\R^2\)</span> the segments <span class="math notranslate nohighlight">\(\Gamma(\theta)=\{(t,\theta t):\ t\in[0,1]\}\)</span> and <span class="math notranslate nohighlight">\(\Delta(\theta)=\{(t,0):\ t\in[0,1]\}\)</span>, both continuous in <span class="math notranslate nohighlight">\(\theta\)</span>. Their intersection is the whole segment at <span class="math notranslate nohighlight">\(\theta=0\)</span> and only the origin for <span class="math notranslate nohighlight">\(\theta\ne0\)</span>, so it implodes.</p>
+<p><strong>Step 3: Hausdorff metric.</strong> <span class="math notranslate nohighlight">\(d_H(\Gamma(\theta_n),\Gamma(\theta))\to0\)</span> says both that every point of <span class="math notranslate nohighlight">\(\Gamma(\theta_n)\)</span> is eventually near <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span> (uhc, for compact values) and that every point of <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span> is eventually near <span class="math notranslate nohighlight">\(\Gamma(\theta_n)\)</span> (lhc).</p>
+</div>
+<div class="proof proposition admonition" id="prop-fs-budgetcont">
+<p class="admonition-title"><span class="caption-number">Proposition 4.6 </span> (The budget correspondence)</p>
+<section class="proposition-content" id="proof-content">
+<p>On <span class="math notranslate nohighlight">\(\Theta=\{(p,m):\ p\gg0,\ m&gt;0\}\)</span>, the budget correspondence <span class="math notranslate nohighlight">\(B(p,m)=\{x\in\R^n_+:\ p\cdot x\le m\}\)</span> is continuous with non-empty compact convex values.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fs-budgetcont">Proposition 4.6</a></p>
+<p><strong>Step 1: uhc.</strong> Near <span class="math notranslate nohighlight">\((p,m)\)</span> all budget sets lie in a common box <span class="math notranslate nohighlight">\([0,M]^n\)</span> with <span class="math notranslate nohighlight">\(M=2m/\min_ip_i\)</span>, and the graph <span class="math notranslate nohighlight">\(\{(p,m,x):\ p\cdot x\le m\}\)</span> is closed. Apply <a class="reference internal" href="#prop-fs-hemiseq">Proposition 4.4</a>(c) on the compact box.</p>
+<p><strong>Step 2: lhc.</strong> Let <span class="math notranslate nohighlight">\((p_n,m_n)\to(p,m)\)</span> and <span class="math notranslate nohighlight">\(x\in B(p,m)\)</span>. Set <span class="math notranslate nohighlight">\(x_n=\lambda_nx\)</span> with <span class="math notranslate nohighlight">\(\lambda_n=\min\{1,m_n/(p_n\cdot x)\}\)</span> (and <span class="math notranslate nohighlight">\(x_n=0\)</span> if <span class="math notranslate nohighlight">\(x=0\)</span>). Then <span class="math notranslate nohighlight">\(p_n\cdot x_n\le m_n\)</span> and <span class="math notranslate nohighlight">\(\lambda_n\to\min\{1,m/(p\cdot x)\}=1\)</span>, so <span class="math notranslate nohighlight">\(x_n\to x\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Shrinking towards the origin keeps the bundle affordable; it works because <span class="math notranslate nohighlight">\(0\)</span> is always affordable when <span class="math notranslate nohighlight">\(m&gt;0\)</span>. At <span class="math notranslate nohighlight">\(m=0\)</span> or with a zero price, lhc or compactness fails, and so does continuity of demand.</p>
+</div>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: equilibrium correspondences</p>
+<p>Let <span class="math notranslate nohighlight">\(E(\theta)\)</span> be the set of Nash equilibria of a game with compact strategy sets and payoffs <span class="math notranslate nohighlight">\(u_i(s,\theta)\)</span> continuous in <span class="math notranslate nohighlight">\((s,\theta)\)</span>. Then <span class="math notranslate nohighlight">\(E\)</span> has a closed graph: if <span class="math notranslate nohighlight">\(s^n\in E(\theta_n)\)</span>, <span class="math notranslate nohighlight">\((s^n,\theta_n)\to(s,\theta)\)</span> and some player had a profitable deviation <span class="math notranslate nohighlight">\(t_i\)</span> at <span class="math notranslate nohighlight">\((s,\theta)\)</span>, continuity would make <span class="math notranslate nohighlight">\(t_i\)</span> profitable at <span class="math notranslate nohighlight">\((s^n,\theta_n)\)</span> for large <span class="math notranslate nohighlight">\(n\)</span>. With compact strategy sets, <span class="math notranslate nohighlight">\(E\)</span> is therefore uhc (<a class="reference internal" href="#prop-fs-hemiseq">Proposition 4.4</a>(c)): <em>limits of equilibria are equilibria</em>. It need not be lhc: in the coordination game with payoffs <span class="math notranslate nohighlight">\(\theta\)</span> for (A,A), 1 for (B,B) and 0 otherwise, (A,A) is a strict equilibrium for <span class="math notranslate nohighlight">\(\theta&gt;0\)</span> and disappears for <span class="math notranslate nohighlight">\(\theta&lt;0\)</span>. The same holds for Walrasian equilibrium prices as a function of endowments. This is the formal content of the statement that equilibria can vanish but cannot appear from nowhere under small perturbations, and it motivates the theory of <em>regular</em> economies (Debreu 1970), in which equilibria are locally unique and move continuously, and of strategically stable equilibria (Kohlberg and Mertens 1986).</p>
+</div>
+<div class="seealso admonition">
+<p class="admonition-title">Advanced: selections</p>
+<p>A <em>selection</em> of <span class="math notranslate nohighlight">\(\Gamma\)</span> is a function <span class="math notranslate nohighlight">\(g\)</span> with <span class="math notranslate nohighlight">\(g(\theta)\in\Gamma(\theta)\)</span>. Michael’s selection theorem: an lhc correspondence from a metric space into <span class="math notranslate nohighlight">\(\R^n\)</span> with non-empty closed convex values has a continuous selection. Upper hemicontinuous correspondences need not have continuous selections (think of <span class="math notranslate nohighlight">\(\Gamma_1\)</span> above, or of a best response that switches at an indifference point), which is why fixed-point theorems for correspondences (Kakutani) must be proved directly or by <em>approximate</em> selections (Cellina), rather than by selecting a function and applying Brouwer. Measurable selections (Kuratowski–Ryll-Nardzewski) are what guarantee that optimal policies in stochastic dynamic programmes can be chosen to be measurable functions of the state.</p>
+</div>
+</section>
+<section id="berges-maximum-theorem">
+<h2><span class="section-number">4.5.3. </span>Berge’s maximum theorem<a class="headerlink" href="#berges-maximum-theorem" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-fs-berge">
+<p class="admonition-title"><span class="caption-number">Theorem 4.9 </span> (Berge’s maximum theorem)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(f:X\times\Theta\to\R\)</span> be continuous and <span class="math notranslate nohighlight">\(\Gamma:\Theta\rightrightarrows X\)</span> continuous with non-empty compact values. Define</p>
+<div class="math notranslate nohighlight">
+\[
+v(\theta)=\max_{x\in\Gamma(\theta)}f(x,\theta),\qquad
+  x^*(\theta)=\argmax_{x\in\Gamma(\theta)}f(x,\theta).
+\]</div>
+<p>Then <span class="math notranslate nohighlight">\(v\)</span> is continuous, and <span class="math notranslate nohighlight">\(x^*\)</span> has non-empty compact values and is upper hemicontinuous (with a closed graph). If <span class="math notranslate nohighlight">\(x^*\)</span> is single-valued, it is a continuous function. If in addition <span class="math notranslate nohighlight">\(X\)</span> is convex, <span class="math notranslate nohighlight">\(\Gamma\)</span> convex-valued and <span class="math notranslate nohighlight">\(f(\cdot,\theta)\)</span> quasiconcave, then <span class="math notranslate nohighlight">\(x^*\)</span> is convex-valued; if <span class="math notranslate nohighlight">\(f(\cdot,\theta)\)</span> is strictly quasiconcave, <span class="math notranslate nohighlight">\(x^*\)</span> is single-valued and continuous.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-fs-berge">Theorem 4.9</a>)</p>
+<p>Existence at each <span class="math notranslate nohighlight">\(\theta\)</span> is Weierstrass. Everything else is proved with sequences, and the two halves of continuity of <span class="math notranslate nohighlight">\(\Gamma\)</span> do two different jobs. Upper hemicontinuity keeps limits of feasible choices feasible, and together with compactness lets us extract convergent subsequences of optima (T2). Lower hemicontinuity keeps competitors available: any choice feasible at the limit can be approximated by choices feasible along the sequence. Drop uhc and optimal choices can escape; drop lhc and a better option can suddenly appear, so the value jumps up (<a class="reference internal" href="ex.html#ex-fs-berge"><span class="std std-numref">Exercise 4.10</span></a>).</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-fs-berge">Theorem 4.9</a></p>
+<p><strong>Step 1: existence.</strong> For each <span class="math notranslate nohighlight">\(\theta\)</span>, <span class="math notranslate nohighlight">\(f(\cdot,\theta)\)</span> is continuous on the non-empty compact <span class="math notranslate nohighlight">\(\Gamma(\theta)\)</span>, so <span class="math notranslate nohighlight">\(x^*(\theta)\)</span> is non-empty by <a class="reference internal" href="compact.html#thm-fs-weier">Theorem 4.6</a>, and it is closed (a level set of a continuous function intersected with a compact set), hence compact.</p>
+<p><strong>Step 2: the argmax is uhc.</strong> Let <span class="math notranslate nohighlight">\(\theta_n\to\theta\)</span> and <span class="math notranslate nohighlight">\(x_n\in x^*(\theta_n)\)</span>. By uhc of <span class="math notranslate nohighlight">\(\Gamma\)</span> and <a class="reference internal" href="#prop-fs-hemiseq">Proposition 4.4</a>(a), a subsequence converges to some <span class="math notranslate nohighlight">\(\bar x\in\Gamma(\theta)\)</span>. For any <span class="math notranslate nohighlight">\(z\in\Gamma(\theta)\)</span>, lhc gives <span class="math notranslate nohighlight">\(z_n\in\Gamma(\theta_n)\)</span> with <span class="math notranslate nohighlight">\(z_n\to z\)</span>. Optimality gives <span class="math notranslate nohighlight">\(f(x_n,\theta_n)\ge f(z_n,\theta_n)\)</span>, and continuity of <span class="math notranslate nohighlight">\(f\)</span> passes this to the limit along the subsequence: <span class="math notranslate nohighlight">\(f(\bar x,\theta)\ge f(z,\theta)\)</span>. So <span class="math notranslate nohighlight">\(\bar x\in x^*(\theta)\)</span>, and <a class="reference internal" href="#prop-fs-hemiseq">Proposition 4.4</a>(a) gives uhc.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Lhc is needed precisely to produce the competitors <span class="math notranslate nohighlight">\(z_n\)</span>; without them we could not compare <span class="math notranslate nohighlight">\(\bar x\)</span> with every <span class="math notranslate nohighlight">\(z\)</span>.</p>
+</div>
+<p><strong>Step 3: the value is continuous.</strong> With <span class="math notranslate nohighlight">\(x_n\)</span> and <span class="math notranslate nohighlight">\(\bar x\)</span> as in step 2, <span class="math notranslate nohighlight">\(v(\theta_n)=f(x_n,\theta_n)\to f(\bar x,\theta)=v(\theta)\)</span> along the subsequence. Applying this to an arbitrary subsequence of <span class="math notranslate nohighlight">\(\theta_n\)</span> shows every subsequence of <span class="math notranslate nohighlight">\(v(\theta_n)\)</span> has a further subsequence converging to <span class="math notranslate nohighlight">\(v(\theta)\)</span>, so <span class="math notranslate nohighlight">\(v(\theta_n)\to v(\theta)\)</span>.</p>
+<p><strong>Step 4: single-valuedness and convexity.</strong> A single-valued uhc correspondence is a continuous function (uhc at <span class="math notranslate nohighlight">\(\theta\)</span> with <span class="math notranslate nohighlight">\(V=B_\varepsilon(x^*(\theta))\)</span> is the <span class="math notranslate nohighlight">\(\varepsilon\)</span>–<span class="math notranslate nohighlight">\(\delta\)</span> definition). If <span class="math notranslate nohighlight">\(x,x'\in x^*(\theta)\)</span> and <span class="math notranslate nohighlight">\(f(\cdot,\theta)\)</span> is quasiconcave, every convex combination is feasible and at least as good, hence optimal; with strict quasiconcavity two distinct maximisers would have a strictly better midpoint.</p>
+</div>
+<div class="think think-premises admonition">
+<p class="admonition-title">Drop a premise: Berge’s maximum theorem</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Drop</p></th>
+<th class="head"><p>What fails, with an example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>lhc of <span class="math notranslate nohighlight">\(\Gamma\)</span></p></td>
+<td><p>Better options can appear suddenly. With <span class="math notranslate nohighlight">\(f(x)=x\)</span> and <span class="math notranslate nohighlight">\(\Gamma_1\)</span> above, <span class="math notranslate nohighlight">\(v(\theta)=0\)</span> for <span class="math notranslate nohighlight">\(\theta&lt;\tfrac12\)</span> and <span class="math notranslate nohighlight">\(v(\tfrac12)=1\)</span>: the value jumps up. A consumer whose budget set gains a new good at some price has a discontinuous indirect utility there.</p></td>
+</tr>
+<tr class="row-odd"><td><p>uhc of <span class="math notranslate nohighlight">\(\Gamma\)</span></p></td>
+<td><p>Optimal choices can escape. With <span class="math notranslate nohighlight">\(f(x)=x\)</span> and <span class="math notranslate nohighlight">\(\Gamma_2\)</span>, <span class="math notranslate nohighlight">\(v(\tfrac12)=0\)</span> but <span class="math notranslate nohighlight">\(v(\theta)=1\)</span> for <span class="math notranslate nohighlight">\(\theta&gt;\tfrac12\)</span>, and the argmax is not uhc at <span class="math notranslate nohighlight">\(\tfrac12\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>compact values</p></td>
+<td><p>With <span class="math notranslate nohighlight">\(\Gamma(\theta)=[0,\infty)\)</span> for all <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(f(x,\theta)=xe^{-\theta x}\)</span> (revenue of a monopolist facing demand <span class="math notranslate nohighlight">\(e^{-\theta p}\)</span>), the optimal price is <span class="math notranslate nohighlight">\(1/\theta\)</span> and the value is <span class="math notranslate nohighlight">\(1/(e\theta)\)</span>; as <span class="math notranslate nohighlight">\(\theta\downarrow0\)</span> both escape to infinity, and at <span class="math notranslate nohighlight">\(\theta=0\)</span> there is no optimum at all.</p></td>
+</tr>
+<tr class="row-odd"><td><p>joint continuity of <span class="math notranslate nohighlight">\(f\)</span></p></td>
+<td><p>With <span class="math notranslate nohighlight">\(\Gamma\equiv[0,1]\)</span> and <span class="math notranslate nohighlight">\(f(x,\theta)=x\theta/(x^2+\theta^2)\)</span>, <span class="math notranslate nohighlight">\(f(0,0)=0\)</span> (continuous in each variable separately), <span class="math notranslate nohighlight">\(v(\theta)=\tfrac12\)</span> for <span class="math notranslate nohighlight">\(\theta&gt;0\)</span> (at <span class="math notranslate nohighlight">\(x=\theta\)</span>) but <span class="math notranslate nohighlight">\(v(0)=0\)</span>: the value jumps.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="think think-whynot admonition">
+<p class="admonition-title">Why not another route: proving continuity of demand with the implicit function theorem</p>
+<p>A familiar route to “demand is continuous in prices” is: write the first-order conditions, check that the bordered Hessian is non-singular, and apply the implicit function theorem (<a class="reference internal" href="../ch5/index.html#ch-ca"><span class="std std-ref">Calculus for economists</span></a>). That route needs differentiable utility, an interior solution, and a non-degenerate second-order condition, and it gives only <em>local</em> continuity. Berge’s theorem needs none of these: continuity of utility and of the budget correspondence suffices, corners and kinks are allowed, and the conclusion is global. The implicit function route gives more when it applies (the derivative of demand, hence the Slutsky equation), and that is when to use it. The general lesson: use the weakest tool that answers the question asked. Existence and continuity are topological questions; derivatives are needed only for magnitudes.</p>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: what Berge delivers</p>
+<ul class="simple">
+<li><p><strong>Demand theory.</strong> For <span class="math notranslate nohighlight">\(p\gg0\)</span>, <span class="math notranslate nohighlight">\(m&gt;0\)</span> the budget correspondence is continuous with compact values (<a class="reference internal" href="ex.html#ex-fs-budget"><span class="std std-numref">Exercise 4.9</span></a>). With continuous utility, indirect utility <span class="math notranslate nohighlight">\(v(p,m)\)</span> is continuous and demand is uhc; with strictly quasiconcave utility, demand is a continuous function. This is the continuity of excess demand that equilibrium existence proofs use.</p></li>
+<li><p><strong>Producer theory.</strong> Profit <span class="math notranslate nohighlight">\(\pi(p)\)</span> is continuous and supply is uhc in prices on any compact production set.</p></li>
+<li><p><strong>Games.</strong> With compact strategy sets and continuous payoffs, each player’s best-response correspondence is non-empty, compact-valued and uhc in the opponents’ strategies (take <span class="math notranslate nohighlight">\(\Gamma\)</span> constant). This is half of the hypotheses of Kakutani’s theorem in the proof of Nash’s theorem (<a class="reference internal" href="../ch8/fixed.html#thm-gt-nash">Theorem 8.7</a>).</p></li>
+<li><p><strong>Dynamic programming.</strong> If the reward and the feasible-choice correspondence are continuous, the Bellman operator maps continuous functions to continuous functions, so the value function is continuous and the optimal policy correspondence is uhc (<a class="reference internal" href="../ch8/fixed.html#sec-gt-fixed"><span class="std std-ref">Fixed-point theorems</span></a>).</p></li>
+<li><p><strong>Comparative statics without derivatives.</strong> Berge says when optimal choices move continuously; monotone comparative statics (Topkis, Milgrom–Shannon) says when they move in a predictable direction. Together they replace the implicit function theorem in settings without smoothness or interiority.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch4"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="compact.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">4.4. </span>Compactness</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ex.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">4.6. </span>Exercises</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correspondences">4.5.1. Correspondences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-continuous-correspondences">4.5.2. Building continuous correspondences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#berges-maximum-theorem">4.5.3. Berge’s maximum theorem</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

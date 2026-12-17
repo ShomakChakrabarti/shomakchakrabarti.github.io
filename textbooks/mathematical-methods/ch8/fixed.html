@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.5. Fixed-point theorems &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch8/fixed';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.6. Normed spaces, duality and weak topologies" href="weak.html" />
+    <link rel="prev" title="8.4. Product topologies and Tychonoff’s theorem" href="product.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">8. Why topology, and general topology</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Fixed-point theorems</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monotone-maps-on-lattices">8.5.1. Monotone maps on lattices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brouwer-and-kakutani">8.5.2. Brouwer and Kakutani</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-points-in-infinite-dimensions">8.5.3. Fixed points in infinite dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discontinuous-games">8.5.4. Discontinuous games</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-existence-fails">8.5.5. When existence fails</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="fixed-point-theorems">
+<span id="sec-gt-fixed"></span><h1><span class="section-number">8.5. </span>Fixed-point theorems<a class="headerlink" href="#fixed-point-theorems" title="Link to this heading">#</a></h1>
+<p>An equilibrium is a fixed point: a price vector that generates the excess demand that justifies it, a strategy profile in which each strategy is a best response to the others, a value function that reproduces itself under the Bellman operator, a belief that is confirmed by the behaviour it induces. There are four families of fixed-point theorems, and they rest on four different structures.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Theorem</p></th>
+<th class="head"><p>Structure used</p></th>
+<th class="head"><p>Delivers</p></th>
+<th class="head"><p>Typical use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Banach</p></td>
+<td><p>complete metric, contraction</p></td>
+<td><p>unique fixed point, algorithm, error bound</p></td>
+<td><p>dynamic programming</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tarski</p></td>
+<td><p>complete lattice, monotone map</p></td>
+<td><p>largest and smallest fixed points</p></td>
+<td><p>supermodular games</p></td>
+</tr>
+<tr class="row-even"><td><p>Brouwer</p></td>
+<td><p>compact convex set, continuous map</p></td>
+<td><p>existence only</p></td>
+<td><p>exchange economies</p></td>
+</tr>
+<tr class="row-odd"><td><p>Kakutani</p></td>
+<td><p>compact convex set, convex-valued closed-graph correspondence</p></td>
+<td><p>existence only</p></td>
+<td><p>Nash equilibrium</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Contractions were treated in <a class="reference internal" href="../ch3/complete.html#sec-ra-complete"><span class="std std-ref">Completeness</span></a> and applied to dynamic programming in <a class="reference internal" href="../ch7/dp.html#sec-fs-dp"><span class="std std-ref">Dynamic programming</span></a>; this section develops the other three families.</p>
+<section id="monotone-maps-on-lattices">
+<h2><span class="section-number">8.5.1. </span>Monotone maps on lattices<a class="headerlink" href="#monotone-maps-on-lattices" title="Link to this heading">#</a></h2>
+<p>Many economic fixed-point problems have <em>order</em> structure rather than a contraction: a higher price of a complement raises my best price; more investment by others raises my return to investing.</p>
+<div class="proof definition admonition" id="def-gt-lattice">
+<p class="admonition-title"><span class="caption-number">Definition 8.2 </span> (Lattices)</p>
+<section class="definition-content" id="proof-content">
+<p>A partially ordered set <span class="math notranslate nohighlight">\((L,\ge)\)</span> is a <em>lattice</em> if every pair <span class="math notranslate nohighlight">\(x,y\)</span> has a least upper bound <span class="math notranslate nohighlight">\(x\vee y\)</span> and a greatest lower bound <span class="math notranslate nohighlight">\(x\wedge y\)</span>, and a <em>complete lattice</em> if every subset has a supremum and an infimum. A compact box <span class="math notranslate nohighlight">\(\prod_i[a_i,b_i]\subseteq\R^n\)</span> with the componentwise order is a complete lattice. A map <span class="math notranslate nohighlight">\(T:L\to L\)</span> is <em>monotone</em> (isotone) if <span class="math notranslate nohighlight">\(x\ge y\Rightarrow Tx\ge Ty\)</span>.</p>
+</section>
+</div><div class="proof theorem admonition" id="thm-gt-tarski">
+<p class="admonition-title"><span class="caption-number">Theorem 8.4 </span> (Tarski)</p>
+<section class="theorem-content" id="proof-content">
+<p>A monotone map on a complete lattice has a non-empty set of fixed points, which is itself a complete lattice. In particular there are a smallest and a largest fixed point, <span class="math notranslate nohighlight">\(\underline x=\inf\{x:\ Tx\le x\}\)</span> and <span class="math notranslate nohighlight">\(\bar x=\sup\{x:\ Tx\ge x\}\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-gt-tarski">Theorem 8.4</a>)</p>
+<p>Order replaces distance (T7). Consider the set <span class="math notranslate nohighlight">\(U\)</span> of points that <span class="math notranslate nohighlight">\(T\)</span> pushes up, <span class="math notranslate nohighlight">\(Tx\ge x\)</span>. Its supremum <span class="math notranslate nohighlight">\(\bar x\)</span> is pushed up too (every element of <span class="math notranslate nohighlight">\(U\)</span> is below <span class="math notranslate nohighlight">\(\bar x\)</span>, so its image is below <span class="math notranslate nohighlight">\(T\bar x\)</span>), and pushing <span class="math notranslate nohighlight">\(\bar x\)</span> up keeps it in <span class="math notranslate nohighlight">\(U\)</span>, so it cannot be pushed strictly up. No continuity is used at all: monotonicity and completeness of the order are enough.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-tarski">Theorem 8.4</a></p>
+<p><strong>Step 1: <span class="math notranslate nohighlight">\(\bar x\)</span> is pushed up.</strong> Let <span class="math notranslate nohighlight">\(U=\{x:\ Tx\ge x\}\)</span> and <span class="math notranslate nohighlight">\(\bar x=\sup U\)</span> (complete lattice). For <span class="math notranslate nohighlight">\(x\in U\)</span>, <span class="math notranslate nohighlight">\(x\le\bar x\)</span> gives <span class="math notranslate nohighlight">\(x\le Tx\le T\bar x\)</span>. So <span class="math notranslate nohighlight">\(T\bar x\)</span> is an upper bound of <span class="math notranslate nohighlight">\(U\)</span>, hence <span class="math notranslate nohighlight">\(T\bar x\ge\bar x\)</span>.</p>
+<p><strong>Step 2: <span class="math notranslate nohighlight">\(\bar x\)</span> is fixed and largest.</strong> By monotonicity <span class="math notranslate nohighlight">\(T(T\bar x)\ge T\bar x\)</span>, so <span class="math notranslate nohighlight">\(T\bar x\in U\)</span> and <span class="math notranslate nohighlight">\(T\bar x\le\bar x\)</span>. Thus <span class="math notranslate nohighlight">\(T\bar x=\bar x\)</span>. Every fixed point lies in <span class="math notranslate nohighlight">\(U\)</span>, so lies below <span class="math notranslate nohighlight">\(\bar x\)</span>. The smallest fixed point is symmetric, and the lattice property of the fixed-point set is proved by applying the same argument to <span class="math notranslate nohighlight">\(T\)</span> restricted to suitable intervals.</p>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: supermodular games</p>
+<p>A game is <em>supermodular</em> if each strategy set is a complete lattice and each payoff <span class="math notranslate nohighlight">\(u_i(s_i,s_{-i})\)</span> has increasing differences in <span class="math notranslate nohighlight">\((s_i,s_{-i})\)</span> (and is supermodular in <span class="math notranslate nohighlight">\(s_i\)</span>): a higher action by others raises the marginal return to a higher own action. Topkis’s theorem then makes the largest and smallest best responses increasing in <span class="math notranslate nohighlight">\(s_{-i}\)</span>, so the best-response map is monotone and Tarski applies. Consequences (Milgrom and Roberts 1990; Vives 1990):</p>
+<ul class="simple">
+<li><p>pure-strategy equilibria exist, without any convexity or quasiconcavity, and there are largest and smallest equilibria;</p></li>
+<li><p>iterating best responses from the top (bottom) of the strategy space converges monotonically to the largest (smallest) equilibrium, and the set of serially undominated strategies lies between them, so if they coincide the game is dominance solvable;</p></li>
+<li><p>the extremal equilibria are increasing in any parameter that raises marginal returns (monotone comparative statics of equilibria).</p></li>
+</ul>
+<p>Examples include Bertrand competition with differentiated substitutes (prices are strategic complements), Diamond’s search model, network adoption, bank runs, and coordination games in macroeconomics. Cournot competition with two firms is supermodular after reversing the order on one firm’s quantity. Tarski is also the tool for monotone equilibria in auctions and Bayesian games (Athey 2001; McAdams 2003; Van Zandt and Vives 2007).</p>
+</div>
+<figure class="infoecon-lab"><iframe src="../_static/labs/best-response.html" data-lab="best-response" title="Best responses: contraction versus monotone iteration" loading="lazy" style="width:100%;height:1100px;border:1px solid var(--pst-color-border,#ddd);border-radius:8px"></iframe><figcaption>Interactive lab: Best responses: contraction versus monotone iteration &middot; <a href="../_static/labs/best-response.html" target="_blank" rel="noopener">open in a new tab</a></figcaption></figure></section>
+<section id="brouwer-and-kakutani">
+<h2><span class="section-number">8.5.2. </span>Brouwer and Kakutani<a class="headerlink" href="#brouwer-and-kakutani" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-gt-brouwer">
+<p class="admonition-title"><span class="caption-number">Theorem 8.5 </span> (Brouwer)</p>
+<section class="theorem-content" id="proof-content">
+<p>Every continuous map of a non-empty compact convex set <span class="math notranslate nohighlight">\(K\subseteq\R^n\)</span> into itself has a fixed point.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-brouwer">Theorem 8.5</a></p>
+<p><strong>Step 1: dimension one.</strong> <span class="math notranslate nohighlight">\(K=[a,b]\)</span>; let <span class="math notranslate nohighlight">\(g(x)=f(x)-x\)</span>. Then <span class="math notranslate nohighlight">\(g(a)\ge0\ge
+g(b)\)</span>, and the intermediate value theorem (<a class="reference internal" href="../ch5/ivt.html#thm-ra-ivt">Theorem 5.2</a>) gives <span class="math notranslate nohighlight">\(g(x^*)=0\)</span>.</p>
+<p><strong>Step 2: reduction to the simplex.</strong> A compact convex set with non-empty interior is homeomorphic to a closed ball and to a simplex, and fixed-point properties transfer through homeomorphisms; so it suffices to treat the simplex <span class="math notranslate nohighlight">\(\Delta=\{x\in\R^{n+1}_+:\ \sum x_i=1\}\)</span>.</p>
+<p><strong>Step 3: Sperner’s lemma (outline).</strong> Triangulate <span class="math notranslate nohighlight">\(\Delta\)</span> finely and label each vertex <span class="math notranslate nohighlight">\(x\)</span> by an index <span class="math notranslate nohighlight">\(i\)</span> with <span class="math notranslate nohighlight">\(f_i(x)\le x_i\)</span> and <span class="math notranslate nohighlight">\(x_i&gt;0\)</span> (such an <span class="math notranslate nohighlight">\(i\)</span> exists because both <span class="math notranslate nohighlight">\(f(x)\)</span> and <span class="math notranslate nohighlight">\(x\)</span> sum to one). Sperner’s combinatorial lemma guarantees a “fully labelled” small simplex. As the mesh goes to zero, compactness extracts a convergent sequence of such simplices (T2), shrinking to a point <span class="math notranslate nohighlight">\(x^*\)</span> with <span class="math notranslate nohighlight">\(f_i(x^*)\le x^*_i\)</span> for every <span class="math notranslate nohighlight">\(i\)</span>; summing, equality holds throughout, so <span class="math notranslate nohighlight">\(f(x^*)=x^*\)</span>. See Border (1985) for the details.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The combinatorial core is constructive (the Lemke–Howson and Scarf algorithms follow paths of almost fully labelled simplices), but the limit step is not; computing Brouwer fixed points is PPAD-complete in general, which is why computing Nash equilibria is hard.</p>
+</div>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common mistake</p>
+<p>Each hypothesis of Brouwer is needed. A rotation of a circle has no fixed point (not convex); <span class="math notranslate nohighlight">\(x\mapsto x+1\)</span> on <span class="math notranslate nohighlight">\(\R\)</span> has none (not compact); <span class="math notranslate nohighlight">\(x\mapsto x/2\)</span> on <span class="math notranslate nohighlight">\((0,1]\)</span> has none (not closed); a map that jumps has none (not continuous). In applications, the hypothesis that usually fails is continuity, because of indifference: a best response <em>function</em> jumps when the player switches between two optimal actions. Kakutani’s theorem fixes this by allowing the best response to be a set.</p>
+</div>
+<div class="proof theorem admonition" id="thm-gt-kakutani">
+<p class="admonition-title"><span class="caption-number">Theorem 8.6 </span> (Kakutani)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(K\subseteq\R^n\)</span> be non-empty, compact and convex, and <span class="math notranslate nohighlight">\(\Phi:K\rightrightarrows K\)</span> a correspondence with non-empty convex values and a closed graph. Then there is <span class="math notranslate nohighlight">\(x^*\in\Phi(x^*)\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-kakutani">Theorem 8.6</a></p>
+<p><strong>Step 1: approximate by functions.</strong> For each <span class="math notranslate nohighlight">\(m\)</span>, take a fine triangulation of a simplex containing <span class="math notranslate nohighlight">\(K\)</span> (or a partition of unity subordinate to a cover of <span class="math notranslate nohighlight">\(K\)</span> by <span class="math notranslate nohighlight">\(1/m\)</span>-balls) and define a continuous function <span class="math notranslate nohighlight">\(f_m\)</span> by choosing a point of <span class="math notranslate nohighlight">\(\Phi\)</span> at each vertex and interpolating linearly. Convex values guarantee the interpolated points are close to <span class="math notranslate nohighlight">\(\Phi\)</span> at nearby points.</p>
+<p><strong>Step 2: fixed points of the approximations.</strong> Brouwer gives <span class="math notranslate nohighlight">\(x_m=f_m(x_m)\)</span>. By construction <span class="math notranslate nohighlight">\(x_m\)</span> is a convex combination of points <span class="math notranslate nohighlight">\(y^j_m\in\Phi(z^j_m)\)</span> with all <span class="math notranslate nohighlight">\(z^j_m\)</span> within <span class="math notranslate nohighlight">\(1/m\)</span> of <span class="math notranslate nohighlight">\(x_m\)</span>.</p>
+<p><strong>Step 3: pass to the limit (T2).</strong> Extract convergent subsequences of <span class="math notranslate nohighlight">\(x_m\)</span>, of the <span class="math notranslate nohighlight">\(y^j_m\)</span> and of the weights (Carathéodory: at most <span class="math notranslate nohighlight">\(n+1\)</span> terms). The <span class="math notranslate nohighlight">\(z^j_m\)</span> converge to <span class="math notranslate nohighlight">\(x^*=\lim x_m\)</span>; the closed graph puts each limit <span class="math notranslate nohighlight">\(y^j\)</span> in <span class="math notranslate nohighlight">\(\Phi(x^*)\)</span>; and convexity of <span class="math notranslate nohighlight">\(\Phi(x^*)\)</span> puts their convex combination <span class="math notranslate nohighlight">\(x^*\)</span> in <span class="math notranslate nohighlight">\(\Phi(x^*)\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Each hypothesis is spent once: convex values in steps 1 and 3, the closed graph in step 3, compactness and convexity of <span class="math notranslate nohighlight">\(K\)</span> through Brouwer and the extraction.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-gt-nash">
+<p class="admonition-title"><span class="caption-number">Theorem 8.7 </span> (Nash 1950; Debreu, Glicksberg, Fan 1952)</p>
+<section class="theorem-content" id="proof-content">
+<p>(a) Every finite game has a Nash equilibrium in mixed strategies. (b) More generally, if each strategy set <span class="math notranslate nohighlight">\(S_i\)</span> is a non-empty compact convex subset of a Euclidean space and each <span class="math notranslate nohighlight">\(u_i\)</span> is continuous in <span class="math notranslate nohighlight">\(s\)</span> and quasiconcave in <span class="math notranslate nohighlight">\(s_i\)</span>, a pure-strategy Nash equilibrium exists.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-nash">Theorem 8.7</a></p>
+<p><strong>Step 1: the best-response correspondence.</strong> Let <span class="math notranslate nohighlight">\(S=\prod_iS_i\)</span> and <span class="math notranslate nohighlight">\(\Phi(s)=\prod_iBR_i(s_{-i})\)</span> with <span class="math notranslate nohighlight">\(BR_i(s_{-i})=\argmax_{t_i\in S_i}u_i(t_i,s_{-i})\)</span>. <span class="math notranslate nohighlight">\(S\)</span> is compact (Tychonoff, or Heine–Borel for finite products) and convex.</p>
+<p><strong>Step 2: the hypotheses of Kakutani.</strong> <span class="math notranslate nohighlight">\(BR_i(s_{-i})\)</span> is non-empty (Weierstrass) and convex (quasiconcavity: a convex combination of best responses is at least as good). <span class="math notranslate nohighlight">\(\Phi\)</span> has a closed graph: by Berge, or directly, if <span class="math notranslate nohighlight">\(s^n\to s\)</span>, <span class="math notranslate nohighlight">\(t^n\in\Phi(s^n)\)</span>, <span class="math notranslate nohighlight">\(t^n\to t\)</span> and some <span class="math notranslate nohighlight">\(t'_i\)</span> beat <span class="math notranslate nohighlight">\(t_i\)</span> against <span class="math notranslate nohighlight">\(s_{-i}\)</span>, continuity would make <span class="math notranslate nohighlight">\(t'_i\)</span> beat <span class="math notranslate nohighlight">\(t_i^n\)</span> against <span class="math notranslate nohighlight">\(s^n_{-i}\)</span> for large <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p><strong>Step 3: fixed points are equilibria.</strong> Kakutani gives <span class="math notranslate nohighlight">\(s^*\in\Phi(s^*)\)</span>: every player is best-responding. For (a), mixed strategies of a finite game form simplices and expected payoffs are linear (hence quasiconcave and continuous) in own mixed strategy.</p>
+</div>
+<div class="proof theorem admonition" id="thm-gt-walras">
+<p class="admonition-title"><span class="caption-number">Theorem 8.8 </span> (Existence of Walrasian equilibrium)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(z:\Delta\to\R^n\)</span> be an excess demand function on the price simplex that is continuous and satisfies Walras’ law <span class="math notranslate nohighlight">\(p\cdot z(p)=0\)</span>. Then there is <span class="math notranslate nohighlight">\(p^*\in\Delta\)</span> with <span class="math notranslate nohighlight">\(z(p^*)\le0\)</span>, with equality for every good whose price is positive.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-walras">Theorem 8.8</a></p>
+<p><strong>Step 1: the auctioneer’s correspondence.</strong> Define <span class="math notranslate nohighlight">\(\Phi(p)=\argmax_{q\in\Delta}q\cdot z(p)\)</span>: the auctioneer puts all weight on the goods in highest excess demand. <span class="math notranslate nohighlight">\(\Phi\)</span> has non-empty convex values (a face of the simplex) and a closed graph (Berge).</p>
+<p><strong>Step 2: the product map.</strong> Apply Kakutani to <span class="math notranslate nohighlight">\(p\mapsto\Phi(p)\)</span> on the compact convex set <span class="math notranslate nohighlight">\(\Delta\)</span> (here <span class="math notranslate nohighlight">\(\Phi\)</span> depends on <span class="math notranslate nohighlight">\(p\)</span> only through <span class="math notranslate nohighlight">\(z(p)\)</span>). At a fixed point <span class="math notranslate nohighlight">\(p^*\in\Phi(p^*)\)</span>: <span class="math notranslate nohighlight">\(q\cdot z(p^*)\le p^*\cdot z(p^*)=0\)</span> for all <span class="math notranslate nohighlight">\(q\in\Delta\)</span>, by Walras’ law.</p>
+<p><strong>Step 3: read off.</strong> Taking <span class="math notranslate nohighlight">\(q=e_k\)</span> gives <span class="math notranslate nohighlight">\(z_k(p^*)\le0\)</span> for each good. Then <span class="math notranslate nohighlight">\(0=p^*\cdot z(p^*)=\sum_kp^*_kz_k(p^*)\)</span> with every term non-positive, so <span class="math notranslate nohighlight">\(z_k(p^*)=0\)</span> whenever <span class="math notranslate nohighlight">\(p^*_k&gt;0\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Walras’ law is the economic content that makes the auctioneer’s best response consistent with market clearing: it is the “budget constraint” of the price-setter. Without it the fixed point says nothing.</p>
+</div>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: from excess demand to economies</p>
+<p>To apply <a class="reference internal" href="#thm-gt-walras">Theorem 8.8</a> to an exchange economy one must deal with the boundary of the simplex, where some prices are zero and demand is not defined. Standard routes: truncate consumption sets to a large compact box so that demand is defined and continuous everywhere (by Berge), find an equilibrium of the truncated economy, and show the truncation does not bind (Arrow and Debreu 1954; Debreu 1959). With production, one adds firms whose supply correspondences are uhc and convex-valued, and Kakutani’s theorem replaces the function version. The Sonnenschein–Mantel–Debreu theorem shows that continuity and Walras’ law are essentially <em>all</em> that the theory implies about aggregate excess demand, so existence (but not uniqueness or stability) is the most one can hope for in general.</p>
+</div>
+</section>
+<section id="fixed-points-in-infinite-dimensions">
+<h2><span class="section-number">8.5.3. </span>Fixed points in infinite dimensions<a class="headerlink" href="#fixed-points-in-infinite-dimensions" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-gt-schauder">
+<p class="admonition-title"><span class="caption-number">Theorem 8.9 </span> (Schauder)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(C\)</span> be a non-empty compact convex subset of a normed space and <span class="math notranslate nohighlight">\(T:C\to C\)</span> continuous. Then <span class="math notranslate nohighlight">\(T\)</span> has a fixed point.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-schauder">Theorem 8.9</a></p>
+<p><strong>Step 1: finite-dimensional approximation.</strong> Given <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span>, cover <span class="math notranslate nohighlight">\(C\)</span> by finitely many balls <span class="math notranslate nohighlight">\(B_\varepsilon(c_1),\dots,B_\varepsilon(c_m)\)</span> (total boundedness). The <em>Schauder projection</em></p>
+<div class="math notranslate nohighlight">
+\[
+P_\varepsilon(x)=\frac{\sum_j\lambda_j(x)c_j}{\sum_j\lambda_j(x)},\qquad
+  \lambda_j(x)=\max\{0,\varepsilon-\|x-c_j\|\},
+\]</div>
+<p>is continuous, maps <span class="math notranslate nohighlight">\(C\)</span> into the convex hull <span class="math notranslate nohighlight">\(C_\varepsilon\)</span> of <span class="math notranslate nohighlight">\(c_1,\dots,c_m\)</span> (a compact convex subset of a finite-dimensional space), and satisfies <span class="math notranslate nohighlight">\(\|P_\varepsilon(x)-x\|&lt;\varepsilon\)</span>, since it averages points within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(x\)</span>.</p>
+<p><strong>Step 2: Brouwer.</strong> <span class="math notranslate nohighlight">\(P_\varepsilon\circ T\)</span> maps <span class="math notranslate nohighlight">\(C_\varepsilon\)</span> into itself continuously, so it has a fixed point <span class="math notranslate nohighlight">\(x_\varepsilon\)</span> by <a class="reference internal" href="#thm-gt-brouwer">Theorem 8.5</a>, and <span class="math notranslate nohighlight">\(\|T(x_\varepsilon)-x_\varepsilon\|=\|T(x_\varepsilon)-P_\varepsilon T(x_\varepsilon)\|&lt;\varepsilon\)</span>.</p>
+<p><strong>Step 3: compactness.</strong> Let <span class="math notranslate nohighlight">\(\varepsilon=1/n\)</span>. A subsequence of <span class="math notranslate nohighlight">\(x_{1/n}\)</span> converges to some <span class="math notranslate nohighlight">\(x\in C\)</span>, and continuity of <span class="math notranslate nohighlight">\(T\)</span> gives <span class="math notranslate nohighlight">\(\|Tx-x\|=0\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>An approximate fixed point at every scale, plus compactness to take a limit: the same pattern as the proof of Weierstrass’s extreme value theorem, with Brouwer supplying the approximate solutions.</p>
+</div>
+</div>
+<p>Schauder needs a <em>norm-compact</em> convex set, which in function spaces usually comes from Arzelà–Ascoli: one shows that the equilibrium operator maps a set of uniformly bounded, uniformly Lipschitz functions into itself. The Kakutani–Fan–Glicksberg theorem extends Kakutani’s theorem to compact convex subsets of locally convex Hausdorff spaces (including spaces with weak and weak<span class="math notranslate nohighlight">\(^*\)</span> topologies): an upper hemicontinuous correspondence with non-empty closed convex values from such a set into itself has a fixed point. Its main use in game theory is the following.</p>
+<div class="proof theorem admonition" id="thm-gt-glicksberg">
+<p class="admonition-title"><span class="caption-number">Theorem 8.10 </span> (Glicksberg 1952)</p>
+<section class="theorem-content" id="proof-content">
+<p>In a game with finitely many players, compact metric pure-strategy spaces <span class="math notranslate nohighlight">\(A_i\)</span> and continuous payoffs <span class="math notranslate nohighlight">\(u_i:A\to\R\)</span>, a Nash equilibrium in mixed strategies exists.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-glicksberg">Theorem 8.10</a></p>
+<p><strong>Step 1: the mixed-strategy spaces.</strong> Let <span class="math notranslate nohighlight">\(\Delta_i\)</span> be the Borel probability measures on <span class="math notranslate nohighlight">\(A_i\)</span> with the topology of weak convergence (<a class="reference internal" href="wconv.html#sec-gt-wconv"><span class="std std-ref">Weak convergence of probability measures</span></a>). It is convex, and compact by Prokhorov’s theorem (every family of measures on a compact metric space is tight, <a class="reference internal" href="wconv.html#thm-gt-prok">Theorem 8.18</a>); it sits inside the dual of <span class="math notranslate nohighlight">\(C(A_i)\)</span> with the weak<span class="math notranslate nohighlight">\(^*\)</span> topology, a locally convex Hausdorff space.</p>
+<p><strong>Step 2: continuity of expected payoffs.</strong> The expected payoff <span class="math notranslate nohighlight">\(U_i(\sigma)=\int u_i\,d(\sigma_1\otimes\cdots\otimes\sigma_n)\)</span> is continuous on <span class="math notranslate nohighlight">\(\prod_j\Delta_j\)</span>: if <span class="math notranslate nohighlight">\(\sigma^k\to\sigma\)</span> weakly coordinatewise, the product measures converge weakly (approximate <span class="math notranslate nohighlight">\(u_i\)</span> uniformly by finite sums of products <span class="math notranslate nohighlight">\(g_1(a_1)\cdots g_n(a_n)\)</span>, using <a class="reference internal" href="../ch7/approx.html#thm-fs-stone">Theorem 7.8</a>, for which convergence is immediate).</p>
+<p><strong>Step 3: best responses and Kakutani–Fan–Glicksberg.</strong> The best-response correspondence <span class="math notranslate nohighlight">\(\sigma\mapsto\prod_i\argmax_{\tau_i\in\Delta_i}U_i(\tau_i,\sigma_{-i})\)</span> has non-empty values (continuous function on a compact set), convex values (<span class="math notranslate nohighlight">\(U_i\)</span> is linear in <span class="math notranslate nohighlight">\(\tau_i\)</span>), and a closed graph (Berge, <a class="reference internal" href="../ch4/corr.html#thm-fs-berge">Theorem 4.9</a>, whose proof goes through with nets). A fixed point is a mixed equilibrium.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The three ingredients of Nash’s theorem, compactness, convexity and continuity, are each supplied by a piece of this part: Prokhorov, linearity of expectation, and Stone–Weierstrass.</p>
+</div>
+</div>
+</section>
+<section id="discontinuous-games">
+<h2><span class="section-number">8.5.4. </span>Discontinuous games<a class="headerlink" href="#discontinuous-games" title="Link to this heading">#</a></h2>
+<p>Many economic games have discontinuous payoffs: in Bertrand competition a firm’s demand jumps when it undercuts its rival; in auctions, payoffs jump at ties; in Hotelling location–price games, demand jumps when one firm’s price makes it worthwhile for all consumers to travel to it; in timing games (wars of attrition, preemption), payoffs jump when moves coincide. Kakutani’s theorem then does not apply, and equilibria can fail to exist: d’Aspremont, Gabszewicz and Thisse (1979) showed that Hotelling’s model with linear transport costs has no pure-strategy price equilibrium when the firms are located close together, and that quadratic transport costs restore existence by making demand continuous and profits quasiconcave.</p>
+<p>Existence theorems for discontinuous games identify the weakest form of continuity that still prevents a “gap” at the candidate equilibrium.</p>
+<div class="proof definition admonition" id="def-gt-brs">
+<p class="admonition-title"><span class="caption-number">Definition 8.3 </span> (Better-reply security; Reny 1999)</p>
+<section class="definition-content" id="proof-content">
+<p>Let each <span class="math notranslate nohighlight">\(A_i\)</span> be a non-empty compact convex subset of a topological vector space and <span class="math notranslate nohighlight">\(u=(u_1,\dots,u_n)\)</span> the payoff vector. The game is <em>better-reply secure</em> if whenever <span class="math notranslate nohighlight">\(a^*\)</span> is not a Nash equilibrium and <span class="math notranslate nohighlight">\((a^*,u^*)\)</span> is in the closure of the graph of <span class="math notranslate nohighlight">\(u\)</span>, some player <span class="math notranslate nohighlight">\(i\)</span> has an action <span class="math notranslate nohighlight">\(\bar a_i\)</span> that <em>secures</em> a payoff strictly above <span class="math notranslate nohighlight">\(u^*_i\)</span> at <span class="math notranslate nohighlight">\(a^*\)</span>: there are <span class="math notranslate nohighlight">\(\eta&gt;0\)</span> and a neighbourhood <span class="math notranslate nohighlight">\(V\)</span> of <span class="math notranslate nohighlight">\(a^*_{-i}\)</span> with <span class="math notranslate nohighlight">\(u_i(\bar a_i,a_{-i})\ge u^*_i+\eta\)</span> for all <span class="math notranslate nohighlight">\(a_{-i}\in V\)</span>.</p>
+</section>
+</div><div class="proof theorem admonition" id="thm-gt-reny">
+<p class="admonition-title"><span class="caption-number">Theorem 8.11 </span> (Reny 1999 (statement))</p>
+<section class="theorem-content" id="proof-content">
+<p>If the game is better-reply secure and each <span class="math notranslate nohighlight">\(u_i\)</span> is quasiconcave in <span class="math notranslate nohighlight">\(a_i\)</span>, a pure-strategy Nash equilibrium exists. Applied to the mixed extension, better-reply security of the mixed extension gives a mixed equilibrium.</p>
+</section>
+</div><p>The condition is checked in applications through two simpler properties: <em>payoff security</em> (each player can guarantee, against small perturbations of others’ actions, almost her current payoff) and <em>reciprocal upper semicontinuity</em> (if one player’s payoff jumps down in a limit, another’s jumps up, as in a tie that transfers an object). First-price auctions with suitable tie-breaking, Bertrand games and many timing games satisfy them. Earlier, Dasgupta and Maskin (1986) gave conditions based on the geometry of the discontinuity set and upper semicontinuity of the sum of payoffs; Jackson, Simon, Swinkels and Zame (2002) showed that in auctions an equilibrium exists once the tie-breaking rule is chosen endogenously as part of the equilibrium. The modelling lesson is that tie-breaking rules and the exact specification of what happens at discontinuities are not innocuous: they are what existence depends on.</p>
+</section>
+<section id="when-existence-fails">
+<h2><span class="section-number">8.5.5. </span>When existence fails<a class="headerlink" href="#when-existence-fails" title="Link to this heading">#</a></h2>
+<p>Knowing the counterexamples is as important as knowing the theorems, because they show which assumption is doing the work.</p>
+<ul class="simple">
+<li><p><strong>No pure equilibrium in finite games</strong> (matching pennies): best responses are not convex-valued. Mixing convexifies.</p></li>
+<li><p><strong>No equilibrium in discontinuous games</strong> (Hotelling with linear costs and nearby locations): payoffs are neither continuous nor quasiconcave.</p></li>
+<li><p><strong>No optimal contract</strong> (Mirrlees, <a class="reference internal" href="../ch4/compact.html#ex-fs-mirrlees">Example 4.3</a>): the feasible set is not compact.</p></li>
+<li><p><strong>No stationary equilibrium in stochastic games.</strong> Levy (2013) constructed discounted stochastic games with a continuum of states and finitely many actions in which no stationary Markov perfect equilibrium exists. Existence of stationary equilibria with uncountable state spaces requires extra structure, such as transitions that are absolutely continuous with respect to a fixed measure and suitably noisy (Nowak and Raghavan 1992 obtain correlated stationary equilibria; Duggan 2012 obtains stationary equilibria in games with a noise component). The difficulty is precisely topological: the space of measurable stationary strategies has no topology in which it is compact and payoffs are continuous at the same time.</p></li>
+<li><p><strong>No Walrasian equilibrium in infinite economies</strong> without conditions linking the topology on commodities to preferences (<a class="reference internal" href="weak.html#sec-gt-weak"><span class="std std-ref">Normed spaces, duality and weak topologies</span></a>): the price functionals that would support an allocation may not exist in the dual of the commodity space.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch8"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="product.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">8.4. </span>Product topologies and Tychonoff’s theorem</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="weak.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">8.6. </span>Normed spaces, duality and weak topologies</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monotone-maps-on-lattices">8.5.1. Monotone maps on lattices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brouwer-and-kakutani">8.5.2. Brouwer and Kakutani</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-points-in-infinite-dimensions">8.5.3. Fixed points in infinite dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discontinuous-games">8.5.4. Discontinuous games</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-existence-fails">8.5.5. When existence fails</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

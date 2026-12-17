@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.3. Sequences and limits &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/seq';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.4. Metric spaces" href="metric.html" />
+    <link rel="prev" title="3.2. The real line and completeness" href="reals.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">3. Limits, sequences, and open and closed sets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. Why topology, and general topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Sequences and limits</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first">3.3.1. Intuition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">3.3.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proving-that-a-sequence-converges">3.3.3. Proving that a sequence converges</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-theorems-about-limits">3.3.4. First theorems about limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monotone-sequences-subsequences-and-cauchy-sequences">3.3.5. Monotone sequences, subsequences and Cauchy sequences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#completeness-and-its-equivalent-forms">3.3.6. Completeness and its equivalent forms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits-superior-and-inferior">3.3.7. Limits superior and inferior</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#series-discounting-and-patience">3.3.8. Series, discounting and patience</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="sequences-and-limits">
+<span id="sec-ra-seq"></span><h1><span class="section-number">3.3. </span>Sequences and limits<a class="headerlink" href="#sequences-and-limits" title="Link to this heading">#</a></h1>
+<p>Sequences are the main tool of this part. Iterating a Bellman operator, updating beliefs, running an estimator on larger samples, best-responding round after round, approximating a supremum: each produces a sequence, and the question is always whether it converges, how fast, and to what.</p>
+<section id="intuition-first">
+<h2><span class="section-number">3.3.1. </span>Intuition first<a class="headerlink" href="#intuition-first" title="Link to this heading">#</a></h2>
+<p>Many people describe convergence as “the terms get closer and closer to <span class="math notranslate nohighlight">\(a\)</span>”. Try this on <span class="math notranslate nohighlight">\(x_n=1+1/n\)</span>. The terms get closer and closer to <span class="math notranslate nohighlight">\(1\)</span>, which is right; but they also get closer and closer to <span class="math notranslate nohighlight">\(0\)</span>, and to <span class="math notranslate nohighlight">\(-7\)</span>. “Closer and closer” says that the distance falls; it does not say that it falls <em>to zero</em>. A second attempt: “the terms get arbitrarily close to <span class="math notranslate nohighlight">\(a\)</span>”. Try it on <span class="math notranslate nohighlight">\(x_n=(-1)^n\)</span>: the terms are equal to <span class="math notranslate nohighlight">\(1\)</span> infinitely often, so they get arbitrarily close to <span class="math notranslate nohighlight">\(1\)</span>, but the sequence does not converge. “Arbitrarily close” must hold for the <em>whole tail</em>, not just for some terms. The informal description that survives both tests is:  whatever tolerance you name, <em>all</em> terms from some point on are within that tolerance of <span class="math notranslate nohighlight">\(a\)</span>.  The formal definition writes “tolerance” as <span class="math notranslate nohighlight">\(\varepsilon\)</span> and “some point” as <span class="math notranslate nohighlight">\(N\)</span>.</p>
+</section>
+<section id="definition-first">
+<h2><span class="section-number">3.3.2. </span>Definition first<a class="headerlink" href="#definition-first" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="def-ra-conv">
+<p class="admonition-title"><span class="caption-number">Definition 3.2 </span> (Convergence of a sequence)</p>
+<section class="definition-content" id="proof-content">
+<p>A sequence <span class="math notranslate nohighlight">\((x_n)\)</span> of real numbers <em>converges</em> to <span class="math notranslate nohighlight">\(a\)</span>, written <span class="math notranslate nohighlight">\(x_n\to a\)</span> or <span class="math notranslate nohighlight">\(\lim_nx_n=a\)</span>, if and only if</p>
+<div class="math notranslate nohighlight">
+\[
+\forall\varepsilon&gt;0\ \ \exists N\in\N\ \ \text{such that}\ \ \forall n\ge N,\ \ |x_n-a|&lt;\varepsilon .
+\]</div>
+<p>The same definition, with <span class="math notranslate nohighlight">\(|x_n-a|\)</span> replaced by a distance <span class="math notranslate nohighlight">\(d(x_n,a)\)</span>, applies in any metric space (<a class="reference internal" href="metric.html#sec-ra-metric"><span class="std std-ref">Metric spaces</span></a>).</p>
+</section>
+</div><div class="think think-reading admonition">
+<p class="admonition-title">Reading the definition: <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(N\)</span></p>
+<p>Read from the end. “<span class="math notranslate nohighlight">\(|x_n-a|&lt;\varepsilon\)</span>”: the <span class="math notranslate nohighlight">\(n\)</span>-th term is within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(a\)</span>; draw a horizontal band of half-width <span class="math notranslate nohighlight">\(\varepsilon\)</span> around <span class="math notranslate nohighlight">\(a\)</span> on a plot of <span class="math notranslate nohighlight">\(x_n\)</span> against <span class="math notranslate nohighlight">\(n\)</span>. “<span class="math notranslate nohighlight">\(\forall n\ge N\)</span>”: every term from <span class="math notranslate nohighlight">\(N\)</span> on lies in the band, not just some of them. “<span class="math notranslate nohighlight">\(\exists N\)</span>”: there is such a cut-off; it may be large. “<span class="math notranslate nohighlight">\(\forall\varepsilon&gt;0\)</span>”: whatever band you draw, however thin. The order of the quantifiers matters: <span class="math notranslate nohighlight">\(N\)</span> is chosen <em>after</em> <span class="math notranslate nohighlight">\(\varepsilon\)</span>, so <span class="math notranslate nohighlight">\(N\)</span> may depend on <span class="math notranslate nohighlight">\(\varepsilon\)</span>. Thinner bands need later cut-offs. Reversing the order, <span class="math notranslate nohighlight">\(\exists N\ \forall\varepsilon\)</span>, would say that from <span class="math notranslate nohighlight">\(N\)</span> on every term is within every <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(a\)</span>, that is, equal to <span class="math notranslate nohighlight">\(a\)</span>: an eventually constant sequence.</p>
+</div>
+<p>In computation, <span class="math notranslate nohighlight">\(N(\varepsilon)\)</span> has a concrete meaning: it is the number of iterations needed to reach accuracy <span class="math notranslate nohighlight">\(\varepsilon\)</span>. The dependence of <span class="math notranslate nohighlight">\(N\)</span> on <span class="math notranslate nohighlight">\(\varepsilon\)</span> is the <em>rate of convergence</em>, and it is the first thing a referee asks about a numerical method.</p>
+</section>
+<section id="proving-that-a-sequence-converges">
+<h2><span class="section-number">3.3.3. </span>Proving that a sequence converges<a class="headerlink" href="#proving-that-a-sequence-converges" title="Link to this heading">#</a></h2>
+<div class="think think-skeleton admonition">
+<p class="admonition-title">Proof skeleton: proving <span class="math notranslate nohighlight">\(x_n\to a\)</span></p>
+<p>The conclusion has the form <span class="math notranslate nohighlight">\(\forall\varepsilon\ \exists N\ \forall n\ge N:\ \dots\)</span>, so the proof has the form:  Let <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> be arbitrary. <em>[Choose <span class="math notranslate nohighlight">\(N\)</span>, depending on <span class="math notranslate nohighlight">\(\varepsilon\)</span>.]</em> Let <span class="math notranslate nohighlight">\(n\ge
+N\)</span>. <em>[Show <span class="math notranslate nohighlight">\(|x_n-a|&lt;\varepsilon\)</span>.]</em> Since <span class="math notranslate nohighlight">\(\varepsilon\)</span> was arbitrary, <span class="math notranslate nohighlight">\(x_n\to a\)</span>.  In practice you work backwards: start from <span class="math notranslate nohighlight">\(|x_n-a|&lt;\varepsilon\)</span>, find a condition on <span class="math notranslate nohighlight">\(n\)</span> that guarantees it, and only then go back and write “choose <span class="math notranslate nohighlight">\(N\)</span> = …”.</p>
+</div>
+<div class="proof example admonition" id="ex-ra-iter">
+<p class="admonition-title"><span class="caption-number">Example 3.1 </span> (How many value-function iterations?)</p>
+<section class="example-content" id="proof-content">
+<p>Value-function iteration with discount factor <span class="math notranslate nohighlight">\(\beta\in(0,1)\)</span> produces errors bounded by <span class="math notranslate nohighlight">\(e_n=\beta^nC\)</span> for a constant <span class="math notranslate nohighlight">\(C&gt;0\)</span> (<a class="reference internal" href="complete.html#thm-ra-banach">Theorem 3.6</a>). We show <span class="math notranslate nohighlight">\(e_n\to0\)</span>. Let <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span>. We need <span class="math notranslate nohighlight">\(\beta^nC&lt;\varepsilon\)</span>, that is, <span class="math notranslate nohighlight">\(n&gt;\ln(\varepsilon/C)/\ln\beta\)</span> (dividing by <span class="math notranslate nohighlight">\(\ln\beta&lt;0\)</span> reverses the inequality). So choose any integer <span class="math notranslate nohighlight">\(N&gt;\ln(\varepsilon/C)/\ln\beta\)</span>. Then for <span class="math notranslate nohighlight">\(n\ge N\)</span>, <span class="math notranslate nohighlight">\(\beta^nC\le\beta^NC&lt;\varepsilon\)</span>. The cut-off grows like <span class="math notranslate nohighlight">\(\ln(1/\varepsilon)/\ln(1/\beta)\)</span>: each extra digit of accuracy costs a fixed number of iterations, and that number explodes as <span class="math notranslate nohighlight">\(\beta\to1\)</span>. With <span class="math notranslate nohighlight">\(\beta=0.99\)</span>, one more digit costs about <span class="math notranslate nohighlight">\(229\)</span> iterations. This is why quarterly macro models are slow to solve by naive iteration, and why acceleration methods matter.</p>
+</section>
+</div><div class="think think-misconception admonition">
+<p class="admonition-title">Misconception: “consecutive terms getting close means convergence”</p>
+<p>Numerical codes usually stop when <span class="math notranslate nohighlight">\(\|v_{n+1}-v_n\|&lt;\text{tol}\)</span>. Small successive differences do not imply convergence: the partial sums <span class="math notranslate nohighlight">\(s_n=1+\frac12+\dots+\frac1n\)</span> have <span class="math notranslate nohighlight">\(s_{n+1}-s_n=\frac1{n+1}\to0\)</span>, yet <span class="math notranslate nohighlight">\(s_n\to\infty\)</span>. What the stopping rule needs is a theorem linking the step to the distance from the limit. For a contraction with modulus <span class="math notranslate nohighlight">\(\beta\)</span>, <span class="math notranslate nohighlight">\(\|v_n-v^*\|\le\frac{\beta}{1-\beta}\|v_n-v_{n-1}\|\)</span> (<a class="reference internal" href="complete.html#thm-ra-banach">Theorem 3.6</a>), so the rule is valid but the tolerance must be scaled by <span class="math notranslate nohighlight">\((1-\beta)/\beta\)</span>: with <span class="math notranslate nohighlight">\(\beta=0.99\)</span>, a step of <span class="math notranslate nohighlight">\(10^{-6}\)</span> only guarantees an error below about <span class="math notranslate nohighlight">\(10^{-4}\)</span>.</p>
+</div>
+</section>
+<section id="first-theorems-about-limits">
+<h2><span class="section-number">3.3.4. </span>First theorems about limits<a class="headerlink" href="#first-theorems-about-limits" title="Link to this heading">#</a></h2>
+<div class="proof proposition admonition" id="prop-ra-unique">
+<p class="admonition-title"><span class="caption-number">Proposition 3.2 </span> (Limits are unique)</p>
+<section class="proposition-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(x_n\to a\)</span> and <span class="math notranslate nohighlight">\(x_n\to b\)</span>, then <span class="math notranslate nohighlight">\(a=b\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ra-unique">Proposition 3.2</a></p>
+<p><strong>Two tails, one tolerance.</strong> Suppose <span class="math notranslate nohighlight">\(a\ne b\)</span> and let <span class="math notranslate nohighlight">\(\varepsilon=|a-b|/2&gt;0\)</span>. There are <span class="math notranslate nohighlight">\(N_1\)</span>, <span class="math notranslate nohighlight">\(N_2\)</span> with <span class="math notranslate nohighlight">\(|x_n-a|&lt;\varepsilon\)</span> for <span class="math notranslate nohighlight">\(n\ge N_1\)</span> and <span class="math notranslate nohighlight">\(|x_n-b|&lt;\varepsilon\)</span> for <span class="math notranslate nohighlight">\(n\ge N_2\)</span>. For <span class="math notranslate nohighlight">\(n\ge\max\{N_1,N_2\}\)</span>, the triangle inequality gives <span class="math notranslate nohighlight">\(|a-b|\le|a-x_n|+|x_n-b|&lt;2\varepsilon=|a-b|\)</span>, a contradiction.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The two bands of half-width <span class="math notranslate nohighlight">\(|a-b|/2\)</span> around <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are disjoint, so the tail cannot sit in both. Taking the maximum of <span class="math notranslate nohighlight">\(N_1\)</span> and <span class="math notranslate nohighlight">\(N_2\)</span> is how a proof uses two “eventually” statements at once.</p>
+</div>
+</div>
+<div class="think think-whynot admonition">
+<p class="admonition-title">Why not another route: “why <span class="math notranslate nohighlight">\(\varepsilon/2\)</span> and not <span class="math notranslate nohighlight">\(\varepsilon\)</span>?”</p>
+<p>With <span class="math notranslate nohighlight">\(\varepsilon=|a-b|\)</span> the argument ends with <span class="math notranslate nohighlight">\(|a-b|&lt;2|a-b|\)</span>, which is true and proves nothing. The choice of <span class="math notranslate nohighlight">\(\varepsilon\)</span> is made at the end and written at the beginning: you see that the triangle inequality will add two tolerances, so you choose each to be half of what you need. The same “divide the tolerance among the pieces” move gives the <span class="math notranslate nohighlight">\(\varepsilon/3\)</span> arguments of Arzelà–Ascoli and of the consistency of estimators later in the part.</p>
+</div>
+<div class="proof proposition admonition" id="prop-ra-bdd">
+<p class="admonition-title"><span class="caption-number">Proposition 3.3 </span> (Convergent sequences are bounded)</p>
+<section class="proposition-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(x_n\to a\)</span>, then there is <span class="math notranslate nohighlight">\(M\)</span> with <span class="math notranslate nohighlight">\(|x_n|\le M\)</span> for all <span class="math notranslate nohighlight">\(n\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ra-bdd">Proposition 3.3</a></p>
+<p><strong>Use one tolerance, then handle finitely many terms.</strong> Take <span class="math notranslate nohighlight">\(\varepsilon=1\)</span>: there is <span class="math notranslate nohighlight">\(N\)</span> with <span class="math notranslate nohighlight">\(|x_n-a|&lt;1\)</span>, so <span class="math notranslate nohighlight">\(|x_n|&lt;|a|+1\)</span>, for <span class="math notranslate nohighlight">\(n\ge N\)</span>. Let <span class="math notranslate nohighlight">\(M=\max\{|x_1|,\dots,|x_{N-1}|,|a|+1\}\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The definition controls the tail; the finitely many early terms are bounded because a finite set of numbers has a maximum. Splitting into “a tail controlled by the definition” and “finitely many exceptions” is a pattern you will use constantly.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-ra-alg">
+<p class="admonition-title"><span class="caption-number">Theorem 3.1 </span> (Algebra and order of limits)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(x_n\to a\)</span> and <span class="math notranslate nohighlight">\(y_n\to b\)</span>. Then</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> <span class="math notranslate nohighlight">\(x_n+y_n\to a+b\)</span> and <span class="math notranslate nohighlight">\(x_ny_n\to ab\)</span>;</p></li>
+<li><p><strong>(b)</strong> if <span class="math notranslate nohighlight">\(b\ne0\)</span>, then <span class="math notranslate nohighlight">\(y_n\ne0\)</span> for large <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(x_n/y_n\to a/b\)</span>;</p></li>
+<li><p><strong>(c)</strong> if <span class="math notranslate nohighlight">\(x_n\le y_n\)</span> for all <span class="math notranslate nohighlight">\(n\)</span>, then <span class="math notranslate nohighlight">\(a\le b\)</span>;</p></li>
+<li><p><strong>(d)</strong> if <span class="math notranslate nohighlight">\(x_n&lt;y_n\)</span> for all <span class="math notranslate nohighlight">\(n\)</span>, it still only follows that <span class="math notranslate nohighlight">\(a\le b\)</span>.</p></li>
+</ul>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-ra-alg">Theorem 3.1</a></p>
+<p><strong>(a), sums.</strong> Given <span class="math notranslate nohighlight">\(\varepsilon\)</span>, take <span class="math notranslate nohighlight">\(N\)</span> with <span class="math notranslate nohighlight">\(|x_n-a|&lt;\varepsilon/2\)</span> and <span class="math notranslate nohighlight">\(|y_n-b|&lt;\varepsilon/2\)</span> for <span class="math notranslate nohighlight">\(n\ge N\)</span>; add.</p>
+<p><strong>(a), products.</strong> Write <span class="math notranslate nohighlight">\(x_ny_n-ab=x_n(y_n-b)+b(x_n-a)\)</span>. By <a class="reference internal" href="#prop-ra-bdd">Proposition 3.3</a>, <span class="math notranslate nohighlight">\(|x_n|\le M\)</span>. Given <span class="math notranslate nohighlight">\(\varepsilon\)</span>, take <span class="math notranslate nohighlight">\(N\)</span> with <span class="math notranslate nohighlight">\(|y_n-b|&lt;\varepsilon/(2M)\)</span> and <span class="math notranslate nohighlight">\(|x_n-a|&lt;\varepsilon/(2|b|+1)\)</span> for <span class="math notranslate nohighlight">\(n\ge N\)</span>. Then <span class="math notranslate nohighlight">\(|x_ny_n-ab|\le M|y_n-b|+|b||x_n-a|&lt;\varepsilon/2+\varepsilon/2\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The add-and-subtract step splits the error into “error in <span class="math notranslate nohighlight">\(y\)</span> times something bounded” and “error in <span class="math notranslate nohighlight">\(x\)</span> times a constant”; boundedness of convergent sequences is exactly what makes the first piece controllable. The <span class="math notranslate nohighlight">\(+1\)</span> in <span class="math notranslate nohighlight">\(2|b|+1\)</span> only avoids dividing by zero when <span class="math notranslate nohighlight">\(b=0\)</span>.</p>
+</div>
+<p><strong>(b).</strong> For large <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(|y_n-b|&lt;|b|/2\)</span>, so <span class="math notranslate nohighlight">\(|y_n|&gt;|b|/2&gt;0\)</span>. Then <span class="math notranslate nohighlight">\(|1/y_n-1/b|=|b-y_n|/(|y_n||b|)&lt;2|y_n-b|/|b|^2\to0\)</span>; apply (a).</p>
+<p><strong>(c), by contradiction.</strong> If <span class="math notranslate nohighlight">\(a&gt;b\)</span>, let <span class="math notranslate nohighlight">\(\varepsilon=(a-b)/2\)</span>; for large <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(x_n&gt;a-\varepsilon=b+\varepsilon&gt;y_n\)</span>, contradicting <span class="math notranslate nohighlight">\(x_n\le y_n\)</span>.</p>
+<p><strong>(d).</strong> <span class="math notranslate nohighlight">\(x_n=0&lt;y_n=1/n\)</span>, yet both limits are <span class="math notranslate nohighlight">\(0\)</span>.</p>
+</div>
+<div class="think think-research admonition">
+<p class="admonition-title">In research: weak inequalities survive limits, strict ones do not</p>
+<p>Part (d) is a modelling principle. Take a sequence of mechanisms, each satisfying a <em>strict</em> incentive constraint, whose revenues approach the supremum. In the limit the incentive constraint may hold only with equality, and the limit mechanism may not satisfy the strict version. This is why mechanism design writes incentive and participation constraints as weak inequalities and assumes the agent breaks indifference in the principal’s favour. With weak inequalities the feasible set is closed (<a class="reference internal" href="open.html#sec-ra-open"><span class="std std-ref">Open and closed sets</span></a>), so a limit of feasible mechanisms is feasible, and the supremum can be attained. With strict inequalities it typically cannot. In monopoly pricing with a known value <span class="math notranslate nohighlight">\(v\)</span> and a buyer who must strictly prefer to buy, every price <span class="math notranslate nohighlight">\(p&lt;v\)</span> is feasible and no price is optimal. The “tie-breaking in favour of the principal” convention is a closure assumption, not a behavioural one.</p>
+</div>
+<div class="think think-whynot admonition">
+<p class="admonition-title">Why not another route: proving <span class="math notranslate nohighlight">\(x_n^2\to a^2\)</span> directly</p>
+<p>You could prove <span class="math notranslate nohighlight">\(x_n^2\to a^2\)</span> from the definition: <span class="math notranslate nohighlight">\(|x_n^2-a^2|=|x_n-a||x_n+a|\)</span>, and you would then need a bound on <span class="math notranslate nohighlight">\(|x_n+a|\)</span>, which is <a class="reference internal" href="#prop-ra-bdd">Proposition 3.3</a> in disguise. Proving the product rule once and applying it is shorter and gives more (all polynomials, by induction). A theorem is only as general as its statement: the product rule is about <em>two</em> sequences, so the step to <span class="math notranslate nohighlight">\(x_n^k\)</span> for all <span class="math notranslate nohighlight">\(k\)</span> needs induction, not just “repeated application”.</p>
+</div>
+<div class="think think-selfexplain admonition">
+<p class="admonition-title">Explain it to yourself: <a class="reference internal" href="#thm-ra-alg">Theorem 3.1</a></p>
+<ul class="simple">
+<li><p><strong>(a)</strong> In the product proof, why is <span class="math notranslate nohighlight">\(\varepsilon/(2M)\)</span> chosen for <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(\varepsilon/(2|b|+1)\)</span> for <span class="math notranslate nohighlight">\(x\)</span>, and not the other way round?</p></li>
+<li><p><strong>(b)</strong> In (b), why do we first show that <span class="math notranslate nohighlight">\(y_n\)</span> is bounded away from zero? What goes wrong with <span class="math notranslate nohighlight">\(y_n=1/n\)</span> and <span class="math notranslate nohighlight">\(b=0\)</span>?</p></li>
+<li><p><strong>(c)</strong> Give a sequence with <span class="math notranslate nohighlight">\(x_n+y_n\)</span> convergent but neither <span class="math notranslate nohighlight">\(x_n\)</span> nor <span class="math notranslate nohighlight">\(y_n\)</span> convergent. Which part of the theorem does this contradict? (None: why not?)</p></li>
+</ul>
+</div>
+</section>
+<section id="monotone-sequences-subsequences-and-cauchy-sequences">
+<h2><span class="section-number">3.3.5. </span>Monotone sequences, subsequences and Cauchy sequences<a class="headerlink" href="#monotone-sequences-subsequences-and-cauchy-sequences" title="Link to this heading">#</a></h2>
+<p>Three results let us prove convergence without knowing the limit. A bounded monotone sequence converges to its supremum (<a class="reference internal" href="../ch1/real.html#thm-lp-mct">Theorem 1.10</a>); a bounded sequence has a convergent subsequence (Bolzano–Weierstrass); and a sequence converges if and only if it is <em>Cauchy</em>, meaning that <span class="math notranslate nohighlight">\(\forall\varepsilon&gt;0\ \exists N\ \forall m,n\ge N:\ |x_m-x_n|&lt;\varepsilon\)</span>. The Cauchy condition mentions only the terms, not the limit, which is why it is the workhorse of existence proofs: in a value-function iteration we can show that successive iterates are Cauchy before we know anything about the value function. All three results are forms of completeness, as the next theorem shows.</p>
+</section>
+<section id="completeness-and-its-equivalent-forms">
+<h2><span class="section-number">3.3.6. </span>Completeness and its equivalent forms<a class="headerlink" href="#completeness-and-its-equivalent-forms" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../ch1/real.html#sec-lp-real"><span class="std std-ref">The real numbers: suprema and completeness</span></a> took one property of <span class="math notranslate nohighlight">\(\R\)</span> as an axiom: every non-empty set that is bounded above has a least upper bound (<a class="reference internal" href="../ch1/real.html#as-lp-complete">Assumption 1.1</a>). Everything in this part rests on it. In practice completeness is used in several different-looking forms, and recognising which form an argument needs is half of finding the proof.</p>
+<div class="proof theorem admonition" id="thm-ra-forms">
+<p class="admonition-title"><span class="caption-number">Theorem 3.2 </span> (Equivalent forms of completeness)</p>
+<section class="theorem-content" id="proof-content">
+<p>In an ordered field satisfying the Archimedean property, the following are equivalent:</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> (least upper bounds) every non-empty set bounded above has a supremum;</p></li>
+<li><p><strong>(b)</strong> (monotone convergence) every increasing sequence bounded above converges;</p></li>
+<li><p><strong>(c)</strong> (nested intervals) if <span class="math notranslate nohighlight">\([a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots\)</span> and <span class="math notranslate nohighlight">\(b_n-a_n\to0\)</span>, then <span class="math notranslate nohighlight">\(\bigcap_n[a_n,b_n]\)</span> is a single point;</p></li>
+<li><p><strong>(d)</strong> (Bolzano–Weierstrass) every bounded sequence has a convergent subsequence;</p></li>
+<li><p><strong>(e)</strong> (Cauchy completeness) every Cauchy sequence converges.</p></li>
+</ul>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-ra-forms">Theorem 3.2</a>)</p>
+<p>We prove the cycle (a)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(c)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(d)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(e)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(a). Each step converts one kind of information into another: an order statement (a supremum) into a limit, a limit into a point common to nested sets, nested sets into a convergent subsequence by <em>bisection</em>, a convergent subsequence into convergence of a Cauchy sequence, and finally convergence back into a supremum, again by bisection. Bisection is the real-line ancestor of the total-boundedness and diagonal arguments of <a class="reference internal" href="../ch7/index.html#ch-fs"><span class="std std-ref">Function spaces</span></a>: halve the search region, keep the half that still contains infinitely much, repeat.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-ra-forms">Theorem 3.2</a></p>
+<p><strong>(a)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b).</strong> This is <a class="reference internal" href="../ch1/real.html#thm-lp-mct">Theorem 1.10</a>(b): the supremum of the terms is the limit.</p>
+<p><strong>(b)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(c).</strong> The left endpoints <span class="math notranslate nohighlight">\(a_n\)</span> increase and are bounded by <span class="math notranslate nohighlight">\(b_1\)</span>, so <span class="math notranslate nohighlight">\(a_n\to a\)</span>; the right endpoints decrease to some <span class="math notranslate nohighlight">\(b\)</span> (apply (b) to <span class="math notranslate nohighlight">\(-b_n\)</span>). Since <span class="math notranslate nohighlight">\(a_n\le a\le b\le b_n\)</span> for all <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(b_n-a_n\to0\)</span>, <span class="math notranslate nohighlight">\(a=b\)</span>, and this point lies in every interval. Any other common point <span class="math notranslate nohighlight">\(x\)</span> satisfies <span class="math notranslate nohighlight">\(|x-a|\le b_n-a_n\to0\)</span>.</p>
+<p><strong>(c)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(d), by bisection.</strong> Let <span class="math notranslate nohighlight">\((x_n)\)</span> lie in <span class="math notranslate nohighlight">\([a_1,b_1]\)</span>. Halve the interval; at least one half contains <span class="math notranslate nohighlight">\(x_n\)</span> for infinitely many <span class="math notranslate nohighlight">\(n\)</span>; call it <span class="math notranslate nohighlight">\([a_2,b_2]\)</span>. Repeat to get nested intervals with <span class="math notranslate nohighlight">\(b_k-a_k=2^{1-k}(b_1-a_1)\to0\)</span>, each containing infinitely many terms. Choose <span class="math notranslate nohighlight">\(n_1&lt;n_2&lt;\cdots\)</span> with <span class="math notranslate nohighlight">\(x_{n_k}\in[a_k,b_k]\)</span> (possible because each interval contains terms with arbitrarily large index). By (c) the intervals shrink to a point <span class="math notranslate nohighlight">\(x\)</span>, and <span class="math notranslate nohighlight">\(|x_{n_k}-x|\le b_k-a_k\to0\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The pigeonhole principle (infinitely many terms, two halves) is applied infinitely often; nested intervals turn the infinitely many choices into one limit point.</p>
+</div>
+<p><strong>(d)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(e).</strong> A Cauchy sequence is bounded: with <span class="math notranslate nohighlight">\(\varepsilon=1\)</span> there is <span class="math notranslate nohighlight">\(N\)</span> such that <span class="math notranslate nohighlight">\(|x_n-x_N|&lt;1\)</span> for <span class="math notranslate nohighlight">\(n\ge N\)</span>, so <span class="math notranslate nohighlight">\(|x_n|\le\max\{|x_1|,\dots,|x_{N-1}|,|x_N|+1\}\)</span>. By (d) a subsequence converges, <span class="math notranslate nohighlight">\(x_{n_k}\to x\)</span>. Given <span class="math notranslate nohighlight">\(\varepsilon\)</span>, choose <span class="math notranslate nohighlight">\(N\)</span> with <span class="math notranslate nohighlight">\(|x_m-x_n|&lt;\varepsilon/2\)</span> for <span class="math notranslate nohighlight">\(m,n\ge N\)</span>, and <span class="math notranslate nohighlight">\(k\)</span> with <span class="math notranslate nohighlight">\(n_k\ge N\)</span> and <span class="math notranslate nohighlight">\(|x_{n_k}-x|&lt;\varepsilon/2\)</span>. Then <span class="math notranslate nohighlight">\(|x_n-x|&lt;\varepsilon\)</span> for <span class="math notranslate nohighlight">\(n\ge N\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>A Cauchy sequence that has a convergent subsequence converges to the same limit: the tail is close to itself and one of its members is close to the limit. This lemma is used in every completeness proof of the part.</p>
+</div>
+<p><strong>(e)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(a), by bisection again.</strong> Let <span class="math notranslate nohighlight">\(A\)</span> be non-empty and bounded above; take <span class="math notranslate nohighlight">\(a_1\in A\)</span> and an upper bound <span class="math notranslate nohighlight">\(b_1\)</span>. We build intervals <span class="math notranslate nohighlight">\([a_k,b_k]\)</span> with two invariants: <span class="math notranslate nohighlight">\(b_k\)</span> is an upper bound of <span class="math notranslate nohighlight">\(A\)</span>, and <span class="math notranslate nohighlight">\([a_k,b_k]\)</span> contains a point of <span class="math notranslate nohighlight">\(A\)</span>. Given <span class="math notranslate nohighlight">\([a_k,b_k]\)</span>, let <span class="math notranslate nohighlight">\(m\)</span> be its midpoint. If <span class="math notranslate nohighlight">\(m\)</span> is an upper bound, set <span class="math notranslate nohighlight">\([a_{k+1},b_{k+1}]=[a_k,m]\)</span>: the point of <span class="math notranslate nohighlight">\(A\)</span> in <span class="math notranslate nohighlight">\([a_k,b_k]\)</span> is at most <span class="math notranslate nohighlight">\(m\)</span>, so it lies in the new interval. Otherwise some <span class="math notranslate nohighlight">\(a\in A\)</span> exceeds <span class="math notranslate nohighlight">\(m\)</span>, and <span class="math notranslate nohighlight">\(a\le b_k\)</span>; set <span class="math notranslate nohighlight">\([a_{k+1},b_{k+1}]=[m,b_k]\)</span>. The lengths halve, so <span class="math notranslate nohighlight">\(b_k-a_k\to0\)</span>. The decreasing sequence <span class="math notranslate nohighlight">\((b_k)\)</span> is Cauchy, since <span class="math notranslate nohighlight">\(a_k\le a_{k+l}\le b_{k+l}\le b_k\)</span> gives <span class="math notranslate nohighlight">\(b_k-b_{k+l}\le b_k-a_k\)</span>; by (e), <span class="math notranslate nohighlight">\(b_k\to s\)</span>. Every <span class="math notranslate nohighlight">\(a\in A\)</span> satisfies <span class="math notranslate nohighlight">\(a\le b_k\)</span> for all <span class="math notranslate nohighlight">\(k\)</span>, so <span class="math notranslate nohighlight">\(a\le s\)</span>: <span class="math notranslate nohighlight">\(s\)</span> is an upper bound. And the point of <span class="math notranslate nohighlight">\(A\)</span> in <span class="math notranslate nohighlight">\([a_k,b_k]\)</span> is within <span class="math notranslate nohighlight">\(b_k-a_k\)</span> of <span class="math notranslate nohighlight">\(b_k\)</span>, so <span class="math notranslate nohighlight">\(A\)</span> contains points converging to <span class="math notranslate nohighlight">\(s\)</span>; no <span class="math notranslate nohighlight">\(t&lt;s\)</span> is an upper bound.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The Archimedean property is used to make <span class="math notranslate nohighlight">\(2^{-k}\to0\)</span>; without it, (e) does not imply (a), as non-Archimedean fields show.</p>
+</div>
+</div>
+<p>In metric spaces, which have no order, only form (e) survives as a definition of completeness, and form (d) becomes a definition of compactness. That is why the two notions separate in <a class="reference internal" href="../ch7/index.html#ch-fs"><span class="std std-ref">Function spaces</span></a>: in <span class="math notranslate nohighlight">\(\R\)</span> they are tied together by boundedness; in infinite-dimensional spaces a complete space can have bounded sequences with no convergent subsequence.</p>
+<div class="proof lemma admonition" id="lem-ra-monotone">
+<p class="admonition-title"><span class="caption-number">Lemma 3.1 </span> (Every real sequence has a monotone subsequence)</p>
+<section class="lemma-content" id="proof-content">
+<p>Every sequence <span class="math notranslate nohighlight">\((x_n)\)</span> of real numbers has a monotone subsequence.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#lem-ra-monotone">Lemma 3.1</a></p>
+<p><strong>Peaks.</strong> Call <span class="math notranslate nohighlight">\(n\)</span> a <em>peak</em> if <span class="math notranslate nohighlight">\(x_n\ge x_m\)</span> for every <span class="math notranslate nohighlight">\(m&gt;n\)</span>. If there are infinitely many peaks <span class="math notranslate nohighlight">\(n_1&lt;n_2&lt;\cdots\)</span>, then <span class="math notranslate nohighlight">\(x_{n_1}\ge x_{n_2}\ge\cdots\)</span> is a decreasing subsequence. If there are finitely many, let <span class="math notranslate nohighlight">\(n_1\)</span> be beyond the last one. Since <span class="math notranslate nohighlight">\(n_1\)</span> is not a peak, some <span class="math notranslate nohighlight">\(n_2&gt;n_1\)</span> has <span class="math notranslate nohighlight">\(x_{n_2}&gt;x_{n_1}\)</span>; since <span class="math notranslate nohighlight">\(n_2\)</span> is not a peak, some <span class="math notranslate nohighlight">\(n_3&gt;n_2\)</span> has <span class="math notranslate nohighlight">\(x_{n_3}&gt;x_{n_2}\)</span>; and so on, giving an increasing subsequence.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>This gives a second proof of Bolzano–Weierstrass from monotone convergence that avoids bisection; it is the one most students remember. The lemma is purely combinatorial: it uses no completeness at all.</p>
+</div>
+</div>
+<div class="think think-premises admonition">
+<p class="admonition-title">Drop a premise: Bolzano–Weierstrass and monotone convergence</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Drop</p></th>
+<th class="head"><p>What fails</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>boundedness</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_n=n\)</span> has no convergent subsequence; <span class="math notranslate nohighlight">\(x_n=n\)</span> is increasing and diverges.</p></td>
+</tr>
+<tr class="row-odd"><td><p>completeness (work in <span class="math notranslate nohighlight">\(\Q\)</span>)</p></td>
+<td><p>the decimal truncations of <span class="math notranslate nohighlight">\(\sqrt2\)</span> are increasing, bounded and Cauchy in <span class="math notranslate nohighlight">\(\Q\)</span>, with no limit in <span class="math notranslate nohighlight">\(\Q\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>monotonicity (in monotone convergence)</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_n=(-1)^n\)</span> is bounded and does not converge; only a subsequence does.</p></td>
+</tr>
+<tr class="row-odd"><td><p>finite dimension (in <span class="math notranslate nohighlight">\(\ell^\infty\)</span>)</p></td>
+<td><p>the unit vectors <span class="math notranslate nohighlight">\(e_n\)</span> are bounded, with <span class="math notranslate nohighlight">\(\|e_n-e_m\|_\infty=1\)</span>, so no subsequence converges (<a class="reference internal" href="../ch7/infdim.html#prop-fs-ball">Proposition 7.1</a>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The last line is the one that matters most for economics: Bolzano–Weierstrass is a finite-dimensional theorem. In spaces of strategies, of consumption streams or of value functions, bounded sequences can fail to have convergent subsequences, and existence proofs need a different source of compactness (<a class="reference internal" href="../ch7/index.html#ch-fs"><span class="std std-ref">Function spaces</span></a>).</p>
+</div>
+</section>
+<section id="limits-superior-and-inferior">
+<h2><span class="section-number">3.3.7. </span>Limits superior and inferior<a class="headerlink" href="#limits-superior-and-inferior" title="Link to this heading">#</a></h2>
+<p>Many economic quantities are limits that need not exist: the long-run average payoff of a repeated game, the growth rate of a capital stock, the long-run frequency with which a learner takes an action. The limit superior and inferior always exist (in the extended reals) and are the right objects to state results about.</p>
+<div class="proof definition admonition" id="def-ra-limsup">
+<p class="admonition-title"><span class="caption-number">Definition 3.3 </span> (Limits superior and inferior)</p>
+<section class="definition-content" id="proof-content">
+<p>For a real sequence <span class="math notranslate nohighlight">\((x_n)\)</span>, let <span class="math notranslate nohighlight">\(s_n=\sup_{k\ge n}x_k\)</span> and <span class="math notranslate nohighlight">\(i_n=\inf_{k\ge n}x_k\)</span>. Then <span class="math notranslate nohighlight">\((s_n)\)</span> is decreasing and <span class="math notranslate nohighlight">\((i_n)\)</span> is increasing, and we define</p>
+<div class="math notranslate nohighlight">
+\[
+\limsup_{n\to\infty}x_n=\lim_ns_n=\inf_n\sup_{k\ge n}x_k,\qquad
+  \liminf_{n\to\infty}x_n=\lim_ni_n=\sup_n\inf_{k\ge n}x_k,
+\]</div>
+<p>with values in <span class="math notranslate nohighlight">\([-\infty,\infty]\)</span>.</p>
+</section>
+</div><div class="proof proposition admonition" id="prop-ra-limsup">
+<p class="admonition-title"><span class="caption-number">Proposition 3.4 </span> (Characterisations of <span class="math notranslate nohighlight">\(\limsup\)</span>)</p>
+<section class="proposition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\((x_n)\)</span> be bounded and <span class="math notranslate nohighlight">\(L=\limsup x_n\)</span>. Then:</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> for every <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span>, <span class="math notranslate nohighlight">\(x_n&lt;L+\varepsilon\)</span> for all but finitely many <span class="math notranslate nohighlight">\(n\)</span>, and <span class="math notranslate nohighlight">\(x_n&gt;L-\varepsilon\)</span> for infinitely many <span class="math notranslate nohighlight">\(n\)</span>; these two properties characterise <span class="math notranslate nohighlight">\(L\)</span>;</p></li>
+<li><p><strong>(b)</strong> <span class="math notranslate nohighlight">\(L\)</span> is the largest limit of a convergent subsequence of <span class="math notranslate nohighlight">\((x_n)\)</span>;</p></li>
+<li><p><strong>(c)</strong> <span class="math notranslate nohighlight">\((x_n)\)</span> converges if and only if <span class="math notranslate nohighlight">\(\liminf x_n=\limsup x_n\)</span>, and then the common value is the limit.</p></li>
+</ul>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ra-limsup">Proposition 3.4</a></p>
+<p><strong>(a).</strong> Since <span class="math notranslate nohighlight">\(s_n\downarrow L\)</span>, some <span class="math notranslate nohighlight">\(s_N&lt;L+\varepsilon\)</span>, so <span class="math notranslate nohighlight">\(x_k&lt;L+\varepsilon\)</span> for all <span class="math notranslate nohighlight">\(k\ge N\)</span>. And for every <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(s_n\ge L\)</span>, so by the approximation property (<a class="reference internal" href="../ch1/real.html#lem-lp-approx">Lemma 1.1</a>) some <span class="math notranslate nohighlight">\(k\ge n\)</span> has <span class="math notranslate nohighlight">\(x_k&gt;L-\varepsilon\)</span>; as <span class="math notranslate nohighlight">\(n\)</span> is arbitrary, this happens for infinitely many <span class="math notranslate nohighlight">\(k\)</span>. Conversely, a number with both properties for every <span class="math notranslate nohighlight">\(\varepsilon\)</span> lies within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of every <span class="math notranslate nohighlight">\(s_n\)</span> for large <span class="math notranslate nohighlight">\(n\)</span>, so it equals <span class="math notranslate nohighlight">\(L\)</span>.</p>
+<p><strong>(b).</strong> By (a), choose <span class="math notranslate nohighlight">\(n_1&lt;n_2&lt;\cdots\)</span> with <span class="math notranslate nohighlight">\(x_{n_k}&gt;L-1/k\)</span>; also <span class="math notranslate nohighlight">\(x_{n_k}&lt;L+1/k\)</span> for large <span class="math notranslate nohighlight">\(k\)</span>, so <span class="math notranslate nohighlight">\(x_{n_k}\to L\)</span>. If any subsequence converges to <span class="math notranslate nohighlight">\(M\)</span>, then <span class="math notranslate nohighlight">\(x_{n_k}&lt;L+\varepsilon\)</span> eventually gives <span class="math notranslate nohighlight">\(M\le L+\varepsilon\)</span> for every <span class="math notranslate nohighlight">\(\varepsilon\)</span>.</p>
+<p><strong>(c).</strong> If <span class="math notranslate nohighlight">\(x_n\to x\)</span>, every subsequence converges to <span class="math notranslate nohighlight">\(x\)</span>, so both <span class="math notranslate nohighlight">\(\limsup\)</span> and <span class="math notranslate nohighlight">\(\liminf\)</span> equal <span class="math notranslate nohighlight">\(x\)</span> by (b) and its mirror image. Conversely, <span class="math notranslate nohighlight">\(i_n\le x_n\le s_n\)</span> and both bounds converge to the common value.</p>
+</div>
+<p>The <span class="math notranslate nohighlight">\(\limsup\)</span> is the largest “accumulation value” and the <span class="math notranslate nohighlight">\(\liminf\)</span> the smallest. The two inequalities in (a) are the form used in proofs: “eventually below <span class="math notranslate nohighlight">\(L+\varepsilon\)</span>” controls the whole tail, “infinitely often above <span class="math notranslate nohighlight">\(L-\varepsilon\)</span>” says the bound is sharp. Semicontinuity (<a class="reference internal" href="../ch4/semi.html#def-ra-semi">Definition 4.2</a>) is defined through these objects.</p>
+</section>
+<section id="series-discounting-and-patience">
+<h2><span class="section-number">3.3.8. </span>Series, discounting and patience<a class="headerlink" href="#series-discounting-and-patience" title="Link to this heading">#</a></h2>
+<p>A series <span class="math notranslate nohighlight">\(\sum_tx_t\)</span> converges if its partial sums do. It converges <em>absolutely</em> if <span class="math notranslate nohighlight">\(\sum_t|x_t|&lt;\infty\)</span>; absolute convergence implies convergence (the partial sums are Cauchy, since <span class="math notranslate nohighlight">\(|\sum_{t=m}^nx_t|\le\sum_{t=m}^n|x_t|\)</span>) and makes the sum independent of the order of summation. The geometric series <span class="math notranslate nohighlight">\(\sum_{t\ge0}\delta^t=1/(1-\delta)\)</span> for <span class="math notranslate nohighlight">\(|\delta|&lt;1\)</span>, and comparison with it shows that the discounted sum <span class="math notranslate nohighlight">\(\sum_t\delta^tx_t\)</span> converges absolutely for every bounded sequence.</p>
+<p>Economists use two ways of evaluating a stream <span class="math notranslate nohighlight">\(x=(x_0,x_1,\dots)\)</span> of bounded payoffs when the agent is very patient: the normalised discounted value <span class="math notranslate nohighlight">\((1-\delta)\sum_t\delta^tx_t\)</span> as <span class="math notranslate nohighlight">\(\delta\to1\)</span> (the <em>Abel mean</em>), and the long-run average <span class="math notranslate nohighlight">\(\frac1T\sum_{t&lt;T}x_t\)</span> as <span class="math notranslate nohighlight">\(T\to\infty\)</span> (the <em>Cesàro mean</em>). The next theorem says the first is at least as well behaved as the second.</p>
+<div class="proof theorem admonition" id="thm-ra-abel">
+<p class="admonition-title"><span class="caption-number">Theorem 3.3 </span> (Abel’s theorem for averages)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\((x_t)_{t\ge0}\)</span> be bounded and <span class="math notranslate nohighlight">\(A_T=\frac1T\sum_{t&lt;T}x_t\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+\liminf_{T\to\infty}A_T\ \le\ \liminf_{\delta\uparrow1}(1-\delta)\sum_{t\ge0}\delta^tx_t
+  \ \le\ \limsup_{\delta\uparrow1}(1-\delta)\sum_{t\ge0}\delta^tx_t\ \le\ \limsup_{T\to\infty}A_T .
+\]</div>
+<p>In particular, if the long-run average converges to <span class="math notranslate nohighlight">\(L\)</span>, so does the normalised discounted value as <span class="math notranslate nohighlight">\(\delta\to1\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-ra-abel">Theorem 3.3</a>)</p>
+<p>Rewrite the discounted sum as a weighted average of the Cesàro averages <span class="math notranslate nohighlight">\(A_T\)</span> (<em>summation by parts</em>, the discrete analogue of integration by parts). The weights are positive, sum to one, and, as <span class="math notranslate nohighlight">\(\delta\to1\)</span>, put vanishing weight on any fixed finite set of <span class="math notranslate nohighlight">\(T\)</span>’s. A weighted average of numbers that are eventually below <span class="math notranslate nohighlight">\(\limsup A_T+\varepsilon\)</span>, with vanishing weight on the early ones, is eventually below <span class="math notranslate nohighlight">\(\limsup A_T+2\varepsilon\)</span>. This “averaging kernel” argument reappears in the Bernstein proof of Weierstrass approximation (<a class="reference internal" href="../ch7/approx.html#sec-fs-approx"><span class="std std-ref">Approximation: Weierstrass and Stone–Weierstrass</span></a>).</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-ra-abel">Theorem 3.3</a></p>
+<p><strong>Step 1: summation by parts.</strong> Let <span class="math notranslate nohighlight">\(S_T=\sum_{t&lt;T}x_t=TA_T\)</span>, so <span class="math notranslate nohighlight">\(x_t=S_{t+1}-S_t\)</span> and <span class="math notranslate nohighlight">\(S_0=0\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{t\ge0}\delta^tx_t=\sum_{t\ge0}\delta^t(S_{t+1}-S_t)
+  =\sum_{T\ge1}S_T(\delta^{T-1}-\delta^T)=(1-\delta)\sum_{T\ge1}\delta^{T-1}S_T ,
+\]</div>
+<p>where rearranging is legitimate because <span class="math notranslate nohighlight">\(|S_T|\le T\sup|x_t|\)</span> and <span class="math notranslate nohighlight">\(\sum_TT\delta^T&lt;\infty\)</span>. Hence</p>
+<div class="math notranslate nohighlight">
+\[
+(1-\delta)\sum_{t\ge0}\delta^tx_t=\sum_{T\ge1}w_T(\delta)A_T,\qquad
+  w_T(\delta)=(1-\delta)^2T\delta^{T-1}.
+\]</div>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The weights are positive and <span class="math notranslate nohighlight">\(\sum_Tw_T(\delta)=(1-\delta)^2\sum_TT\delta^{T-1}=1\)</span> (differentiate the geometric series). So the Abel mean is an average of Cesàro means.</p>
+</div>
+<p><strong>Step 2: early weights vanish.</strong> For any fixed <span class="math notranslate nohighlight">\(T_0\)</span>, <span class="math notranslate nohighlight">\(\sum_{T\le T_0}w_T(\delta)\le(1-\delta)^2T_0^2\to0\)</span> as <span class="math notranslate nohighlight">\(\delta\to1\)</span>.</p>
+<p><strong>Step 3: the bound.</strong> Let <span class="math notranslate nohighlight">\(M=\sup_t|x_t|\)</span>, so <span class="math notranslate nohighlight">\(|A_T|\le M\)</span>, and <span class="math notranslate nohighlight">\(\Lambda=\limsup_TA_T\)</span>. Given <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> choose <span class="math notranslate nohighlight">\(T_0\)</span> with <span class="math notranslate nohighlight">\(A_T\le\Lambda+\varepsilon\)</span> for <span class="math notranslate nohighlight">\(T&gt;T_0\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_Tw_T(\delta)A_T\le M\sum_{T\le T_0}w_T(\delta)+(\Lambda+\varepsilon)\sum_{T&gt;T_0}w_T(\delta)
+  \le M(1-\delta)^2T_0^2+\Lambda+\varepsilon+|\Lambda|(1-\delta)^2T_0^2 ,
+\]</div>
+<p>whose <span class="math notranslate nohighlight">\(\limsup\)</span> as <span class="math notranslate nohighlight">\(\delta\to1\)</span> is at most <span class="math notranslate nohighlight">\(\Lambda+\varepsilon\)</span>. The lower bound is the same argument applied to <span class="math notranslate nohighlight">\(-x\)</span>.</p>
+</div>
+<p>The converse fails in general but holds under a mild one-sided bound: by the Hardy–Littlewood Tauberian theorem (in Karamata’s form), if <span class="math notranslate nohighlight">\(x_t\)</span> is bounded below and the Abel mean converges to <span class="math notranslate nohighlight">\(L\)</span>, then so does the Cesàro mean. For bounded payoff streams the two notions of patience therefore agree whenever either limit exists. They differ for streams whose averages oscillate forever, and there the inequalities of <a class="reference internal" href="#thm-ra-abel">Theorem 3.3</a> say how.</p>
+<div class="application admonition">
+<p class="admonition-title">Economic application: patience in repeated games and dynamic programming</p>
+<ul class="simple">
+<li><p><strong>Folk theorems.</strong> The early folk theorems (Aumann and Shapley, Rubinstein) were proved for undiscounted repeated games with the limit-of-means criterion, which requires <span class="math notranslate nohighlight">\(\liminf\)</span> or <span class="math notranslate nohighlight">\(\limsup\)</span> because averages need not converge; Fudenberg and Maskin (1986) proved the discounted version as <span class="math notranslate nohighlight">\(\delta\to1\)</span>. <a class="reference internal" href="#thm-ra-abel">Theorem 3.3</a> is the bridge: any payoff stream whose average converges has the same value under both criteria in the patient limit, so the payoff sets coincide; what differs is incentive provision, because a deviation with a finite gain is invisible to limit-of-means but not to discounting.</p></li>
+<li><p><strong>Blackwell optimality.</strong> In a finite Markov decision problem, some stationary policy is optimal for all discount factors close enough to 1 (Blackwell 1962), and it also maximises the long-run average reward. The proof expands discounted values in powers of <span class="math notranslate nohighlight">\(1-\delta\)</span> (a Laurent series); <a class="reference internal" href="#thm-ra-abel">Theorem 3.3</a> identifies the leading coefficient with the average reward.</p></li>
+<li><p><strong>Overtaking and catching up.</strong> In optimal growth without discounting, sums diverge, and von Weizsäcker (1965) and Gale (1967) compared paths by whether partial sums of utility differences are eventually positive (overtaking) or have non-negative <span class="math notranslate nohighlight">\(\liminf\)</span> (catching up). These criteria are incomplete orders, and their definition uses exactly the <span class="math notranslate nohighlight">\(\liminf\)</span> of <a class="reference internal" href="#def-ra-limsup">Definition 3.3</a>.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="reals.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">3.2. </span>The real line and completeness</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="metric.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">3.4. </span>Metric spaces</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first">3.3.1. Intuition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">3.3.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proving-that-a-sequence-converges">3.3.3. Proving that a sequence converges</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-theorems-about-limits">3.3.4. First theorems about limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monotone-sequences-subsequences-and-cauchy-sequences">3.3.5. Monotone sequences, subsequences and Cauchy sequences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#completeness-and-its-equivalent-forms">3.3.6. Completeness and its equivalent forms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits-superior-and-inferior">3.3.7. Limits superior and inferior</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#series-discounting-and-patience">3.3.8. Series, discounting and patience</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

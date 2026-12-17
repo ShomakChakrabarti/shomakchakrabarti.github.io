@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.7. Weak convergence of probability measures &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch8/wconv';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.8. Choosing the mathematical structure: a modeller’s guide" href="model.html" />
+    <link rel="prev" title="8.6. Normed spaces, duality and weak topologies" href="weak.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">8. Why topology, and general topology</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Weak convergence of probability measures</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-topology-on-distributions">8.7.1. The topology on distributions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limit-theorems">8.7.2. Limit theorems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-topology-of-beliefs-and-the-robustness-of-predictions">8.7.3. The topology of beliefs and the robustness of predictions</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="weak-convergence-of-probability-measures">
+<span id="sec-gt-wconv"></span><h1><span class="section-number">8.7. </span>Weak convergence of probability measures<a class="headerlink" href="#weak-convergence-of-probability-measures" title="Link to this heading">#</a></h1>
+<section id="the-topology-on-distributions">
+<h2><span class="section-number">8.7.1. </span>The topology on distributions<a class="headerlink" href="#the-topology-on-distributions" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(S\)</span> be a metric space and <span class="math notranslate nohighlight">\(\mathcal P(S)\)</span> the Borel probability measures on <span class="math notranslate nohighlight">\(S\)</span>. Mixed strategies, beliefs, distributions of types and the laws of estimators are elements of <span class="math notranslate nohighlight">\(\mathcal P(S)\)</span>, and we need to say when two of them are close.</p>
+<div class="proof definition admonition" id="def-gt-wconv">
+<p class="admonition-title"><span class="caption-number">Definition 8.5 </span> (Weak convergence of measures)</p>
+<section class="definition-content" id="proof-content">
+<p><span class="math notranslate nohighlight">\(\mu_n\Rightarrow\mu\)</span> if <span class="math notranslate nohighlight">\(\int f\,d\mu_n\to\int f\,d\mu\)</span> for every bounded continuous <span class="math notranslate nohighlight">\(f:S\to\R\)</span>. For random elements, <span class="math notranslate nohighlight">\(X_n\dto X\)</span> (convergence in distribution) means that their laws converge weakly: <span class="math notranslate nohighlight">\(\E f(X_n)\to\E f(X)\)</span> for every bounded continuous <span class="math notranslate nohighlight">\(f\)</span>.</p>
+</section>
+</div><p>This is the weak<span class="math notranslate nohighlight">\(^*\)</span> topology on measures viewed as functionals on <span class="math notranslate nohighlight">\(C_b(S)\)</span> (<a class="reference internal" href="weak.html#ex-gt-duals">Example 8.2</a>(d)), so everything in <a class="reference internal" href="weak.html#sec-gt-weak"><span class="std std-ref">Normed spaces, duality and weak topologies</span></a> applies (T5). Two examples calibrate it. The point masses <span class="math notranslate nohighlight">\(\delta_{1/n}\)</span> converge to <span class="math notranslate nohighlight">\(\delta_0\)</span>, although they assign probability 1 and 0 respectively to the set <span class="math notranslate nohighlight">\(\{0\}\)</span>: weak convergence cares about nearby <em>locations</em>, not about exact sets. And the empirical distribution of an i.i.d. sample converges weakly to the population distribution almost surely (Varadarajan’s theorem), which is what makes sample analogues of population quantities consistent.</p>
+<div class="proof theorem admonition" id="thm-gt-port">
+<p class="admonition-title"><span class="caption-number">Theorem 8.17 </span> (Portmanteau)</p>
+<section class="theorem-content" id="proof-content">
+<p>The following are equivalent: (a) <span class="math notranslate nohighlight">\(\mu_n\Rightarrow\mu\)</span>; (b) <span class="math notranslate nohighlight">\(\limsup_n\mu_n(F)\le\mu(F)\)</span> for every closed <span class="math notranslate nohighlight">\(F\)</span>; (c) <span class="math notranslate nohighlight">\(\liminf_n\mu_n(G)\ge\mu(G)\)</span> for every open <span class="math notranslate nohighlight">\(G\)</span>; (d) <span class="math notranslate nohighlight">\(\mu_n(A)\to\mu(A)\)</span> for every Borel <span class="math notranslate nohighlight">\(A\)</span> with <span class="math notranslate nohighlight">\(\mu(\partial A)=0\)</span>. On <span class="math notranslate nohighlight">\(S=\R\)</span> these are equivalent to convergence of distribution functions at every continuity point of the limit.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-port">Theorem 8.17</a></p>
+<p><strong>Step 1: (a)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b), squeezing an indicator from above.</strong> For closed <span class="math notranslate nohighlight">\(F\)</span>, <span class="math notranslate nohighlight">\(f_k(x)=\max\{0,1-k\,d(x,F)\}\)</span> is bounded and continuous and decreases to <span class="math notranslate nohighlight">\(\mathbf 1_F\)</span>. Then <span class="math notranslate nohighlight">\(\limsup_n\mu_n(F)\le\lim_n\int f_k\,d\mu_n=\int f_k\,d\mu\)</span>, and letting <span class="math notranslate nohighlight">\(k\to\infty\)</span> gives <span class="math notranslate nohighlight">\(\mu(F)\)</span> by monotone convergence.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Indicators are not continuous, which is why weak convergence does not give <span class="math notranslate nohighlight">\(\mu_n(A)\to\mu(A)\)</span> for every set. Squeezing an indicator by continuous functions recovers one-sided inequalities, and equality where the boundary carries no mass.</p>
+</div>
+<p><strong>Step 2: the rest.</strong> (b)<span class="math notranslate nohighlight">\(\iff\)</span>(c) by complements. (b) and (c) applied to <span class="math notranslate nohighlight">\(\cl A\)</span> and <span class="math notranslate nohighlight">\(\interior A\)</span> give (d). For (d)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(a), approximate a bounded continuous <span class="math notranslate nohighlight">\(f\)</span> uniformly by step functions on sets <span class="math notranslate nohighlight">\(\{a&lt;f\le b\}\)</span> whose boundaries <span class="math notranslate nohighlight">\(\{f=a\}\)</span> have <span class="math notranslate nohighlight">\(\mu\)</span>-measure zero (all but countably many levels qualify).</p>
+</div>
+<div class="proof theorem admonition" id="thm-gt-prok">
+<p class="admonition-title"><span class="caption-number">Theorem 8.18 </span> (Prokhorov)</p>
+<section class="theorem-content" id="proof-content">
+<p>On a complete separable metric space, a family <span class="math notranslate nohighlight">\(\mathcal M\subseteq\mathcal P(S)\)</span> is relatively compact for weak convergence if and only if it is <em>tight</em>: for every <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> there is a compact <span class="math notranslate nohighlight">\(K\)</span> with <span class="math notranslate nohighlight">\(\mu(K)\ge1-\varepsilon\)</span> for all <span class="math notranslate nohighlight">\(\mu\in\mathcal M\)</span>. In particular, if <span class="math notranslate nohighlight">\(S\)</span> is compact metric, <span class="math notranslate nohighlight">\(\mathcal P(S)\)</span> is compact (and metrisable).</p>
+</section>
+</div><p>The compact case is Banach–Alaoglu applied to <span class="math notranslate nohighlight">\(C(S)^*\)</span>, together with the observation that positivity and total mass one are preserved under weak<span class="math notranslate nohighlight">\(^*\)</span> limits. Tightness says that no mass escapes to infinity.</p>
+<div class="application admonition">
+<p class="admonition-title">Economic application: mixed strategies and beliefs in continuous games</p>
+<ul class="simple">
+<li><p><strong>Mixed equilibria with a continuum of actions.</strong> If each player’s pure strategy set <span class="math notranslate nohighlight">\(S_i\)</span> is compact metric and payoffs are continuous, mixed strategies <span class="math notranslate nohighlight">\(\mathcal P(S_i)\)</span> form compact convex sets (Prokhorov), expected payoffs <span class="math notranslate nohighlight">\(\int u_i\,d(\sigma_1\otimes\dots)\)</span> are continuous in the weak<span class="math notranslate nohighlight">\(^*\)</span> topology and linear in own mixed strategy, and the Glicksberg–Fan fixed-point theorem gives a mixed Nash equilibrium (Glicksberg 1952). This covers location games, timing games and many models of competition.</p></li>
+<li><p><strong>Distributional strategies</strong> in Bayesian games (Milgrom and Weber 1985) are joint distributions over types and actions with a fixed type marginal; this set is weak<span class="math notranslate nohighlight">\(^*\)</span> compact, and with continuous payoffs and absolutely continuous information an equilibrium in distributional strategies exists. Purification results then convert it into pure strategies.</p></li>
+<li><p><strong>Large games and anonymous markets</strong> (Mas-Colell 1984): with a continuum of players, an equilibrium is a <em>distribution</em> over characteristics and actions, and existence follows from a fixed point in <span class="math notranslate nohighlight">\(\mathcal P(S)\)</span>.</p></li>
+<li><p><strong>Beliefs and learning.</strong> A Bayesian’s posterior is a point of <span class="math notranslate nohighlight">\(\mathcal P(\Theta)\)</span>; consistency means the posterior converges weakly to a point mass at the truth (Doob’s theorem gives this for almost every prior draw). Merging of opinions (Blackwell and Dubins 1962) and the convergence of play to Nash equilibrium in rational-learning models (Kalai and Lehrer 1993) are statements about convergence of measures, in stronger topologies than the weak one.</p></li>
+<li><p><strong>Stationary distributions in heterogeneous-agent macroeconomics.</strong> In Aiyagari and Huggett models, the cross-sectional distribution of wealth evolves by a Markov operator on <span class="math notranslate nohighlight">\(\mathcal
+        P(S)\)</span>; a stationary equilibrium is a fixed point. Existence uses weak<span class="math notranslate nohighlight">\(^*\)</span> compactness and continuity of the operator (Feller property), uniqueness and convergence use monotonicity (Hopenhayn and Prescott 1992, a Tarski-type argument on distributions ordered by first-order stochastic dominance).</p></li>
+</ul>
+</div>
+</section>
+<section id="limit-theorems">
+<h2><span class="section-number">8.7.2. </span>Limit theorems<a class="headerlink" href="#limit-theorems" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-gt-cmt">
+<p class="admonition-title"><span class="caption-number">Theorem 8.19 </span> (Continuous mapping theorem)</p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(X_n\dto X\)</span> and <span class="math notranslate nohighlight">\(g\)</span> is continuous, then <span class="math notranslate nohighlight">\(g(X_n)\dto g(X)\)</span>. The same holds if <span class="math notranslate nohighlight">\(g\)</span> is continuous except on a set <span class="math notranslate nohighlight">\(D\)</span> with <span class="math notranslate nohighlight">\(\Prob(X\in D)=0\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-cmt">Theorem 8.19</a></p>
+<p><strong>Compose.</strong> For bounded continuous <span class="math notranslate nohighlight">\(f\)</span>, <span class="math notranslate nohighlight">\(f\circ g\)</span> is bounded continuous, so <span class="math notranslate nohighlight">\(\E f(g(X_n))\to\E f(g(X))\)</span>. For the extension, apply Portmanteau (b) to closed sets <span class="math notranslate nohighlight">\(g^{-1}(F)\)</span>, whose closures differ from them only inside <span class="math notranslate nohighlight">\(D\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Defining convergence by test functions makes this a one-line proof, for the same reason that the preimage definition made <a class="reference internal" href="../ch4/compact.html#thm-fs-image">Theorem 4.5</a> a one-line proof.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-gt-slutsky">
+<p class="admonition-title"><span class="caption-number">Theorem 8.20 </span> (Slutsky)</p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(X_n\dto X\)</span> and <span class="math notranslate nohighlight">\(Y_n\pto c\)</span> for a constant <span class="math notranslate nohighlight">\(c\)</span>, then <span class="math notranslate nohighlight">\((X_n,Y_n)\dto(X,c)\)</span>. Hence <span class="math notranslate nohighlight">\(X_n+Y_n\dto X+c\)</span>, <span class="math notranslate nohighlight">\(Y_nX_n\dto cX\)</span>, and <span class="math notranslate nohighlight">\(X_n/Y_n\dto X/c\)</span> if <span class="math notranslate nohighlight">\(c\ne0\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-slutsky">Theorem 8.20</a></p>
+<p><strong>Step 1: reduce to Lipschitz test functions.</strong> It suffices to check <span class="math notranslate nohighlight">\(\E f(X_n,Y_n)\to\E f(X,c)\)</span> for bounded Lipschitz <span class="math notranslate nohighlight">\(f\)</span> (they are convergence-determining).</p>
+<p><strong>Step 2: split (T4).</strong> <span class="math notranslate nohighlight">\(|\E f(X_n,Y_n)-\E f(X,c)|\le\E|f(X_n,Y_n)-f(X_n,c)|+|\E f(X_n,c)-\E f(X,c)|\)</span>. The first term is at most <span class="math notranslate nohighlight">\(L\varepsilon+2\|f\|_\infty\Prob(|Y_n-c|&gt;\varepsilon)\)</span>, which is small; the second tends to zero because <span class="math notranslate nohighlight">\(x\mapsto f(x,c)\)</span> is bounded continuous. Then apply the continuous mapping theorem.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The constant limit is essential: if <span class="math notranslate nohighlight">\(Y_n\)</span> converged in distribution to a non-degenerate limit, the joint law of <span class="math notranslate nohighlight">\((X_n,Y_n)\)</span> would not be determined by the marginals.</p>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (how limit theorems are proved)</p>
+<p>Every weak-convergence proof has two steps: <em>tightness</em>, so that limits exist along subsequences (Prokhorov), and <em>identification</em>, so that all subsequential limits coincide, usually because they agree on a convergence-determining class of test functions: the characteristic functions <span class="math notranslate nohighlight">\(x\mapsto e^{i\langle t,x\rangle}\)</span> for the CLT, the finite-dimensional distributions for stochastic processes. This is Banach–Alaoglu plus (T5), specialised to probability.</p>
+</div>
+<div class="proof theorem admonition" id="thm-gt-clt">
+<p class="admonition-title"><span class="caption-number">Theorem 8.21 </span> (Lindeberg–Lévy central limit theorem)</p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(X_1,X_2,\dots\)</span> are i.i.d. with mean <span class="math notranslate nohighlight">\(\mu\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\in(0,\infty)\)</span>, then <span class="math notranslate nohighlight">\(\sqrt n(\bar X_n-\mu)/\sigma\dto N(0,1)\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-clt">Theorem 8.21</a></p>
+<p><strong>Step 1: characteristic functions.</strong> Let <span class="math notranslate nohighlight">\(Z_i=(X_i-\mu)/\sigma\)</span> and <span class="math notranslate nohighlight">\(\varphi(t)=\E e^{itZ_1}=1-t^2/2+o(t^2)\)</span> (two finite moments). Then <span class="math notranslate nohighlight">\(\E e^{itS_n/\sqrt n}=\varphi(t/\sqrt n)^n=\big(1-\tfrac{t^2}{2n}+o(\tfrac1n)\big)^n\to e^{-t^2/2}\)</span>.</p>
+<p><strong>Step 2: Lévy’s continuity theorem.</strong> Pointwise convergence of characteristic functions to a function continuous at 0 implies tightness and weak convergence to the law with that characteristic function, here <span class="math notranslate nohighlight">\(N(0,1)\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Characteristic functions are bounded continuous test functions that determine the law (identification), and their behaviour near <span class="math notranslate nohighlight">\(t=0\)</span> controls the tails (tightness).</p>
+</div>
+</div>
+<figure class="infoecon-lab"><iframe src="../_static/labs/clt.html" data-lab="clt" title="The central limit theorem" loading="lazy" style="width:100%;height:1050px;border:1px solid var(--pst-color-border,#ddd);border-radius:8px"></iframe><figcaption>Interactive lab: The central limit theorem &middot; <a href="../_static/labs/clt.html" target="_blank" rel="noopener">open in a new tab</a></figcaption></figure><div class="proof proposition admonition" id="prop-gt-delta">
+<p class="admonition-title"><span class="caption-number">Proposition 8.4 </span> (Delta method)</p>
+<section class="proposition-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(\sqrt n(\hat\theta_n-\theta)\dto N(0,\Sigma)\)</span> and <span class="math notranslate nohighlight">\(g\)</span> is differentiable at <span class="math notranslate nohighlight">\(\theta\)</span>, then <span class="math notranslate nohighlight">\(\sqrt n\big(g(\hat\theta_n)-g(\theta)\big)\dto N\big(0,\nabla g(\theta)^\top\Sigma\nabla g(\theta)\big)\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-gt-delta">Proposition 8.4</a></p>
+<p><strong>Linearise, then Slutsky.</strong> <span class="math notranslate nohighlight">\(g(\hat\theta_n)-g(\theta)=\nabla g(\theta)^\top(\hat\theta_n-\theta)+r_n\)</span> with <span class="math notranslate nohighlight">\(r_n=o(\|\hat\theta_n-\theta\|)\)</span>. Since <span class="math notranslate nohighlight">\(\sqrt n(\hat\theta_n-\theta)\)</span> is bounded in probability, <span class="math notranslate nohighlight">\(\sqrt n\,r_n\pto0\)</span>. Apply the continuous mapping theorem to the linear term and Slutsky to the sum.</p>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: asymptotic theory in econometrics</p>
+<ul class="simple">
+<li><p><strong>OLS.</strong> <span class="math notranslate nohighlight">\(\sqrt n(b-\beta)=(X^\top X/n)^{-1}(X^\top\varepsilon/\sqrt n)\)</span>. A law of large numbers gives <span class="math notranslate nohighlight">\(X^\top X/n\pto Q\)</span>, a CLT gives <span class="math notranslate nohighlight">\(X^\top\varepsilon/\sqrt n\dto N(0,\Omega)\)</span>, and Slutsky with the CMT gives <span class="math notranslate nohighlight">\(N(0,Q^{-1}\Omega Q^{-1})\)</span>: the sandwich formula behind robust standard errors.</p></li>
+<li><p><strong>Extremum estimators</strong> (MLE, GMM): consistency follows from uniform convergence of the sample criterion on a compact parameter space and a unique maximiser of the limit criterion: Weierstrass and Berge in a probabilistic setting. Asymptotic normality follows from a CLT for the score and the delta method.</p></li>
+<li><p><strong>Unit roots.</strong> For a random walk, the scaled partial-sum process <span class="math notranslate nohighlight">\(W_n(r)=S_{\lfloor nr\rfloor}/(\sigma\sqrt n)\)</span> converges weakly, in a space of functions on <span class="math notranslate nohighlight">\([0,1]\)</span>, to Brownian motion (Donsker’s theorem; tightness there is an Arzelà–Ascoli-type condition). The Dickey–Fuller statistic is a continuous functional of <span class="math notranslate nohighlight">\(W_n\)</span>, so by the CMT its limit is <span class="math notranslate nohighlight">\(\tfrac12(W(1)^2-1)/\big(\int_0^1W(r)^2dr\big)^{1/2}\)</span>: non-normal, which is why unit-root tests have their own critical values.</p></li>
+<li><p><strong>The bootstrap</strong> is consistent when the conditional law of the bootstrap statistic, given the data, converges weakly in probability to the same limit as the statistic itself.</p></li>
+</ul>
+</div>
+</section>
+<section id="the-topology-of-beliefs-and-the-robustness-of-predictions">
+<h2><span class="section-number">8.7.3. </span>The topology of beliefs and the robustness of predictions<a class="headerlink" href="#the-topology-of-beliefs-and-the-robustness-of-predictions" title="Link to this heading">#</a></h2>
+<p>In games of incomplete information a player’s type encodes her beliefs about the state, her beliefs about others’ beliefs, and so on (<a class="reference internal" href="../ch10/games.html#sec-mp-games"><span class="std std-ref">Games of incomplete information</span></a>). Mertens and Zamir (1985) built the <em>universal type space</em> as the set of coherent belief hierarchies, each level a probability measure over the previous level, with the weak topology at every level and the product topology across levels; it is compact metrisable by Prokhorov and Tychonoff. Two types are close in this <em>product topology</em> if their beliefs agree up to some high but finite order.</p>
+<p>Whether game-theoretic predictions are robust to small misspecification of beliefs then becomes a question of continuity: is the equilibrium or rationalisable correspondence continuous in the type? The answers show that the product topology is too coarse for strategic purposes.</p>
+<ul class="simple">
+<li><p><strong>Rubinstein’s email game</strong> (<a class="reference internal" href="../ch10/games.html#sec-mp-games"><span class="std std-ref">Games of incomplete information</span></a>): types with a large finite number of confirmations agree with common knowledge up to a high order, so they converge in the product topology to the common-knowledge type, yet their unique rationalisable behaviour is different.</p></li>
+<li><p><strong>Weinstein and Yildiz (2007)</strong> showed that this is generic: in a rich enough space of payoff uncertainty, for every type and every action rationalisable for it, there are types arbitrarily close in the product topology for which that action is <em>uniquely</em> rationalisable. Refinements of rationalisability that select among multiple predictions are therefore not robust to small changes in higher-order beliefs, in the product topology.</p></li>
+<li><p><strong>Dekel, Fudenberg and Morris (2006)</strong> defined the <em>strategic topology</em>, the coarsest topology in which the (interim correlated) rationalisable correspondence is continuous in the appropriate sense, and showed that it is strictly finer than the product topology, while finite types remain dense in it.</p></li>
+</ul>
+<p>These results use every tool of the part: the space of hierarchies exists because of Prokhorov and Tychonoff, the negative results are failures of continuity in the product topology, and the positive repair is the choice of a finer topology. For an applied theorist the lesson is practical. If a prediction depends on common knowledge or on beliefs of very high order, it should be tested by asking whether it survives perturbations that are small in the strategic sense; global games (Carlsson and van Damme 1993; Morris and Shin 1998) are the constructive side of the same observation, selecting a unique equilibrium by choosing a specific perturbation.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch8"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="weak.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">8.6. </span>Normed spaces, duality and weak topologies</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">8.8. </span>Choosing the mathematical structure: a modeller’s guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-topology-on-distributions">8.7.1. The topology on distributions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limit-theorems">8.7.2. Limit theorems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-topology-of-beliefs-and-the-robustness-of-predictions">8.7.3. The topology of beliefs and the robustness of predictions</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

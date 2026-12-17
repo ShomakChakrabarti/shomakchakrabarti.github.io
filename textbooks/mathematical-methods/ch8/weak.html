@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.6. Normed spaces, duality and weak topologies &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch8/weak';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.7. Weak convergence of probability measures" href="wconv.html" />
+    <link rel="prev" title="8.5. Fixed-point theorems" href="fixed.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">8. Why topology, and general topology</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Normed spaces, duality and weak topologies</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normed-spaces-and-their-duals">8.6.1. Normed spaces and their duals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-and-weak-topologies">8.6.2. Weak and weak<span class="math notranslate nohighlight">\(^*\)</span> topologies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extreme-points-kreinmilman-and-bauer">8.6.3. Extreme points: Krein–Milman and Bauer</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="normed-spaces-duality-and-weak-topologies">
+<span id="sec-gt-weak"></span><h1><span class="section-number">8.6. </span>Normed spaces, duality and weak topologies<a class="headerlink" href="#normed-spaces-duality-and-weak-topologies" title="Link to this heading">#</a></h1>
+<section id="normed-spaces-and-their-duals">
+<h2><span class="section-number">8.6.1. </span>Normed spaces and their duals<a class="headerlink" href="#normed-spaces-and-their-duals" title="Link to this heading">#</a></h2>
+<p>Infinite-horizon consumption streams, contracts that specify a payment for every output level, and random variables are elements of infinite-dimensional normed spaces. By <a class="reference internal" href="../ch7/infdim.html#prop-fs-ball">Proposition 7.1</a>, bounded closed sets in such spaces are never norm-compact, so the Weierstrass theorem cannot be applied directly. The way out is to change the topology, and the right weaker topology is defined through the <em>dual space</em>.</p>
+<p>A linear map <span class="math notranslate nohighlight">\(\phi:X\to\R\)</span> on a normed space is continuous if and only if it is bounded, <span class="math notranslate nohighlight">\(|\phi(x)|\le C\|x\|\)</span>; the <em>dual space</em> <span class="math notranslate nohighlight">\(X^*\)</span> is the space of continuous linear functionals with norm <span class="math notranslate nohighlight">\(\|\phi\|=\sup_{\|x\|\le1}|\phi(x)|\)</span>. In economics, <span class="math notranslate nohighlight">\(X^*\)</span> is the space of <em>prices</em>: a continuous linear functional assigns a value to every commodity bundle, consistently with addition and scaling.</p>
+<div class="proof example admonition" id="ex-gt-duals">
+<p class="admonition-title"><span class="caption-number">Example 8.2 </span> (Dual spaces)</p>
+<section class="example-content" id="proof-content">
+<ul class="simple">
+<li><p><strong>(a)</strong> <span class="math notranslate nohighlight">\((\R^n)^*=\R^n\)</span>: every linear functional is <span class="math notranslate nohighlight">\(x\mapsto p\cdot x\)</span>.</p></li>
+<li><p><strong>(b)</strong> For <span class="math notranslate nohighlight">\(1&lt;p&lt;\infty\)</span>, <span class="math notranslate nohighlight">\((\ell^p)^*=\ell^q\)</span> with <span class="math notranslate nohighlight">\(1/p+1/q=1\)</span>, via <span class="math notranslate nohighlight">\(\phi(x)=\sum_tq_tx_t\)</span>; also <span class="math notranslate nohighlight">\((\ell^1)^*=\ell^\infty\)</span>.</p></li>
+<li><p><strong>(c)</strong> <span class="math notranslate nohighlight">\((\ell^\infty)^*\)</span> is strictly larger than <span class="math notranslate nohighlight">\(\ell^1\)</span>: besides the summable price sequences it contains <em>purely finitely additive</em> functionals (Banach limits) that assign value only “at infinity”, such as a generalised limit <span class="math notranslate nohighlight">\(\operatorname{LIM}(x)\)</span> that equals <span class="math notranslate nohighlight">\(\lim_tx_t\)</span> whenever the limit exists.</p></li>
+<li><p><strong>(d)</strong> For compact metric <span class="math notranslate nohighlight">\(K\)</span>, <span class="math notranslate nohighlight">\(C(K)^*\)</span> is the space of finite signed Borel measures on <span class="math notranslate nohighlight">\(K\)</span> (Riesz–Markov): <span class="math notranslate nohighlight">\(\phi(f)=\int f\,d\mu\)</span>.</p></li>
+<li><p><strong>(e)</strong> A Hilbert space <span class="math notranslate nohighlight">\(H\)</span> is its own dual (Riesz representation): every <span class="math notranslate nohighlight">\(\phi\in H^*\)</span> is <span class="math notranslate nohighlight">\(\phi(x)=\langle x,y\rangle\)</span> for a unique <span class="math notranslate nohighlight">\(y\)</span>, with <span class="math notranslate nohighlight">\(\|\phi\|=\|y\|\)</span>.</p></li>
+</ul>
+</section>
+</div><p>There are always enough continuous linear functionals to separate points and to compute norms. This is the analytic form of the Hahn–Banach theorem (the geometric form is <a class="reference internal" href="../ch9/dual.html#thm-op-hb">Theorem 9.5</a>): for every <span class="math notranslate nohighlight">\(x\in X\)</span> there is <span class="math notranslate nohighlight">\(\phi\in X^*\)</span> with <span class="math notranslate nohighlight">\(\|\phi\|=1\)</span> and <span class="math notranslate nohighlight">\(\phi(x)=\|x\|\)</span>.</p>
+<div class="application admonition">
+<p class="admonition-title">Economic application: prices in infinite-horizon economies</p>
+<p>In an economy with infinitely many dates, bundles are sequences and the commodity space is <span class="math notranslate nohighlight">\(\ell^\infty\)</span>. A Walrasian price system is an element of <span class="math notranslate nohighlight">\((\ell^\infty)^*\)</span>. Example (c) shows that norm-continuous prices may include pathological components that value only the infinitely distant future; such prices have no interpretation as discounted market prices, and equilibria supported by them can fail the first welfare theorem in its usual form. Bewley (1972) shows that if preferences are continuous in the coarser <em>Mackey topology</em> (a formalisation of impatience: consumption in the far future matters little), equilibrium prices can be taken in <span class="math notranslate nohighlight">\(\ell^1\)</span>, that is, as a summable sequence of date prices. The choice of topology is an economic assumption about impatience.</p>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: asset pricing in Hilbert space</p>
+<p>Let payoffs be square-integrable random variables, <span class="math notranslate nohighlight">\(L^2\)</span>, and let a price functional <span class="math notranslate nohighlight">\(\pi\)</span> on the space of traded payoffs be linear and continuous (no arbitrage plus a mild bound). By Riesz representation there is a unique traded payoff <span class="math notranslate nohighlight">\(m^*\)</span> with <span class="math notranslate nohighlight">\(\pi(x)=\E[m^*x]\)</span> for every traded <span class="math notranslate nohighlight">\(x\)</span>: the stochastic discount factor in the payoff space (Hansen and Richard 1987). The Hansen–Jagannathan bound on the volatility of discount factors is the statement that <span class="math notranslate nohighlight">\(m^*\)</span> has the smallest norm among all valid discount factors, which is the projection theorem (<a class="reference internal" href="../ch9/deriv.html#thm-op-proj">Theorem 9.4</a>).</p>
+</div>
+</section>
+<section id="weak-and-weak-topologies">
+<h2><span class="section-number">8.6.2. </span>Weak and weak<span class="math notranslate nohighlight">\(^*\)</span> topologies<a class="headerlink" href="#weak-and-weak-topologies" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="def-gt-weak">
+<p class="admonition-title"><span class="caption-number">Definition 8.4 </span> (Weak topologies)</p>
+<section class="definition-content" id="proof-content">
+<p>The <em>weak topology</em> on <span class="math notranslate nohighlight">\(X\)</span> is the coarsest topology making every <span class="math notranslate nohighlight">\(\phi\in X^*\)</span> continuous; <span class="math notranslate nohighlight">\(x_n\)</span> converges weakly, <span class="math notranslate nohighlight">\(x_n\wto x\)</span>, iff <span class="math notranslate nohighlight">\(\phi(x_n)\to\phi(x)\)</span> for every <span class="math notranslate nohighlight">\(\phi\in X^*\)</span>. The <em>weak<span class="math notranslate nohighlight">\(^*\)</span> topology</em> on <span class="math notranslate nohighlight">\(X^*\)</span> is the coarsest making every evaluation <span class="math notranslate nohighlight">\(\phi\mapsto\phi(x)\)</span>, <span class="math notranslate nohighlight">\(x\in X\)</span>, continuous; <span class="math notranslate nohighlight">\(\phi_n\to\phi\)</span> weak<span class="math notranslate nohighlight">\(^*\)</span> iff <span class="math notranslate nohighlight">\(\phi_n(x)\to\phi(x)\)</span> for every <span class="math notranslate nohighlight">\(x\)</span>.</p>
+</section>
+</div><p>Weak convergence is convergence of every <em>linear summary</em>. In economic terms, a sequence of consumption streams converges weakly if its value converges at every continuous price system; a sequence of contracts converges weakly if every linear statistic of the payment schedule converges. It does not require the objects themselves to become uniformly close.</p>
+<div class="proof proposition admonition" id="prop-gt-en">
+<p class="admonition-title"><span class="caption-number">Proposition 8.3 </span> (Weak is strictly weaker)</p>
+<section class="proposition-content" id="proof-content">
+<p>Norm convergence implies weak convergence. In <span class="math notranslate nohighlight">\(\ell^2\)</span>, <span class="math notranslate nohighlight">\(e_n\wto0\)</span> while <span class="math notranslate nohighlight">\(\|e_n\|=1\)</span>, so the converse fails; it fails in every infinite-dimensional normed space and holds in <span class="math notranslate nohighlight">\(\R^n\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-gt-en">Proposition 8.3</a></p>
+<p><strong>Step 1: norm implies weak.</strong> <span class="math notranslate nohighlight">\(|\phi(x_n)-\phi(x)|\le\|\phi\|\,\|x_n-x\|\)</span>.</p>
+<p><strong>Step 2: test against every functional (T5).</strong> By Riesz, functionals on <span class="math notranslate nohighlight">\(\ell^2\)</span> are <span class="math notranslate nohighlight">\(x\mapsto\sum_ty_tx_t\)</span> with <span class="math notranslate nohighlight">\(y\in\ell^2\)</span>, and <span class="math notranslate nohighlight">\(\langle e_n,y\rangle=y_n\to0\)</span> because <span class="math notranslate nohighlight">\(\sum_ty_t^2&lt;\infty\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The unit vectors escape to infinity in direction while staying on the sphere: every fixed functional eventually stops seeing them. The same happens to a consumption stream that moves a fixed amount of consumption ever further into the future, which is why weak convergence and impatience are closely linked.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-gt-wlsc">
+<p class="admonition-title"><span class="caption-number">Theorem 8.12 </span> (Mazur; weak lower semicontinuity)</p>
+<section class="theorem-content" id="proof-content">
+<p>A convex set is weakly closed if and only if it is norm-closed. Hence a convex function that is norm-continuous (or norm-lsc) is weakly lsc; in particular <span class="math notranslate nohighlight">\(x_n\wto x\)</span> implies <span class="math notranslate nohighlight">\(\|x\|\le\liminf_n\|x_n\|\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-wlsc">Theorem 8.12</a></p>
+<p><strong>Step 1: the norm.</strong> By Hahn–Banach pick <span class="math notranslate nohighlight">\(\phi\)</span> with <span class="math notranslate nohighlight">\(\|\phi\|=1\)</span> and <span class="math notranslate nohighlight">\(\phi(x)=\|x\|\)</span>. Then <span class="math notranslate nohighlight">\(\|x\|=\lim_n\phi(x_n)\le\liminf_n\|x_n\|\)</span>.</p>
+<p><strong>Step 2: convex sets.</strong> If <span class="math notranslate nohighlight">\(C\)</span> is convex and norm-closed and <span class="math notranslate nohighlight">\(x\notin C\)</span>, the separation theorem (<a class="reference internal" href="../ch9/dual.html#thm-op-hb">Theorem 9.5</a>) gives <span class="math notranslate nohighlight">\(\phi\in X^*\)</span> and <span class="math notranslate nohighlight">\(c\)</span> with <span class="math notranslate nohighlight">\(\phi(x)&gt;c\ge\phi(y)\)</span> for all <span class="math notranslate nohighlight">\(y\in C\)</span>. The set <span class="math notranslate nohighlight">\(\{\phi&gt;c\}\)</span> is weakly open, contains <span class="math notranslate nohighlight">\(x\)</span> and misses <span class="math notranslate nohighlight">\(C\)</span>, so <span class="math notranslate nohighlight">\(C^c\)</span> is weakly open. A convex lsc function has convex norm-closed lower level sets, which are therefore weakly closed.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>A convex set is the intersection of the half-spaces containing it, and half-spaces are defined by continuous linear functionals, which are weakly continuous by definition. Duality turns convexity into weak closedness.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-gt-alaoglu">
+<p class="admonition-title"><span class="caption-number">Theorem 8.13 </span> (Banach–Alaoglu)</p>
+<section class="theorem-content" id="proof-content">
+<p>The closed unit ball of <span class="math notranslate nohighlight">\(X^*\)</span> is weak<span class="math notranslate nohighlight">\(^*\)</span> compact. If <span class="math notranslate nohighlight">\(X\)</span> is reflexive (<span class="math notranslate nohighlight">\(X^{**}=X\)</span>: Hilbert spaces, <span class="math notranslate nohighlight">\(L^p\)</span> and <span class="math notranslate nohighlight">\(\ell^p\)</span> for <span class="math notranslate nohighlight">\(1&lt;p&lt;\infty\)</span>), the closed unit ball of <span class="math notranslate nohighlight">\(X\)</span> is weakly compact, and every bounded sequence has a weakly convergent subsequence. If <span class="math notranslate nohighlight">\(X\)</span> is separable, the weak<span class="math notranslate nohighlight">\(^*\)</span> topology on the unit ball of <span class="math notranslate nohighlight">\(X^*\)</span> is metrisable, so sequential arguments are available.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-alaoglu">Theorem 8.13</a></p>
+<p><strong>Embed in a product (Tychonoff).</strong> Each <span class="math notranslate nohighlight">\(\phi\)</span> with <span class="math notranslate nohighlight">\(\|\phi\|\le1\)</span> is a point <span class="math notranslate nohighlight">\((\phi(x))_{x\in X}\)</span> of the product <span class="math notranslate nohighlight">\(\prod_{x\in X}[-\|x\|,\|x\|]\)</span>, which is compact by <a class="reference internal" href="product.html#thm-gt-tychonoff">Theorem 8.2</a>. The weak<span class="math notranslate nohighlight">\(^*\)</span> topology is the product topology restricted to the image, and the image (the linear maps) is closed because linearity is a family of coordinatewise equations, each preserved under pointwise limits.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Compactness of a product of intervals, plus closedness of linearity, is the whole proof. That is why the weak<span class="math notranslate nohighlight">\(^*\)</span> topology, which is a product topology in disguise, is the right one.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-gt-direct">
+<p class="admonition-title"><span class="caption-number">Theorem 8.14 </span> (The direct method)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be reflexive, <span class="math notranslate nohighlight">\(C\subseteq X\)</span> non-empty, convex and closed, and <span class="math notranslate nohighlight">\(J:C\to\R\)</span> convex, lower semicontinuous and coercive (<span class="math notranslate nohighlight">\(J(x)\to\infty\)</span> as <span class="math notranslate nohighlight">\(\|x\|\to\infty\)</span>). Then <span class="math notranslate nohighlight">\(J\)</span> attains its minimum on <span class="math notranslate nohighlight">\(C\)</span>; if <span class="math notranslate nohighlight">\(J\)</span> is strictly convex, the minimiser is unique.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-gt-direct">Theorem 8.14</a>)</p>
+<p>Weierstrass fails in infinite dimensions because bounded closed sets are not norm-compact. The direct method of the calculus of variations moves to the weak topology, which has <em>more</em> compact sets (Banach–Alaoglu) at the cost of <em>fewer</em> continuous functions. Convexity buys back exactly the semicontinuity we need (Mazur). Compactness against continuity, bought with convexity: this balance is the reason convexity assumptions are so pervasive in infinite-dimensional economics.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-direct">Theorem 8.14</a></p>
+<p><strong>Step 1: a bounded minimising sequence.</strong> Let <span class="math notranslate nohighlight">\(m=\inf_CJ\)</span> and <span class="math notranslate nohighlight">\(J(x_n)\to m\)</span>. Coercivity makes <span class="math notranslate nohighlight">\((x_n)\)</span> bounded.</p>
+<p><strong>Step 2: extract (T2).</strong> By <a class="reference internal" href="#thm-gt-alaoglu">Theorem 8.13</a>, a subsequence <span class="math notranslate nohighlight">\(x_n\wto x\)</span>; <span class="math notranslate nohighlight">\(C\)</span> is convex and closed, hence weakly closed, so <span class="math notranslate nohighlight">\(x\in C\)</span>.</p>
+<p><strong>Step 3: semicontinuity.</strong> By <a class="reference internal" href="#thm-gt-wlsc">Theorem 8.12</a>, <span class="math notranslate nohighlight">\(J(x)\le\liminf J(x_n)=m\)</span>. So <span class="math notranslate nohighlight">\(J(x)=m&gt;-\infty\)</span>. Uniqueness under strict convexity: two minimisers would have a strictly better midpoint.</p>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: existence of optima in function spaces</p>
+<ul class="simple">
+<li><p><strong>Optimal contracts and mechanisms</strong> with a continuum of outcomes or types: payment schedules in <span class="math notranslate nohighlight">\(L^2\)</span>, a convex and coercive cost (risk-averse agent’s certainty-equivalent cost), and incentive constraints that are linear in the schedule (a closed convex set). The direct method gives an optimal schedule; the weak topology is exactly the one in which incentive constraints, being integrals of the schedule against fixed densities, are continuous.</p></li>
+<li><p><strong>Optimal taxation</strong>: Mirrlees’ problem, written in terms of utility profiles, is the minimisation of a convex cost subject to linear incentive constraints.</p></li>
+<li><p><strong>Econometrics</strong>: penalised least squares in a reproducing kernel Hilbert space (splines, kernel ridge regression) minimises a strictly convex coercive functional, so the estimator exists and is unique; the representer theorem then reduces it to a finite-dimensional problem.</p></li>
+</ul>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common mistake</p>
+<p>Weak convergence does not preserve non-linear quantities. If <span class="math notranslate nohighlight">\(x_n\wto x\)</span> in <span class="math notranslate nohighlight">\(L^2\)</span>, then <span class="math notranslate nohighlight">\(\E[x_n^2]\)</span> need not converge to <span class="math notranslate nohighlight">\(\E[x^2]\)</span>; only the inequality <span class="math notranslate nohighlight">\(\E[x^2]\le\liminf\E[x_n^2]\)</span> survives. The rapidly oscillating functions <span class="math notranslate nohighlight">\(\sin(nt)\)</span> on <span class="math notranslate nohighlight">\([0,2\pi]\)</span> converge weakly to 0 although <span class="math notranslate nohighlight">\(\int\sin^2(nt)\,dt=\pi\)</span> for every <span class="math notranslate nohighlight">\(n\)</span>. In economic terms: weak limits of increasingly volatile consumption plans can look riskless. Maximising a convex (rather than minimising) functional in infinite dimensions is therefore typically ill-posed (<a class="reference internal" href="ex.html#ex-gt-weakcont"><span class="std std-numref">Exercise 8.12</span></a>).</p>
+</div>
+</section>
+<section id="extreme-points-kreinmilman-and-bauer">
+<h2><span class="section-number">8.6.3. </span>Extreme points: Krein–Milman and Bauer<a class="headerlink" href="#extreme-points-kreinmilman-and-bauer" title="Link to this heading">#</a></h2>
+<p>Many economic optimisation problems are <em>linear</em> in the choice variable once it is described correctly: expected revenue is linear in the allocation rule, the sender’s expected payoff is linear in the distribution of posteriors, expected utility is linear in the lottery. Over a compact convex set, a linear (or convex) objective is maximised at an extreme point, and extreme points are often few and simple. This turns existence results into characterisation results.</p>
+<p>A point <span class="math notranslate nohighlight">\(x\)</span> of a convex set <span class="math notranslate nohighlight">\(C\)</span> is <em>extreme</em> if it is not a proper convex combination of two other points of <span class="math notranslate nohighlight">\(C\)</span>: <span class="math notranslate nohighlight">\(x=\lambda y+(1-\lambda)z\)</span> with <span class="math notranslate nohighlight">\(y,z\in C\)</span> and <span class="math notranslate nohighlight">\(\lambda\in(0,1)\)</span> implies <span class="math notranslate nohighlight">\(y=z=x\)</span>. The extreme points of a simplex are its vertices, of a disc its boundary circle, of the set of probability measures on a compact space the point masses, of the set of increasing functions <span class="math notranslate nohighlight">\([0,1]\to[0,1]\)</span> the increasing <span class="math notranslate nohighlight">\(\{0,1\}\)</span>-valued step functions.</p>
+<div class="proof theorem admonition" id="thm-gt-km">
+<p class="admonition-title"><span class="caption-number">Theorem 8.15 </span> (Krein–Milman (statement))</p>
+<section class="theorem-content" id="proof-content">
+<p>A non-empty compact convex subset of a locally convex Hausdorff space is the closed convex hull of its extreme points; in particular it has extreme points.</p>
+</section>
+</div><div class="proof theorem admonition" id="thm-gt-bauer">
+<p class="admonition-title"><span class="caption-number">Theorem 8.16 </span> (Bauer maximum principle)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(C\)</span> be a non-empty compact convex subset of a locally convex Hausdorff space and <span class="math notranslate nohighlight">\(f:C\to\R\)</span> upper semicontinuous and convex. Then <span class="math notranslate nohighlight">\(f\)</span> attains its maximum at an extreme point of <span class="math notranslate nohighlight">\(C\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-gt-bauer">Theorem 8.16</a>)</p>
+<p>The set of maximisers is non-empty and compact (Weierstrass, in its topological form), and it is <em>extremal</em>: if a proper convex combination of two points is a maximiser, convexity of <span class="math notranslate nohighlight">\(f\)</span> forces both points to be maximisers. Among the closed extremal subsets of <span class="math notranslate nohighlight">\(C\)</span> inside the set of maximisers, take a minimal one by Zorn’s lemma; separation by a continuous linear functional shows that a minimal one is a single point; and an extremal singleton is an extreme point.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-gt-bauer">Theorem 8.16</a></p>
+<p><strong>Step 1: the maximisers form a closed extremal set.</strong> By the topological extreme value theorem, <span class="math notranslate nohighlight">\(M=\argmax_Cf\)</span> is non-empty, and it is closed because <span class="math notranslate nohighlight">\(f\)</span> is usc. A subset <span class="math notranslate nohighlight">\(E\subseteq C\)</span> is <em>extremal</em> if <span class="math notranslate nohighlight">\(\lambda y+(1-\lambda)z\in E\)</span> with <span class="math notranslate nohighlight">\(y,z\in C\)</span>, <span class="math notranslate nohighlight">\(\lambda\in(0,1)\)</span> implies <span class="math notranslate nohighlight">\(y,z\in E\)</span>. If <span class="math notranslate nohighlight">\(\lambda y+(1-\lambda)z\in M\)</span>, then <span class="math notranslate nohighlight">\(\max f=f(\lambda y+(1-\lambda)z)\le\lambda f(y)+(1-\lambda)f(z)\le\max f\)</span>, so <span class="math notranslate nohighlight">\(f(y)=f(z)=\max f\)</span>.</p>
+<p><strong>Step 2: a minimal closed extremal subset (Zorn).</strong> Order the non-empty closed extremal subsets of <span class="math notranslate nohighlight">\(M\)</span> by reverse inclusion. A chain has the finite intersection property, so its intersection is non-empty by compactness; it is closed and extremal. By Zorn’s lemma (<a class="reference internal" href="../ch1/grad.html#thm-lp-zorn">Theorem 1.12</a>) there is a minimal element <span class="math notranslate nohighlight">\(E\)</span>.</p>
+<p><strong>Step 3: <span class="math notranslate nohighlight">\(E\)</span> is a single point.</strong> If <span class="math notranslate nohighlight">\(E\)</span> contained <span class="math notranslate nohighlight">\(x\ne y\)</span>, the Hahn–Banach theorem would give a continuous linear <span class="math notranslate nohighlight">\(\phi\)</span> with <span class="math notranslate nohighlight">\(\phi(x)\ne\phi(y)\)</span>. The set <span class="math notranslate nohighlight">\(E'=\argmax_E\phi\)</span> is non-empty and closed, and extremal (the argument of step 1, with <span class="math notranslate nohighlight">\(\phi\)</span> linear), and it misses one of <span class="math notranslate nohighlight">\(x,y\)</span>: a smaller closed extremal set, contradicting minimality.</p>
+<p><strong>Step 4: conclusion.</strong> <span class="math notranslate nohighlight">\(E=\{e\}\)</span> is extremal, which says exactly that <span class="math notranslate nohighlight">\(e\)</span> is an extreme point of <span class="math notranslate nohighlight">\(C\)</span>; and <span class="math notranslate nohighlight">\(e\in M\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Compactness gives a maximiser; convexity of the objective lets us push the maximiser outwards to the “corners”; linear functionals separate points and so detect corners. Krein–Milman follows from the same argument applied to every continuous linear functional.</p>
+</div>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: extreme points in economic design</p>
+<ul class="simple">
+<li><p><strong>Optimal mechanisms.</strong> The seller’s revenue is linear in the allocation rule over the compact convex set of increasing rules (<a class="reference internal" href="../ch7/aa.html#sec-fs-aa"><span class="std std-ref">Compact sets of functions</span></a>), so a revenue-maximising mechanism can be taken to be an extreme point: a posted price. With additional constraints the extreme points become richer. Kleiner, Moldovanu and Strack (2021) characterise the extreme points of the set of increasing functions that are majorised by (or majorise) a given function, and use the characterisation to solve problems in Bayesian persuasion, delegation, contests and auctions with a common method.</p></li>
+<li><p><strong>Information design.</strong> The sender in <a class="reference internal" href="../ch10/games.html#thm-mp-kg">Theorem 10.17</a> chooses a distribution of posteriors with mean equal to the prior, a compact convex set of measures, and her payoff is linear in it. Extreme points of this set are supported on at most as many posteriors as there are states (a result going back to Winkler’s work on moment sets), which is why optimal signals need no more messages than states, and why concavification is a finite-dimensional problem.</p></li>
+<li><p><strong>Continuum economies.</strong> Lyapunov’s theorem, that the range of a non-atomic vector measure is compact and convex, has a short proof through Krein–Milman (due to Lindenstrauss). It is the reason aggregate demand in an economy with a continuum of agents is convex even when individual demands are not, which is the foundation of Aumann’s (1964, 1966) core equivalence and existence theorems without convex preferences.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch8"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fixed.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">8.5. </span>Fixed-point theorems</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="wconv.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">8.7. </span>Weak convergence of probability measures</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normed-spaces-and-their-duals">8.6.1. Normed spaces and their duals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-and-weak-topologies">8.6.2. Weak and weak<span class="math notranslate nohighlight">\(^*\)</span> topologies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extreme-points-kreinmilman-and-bauer">8.6.3. Extreme points: Krein–Milman and Bauer</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

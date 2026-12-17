@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.4. Compactness &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch4/compact';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.5. Hemicontinuity and the maximum theorem" href="corr.html" />
+    <link rel="prev" title="4.3. Semicontinuity" href="semi.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. Why topology, and general topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Compactness</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first-nowhere-to-escape">4.4.1. Intuition first: nowhere to escape</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">4.4.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-functions-on-compact-sets">4.4.3. Continuous functions on compact sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compactness-at-work-in-econometrics-consistency">4.4.4. Compactness at work in econometrics: consistency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-compactness-fails-mirrlees-non-existence-example">4.4.5. When compactness fails: Mirrlees’ non-existence example</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="compactness">
+<span id="sec-ct-compact"></span><h1><span class="section-number">4.4. </span>Compactness<a class="headerlink" href="#compactness" title="Link to this heading">#</a></h1>
+<section id="intuition-first-nowhere-to-escape">
+<h2><span class="section-number">4.4.1. </span>Intuition first: nowhere to escape<a class="headerlink" href="#intuition-first-nowhere-to-escape" title="Link to this heading">#</a></h2>
+<p>Return to the strategy of <a class="reference internal" href="semi.html#sec-ct-semi"><span class="std std-ref">Semicontinuity</span></a>: take a maximising sequence and extract a convergent subsequence. Two things can go wrong. The sequence can run off to infinity: a consumer facing a zero price for a desirable good keeps buying more, and no bundle is best. Or it can converge to a point that is not in the feasible set: a seller facing a buyer who must strictly prefer to buy keeps raising the price towards <span class="math notranslate nohighlight">\(v\)</span>, and <span class="math notranslate nohighlight">\(v\)</span> itself is not feasible (<a class="reference internal" href="../ch3/ex.html#ex-ra-strict"><span class="std std-numref">Exercise 3.11</span></a>). A set is <em>compact</em> when neither escape is possible: every sequence in it has a subsequence that converges to a point <em>of the set</em>. In <span class="math notranslate nohighlight">\(\R^n\)</span> the two escapes are blocked by exactly two properties, boundedness and closedness; that is the Heine–Borel theorem. In infinite dimensions there is a third escape, into infinitely many independent directions, and closed bounded sets are no longer compact (<a class="reference internal" href="../ch7/infdim.html#prop-fs-ball">Proposition 7.1</a>).</p>
+</section>
+<section id="definition-first">
+<h2><span class="section-number">4.4.2. </span>Definition first<a class="headerlink" href="#definition-first" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="def-fs-compact">
+<p class="admonition-title"><span class="caption-number">Definition 4.3 </span> (Compactness)</p>
+<section class="definition-content" id="proof-content">
+<p>A subset <span class="math notranslate nohighlight">\(K\)</span> of a metric space is <em>compact</em> if every open cover of <span class="math notranslate nohighlight">\(K\)</span> has a finite subcover. It is <em>sequentially compact</em> if every sequence in <span class="math notranslate nohighlight">\(K\)</span> has a subsequence converging to a point of <span class="math notranslate nohighlight">\(K\)</span>. It is <em>totally bounded</em> if for every <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> it is covered by finitely many open balls of radius <span class="math notranslate nohighlight">\(\varepsilon\)</span> (a finite <em><span class="math notranslate nohighlight">\(\varepsilon\)</span>-net</em>).</p>
+</section>
+</div><p>Each definition captures a different face of “finiteness”. The open-cover form says that whatever infinitely many open sets you use to cover <span class="math notranslate nohighlight">\(K\)</span>, finitely many already do the job, so arguments that work for finite sets (take the largest of finitely many numbers, the smallest of finitely many positive radii) extend to <span class="math notranslate nohighlight">\(K\)</span>. The sequential form says that <span class="math notranslate nohighlight">\(K\)</span> has no room for a sequence to escape. Total boundedness says that at every scale <span class="math notranslate nohighlight">\(K\)</span> looks finite. In metric spaces the three agree (with completeness added to the third); in general topological spaces the open-cover form is the right definition and the others can fail (<a class="reference internal" href="../ch8/topo.html#sec-gt-topo"><span class="std std-ref">Topological spaces</span></a>).</p>
+<p>An equivalent version of the open-cover form is often more convenient: <em><span class="math notranslate nohighlight">\(K\)</span> is compact if and only if every family of closed subsets of <span class="math notranslate nohighlight">\(K\)</span> with the finite intersection property (every finite subfamily has non-empty intersection) has non-empty intersection.</em> Take complements: a family of closed sets with empty intersection is the same as a family of open sets covering <span class="math notranslate nohighlight">\(K\)</span>.</p>
+<div class="proof lemma admonition" id="lem-fs-lebesgue">
+<p class="admonition-title"><span class="caption-number">Lemma 4.1 </span> (Lebesgue number)</p>
+<section class="lemma-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(K\)</span> be sequentially compact and <span class="math notranslate nohighlight">\(\{U_\alpha\}\)</span> an open cover of <span class="math notranslate nohighlight">\(K\)</span>. There is <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> (a <em>Lebesgue number</em>) such that every ball <span class="math notranslate nohighlight">\(B_\lambda(x)\)</span> with <span class="math notranslate nohighlight">\(x\in K\)</span> lies inside a single <span class="math notranslate nohighlight">\(U_\alpha\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#lem-fs-lebesgue">Lemma 4.1</a></p>
+<p><strong>By contradiction (T6).</strong> If not, for every <span class="math notranslate nohighlight">\(n\)</span> some <span class="math notranslate nohighlight">\(x_n\in K\)</span> has <span class="math notranslate nohighlight">\(B_{1/n}(x_n)\)</span> contained in no <span class="math notranslate nohighlight">\(U_\alpha\)</span>. By sequential compactness a subsequence converges, <span class="math notranslate nohighlight">\(x_{n_k}\to x\in K\)</span>. Some <span class="math notranslate nohighlight">\(U_\beta\)</span> contains <span class="math notranslate nohighlight">\(x\)</span>, and being open it contains a ball <span class="math notranslate nohighlight">\(B_r(x)\)</span>. Choose <span class="math notranslate nohighlight">\(k\)</span> with <span class="math notranslate nohighlight">\(d(x_{n_k},x)&lt;r/2\)</span> and <span class="math notranslate nohighlight">\(1/n_k&lt;r/2\)</span>. Then <span class="math notranslate nohighlight">\(B_{1/n_k}(x_{n_k})\subseteq B_r(x)\subseteq U_\beta\)</span> by the triangle inequality, a contradiction.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The negation of “some radius works everywhere” produces points with ever smaller bad balls; compactness gives them a limit, and openness at the limit contradicts the badness. This is the template for the uniform continuity theorem below.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-fs-compmetric">
+<p class="admonition-title"><span class="caption-number">Theorem 4.3 </span> (Compactness in metric spaces)</p>
+<section class="theorem-content" id="proof-content">
+<p>For a subset <span class="math notranslate nohighlight">\(K\)</span> of a metric space the following are equivalent: (a) <span class="math notranslate nohighlight">\(K\)</span> is compact; (b) <span class="math notranslate nohighlight">\(K\)</span> is sequentially compact; (c) <span class="math notranslate nohighlight">\(K\)</span> is complete and totally bounded.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-fs-compmetric">Theorem 4.3</a>)</p>
+<p>We go around the cycle (a)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(c)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(a). The first step uses covers to rule out escaping sequences; the second uses sequences to rule out infinitely many well-separated points; the third is a <em>diagonal extraction</em> (T8) at shrinking scales, the metric version of bisection; the fourth uses the Lebesgue number to convert a finite net into a finite subcover. The three characterisations are used for different jobs: (b) to find optimisers and limit points, (c) to check compactness of sets of functions (Arzelà–Ascoli), and (a) because it is the only one that survives in general topological spaces.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-fs-compmetric">Theorem 4.3</a></p>
+<p><strong>Step 1: (a)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b).</strong> Let <span class="math notranslate nohighlight">\((x_n)\)</span> be a sequence in <span class="math notranslate nohighlight">\(K\)</span> and suppose no subsequence converges to a point of <span class="math notranslate nohighlight">\(K\)</span>. Then each <span class="math notranslate nohighlight">\(y\in K\)</span> has an open ball <span class="math notranslate nohighlight">\(B_y\)</span> around it that contains <span class="math notranslate nohighlight">\(x_n\)</span> for only finitely many <span class="math notranslate nohighlight">\(n\)</span>: otherwise, choosing <span class="math notranslate nohighlight">\(n_1&lt;n_2&lt;\cdots\)</span> with <span class="math notranslate nohighlight">\(x_{n_k}\in B_{1/k}(y)\)</span> would give a subsequence converging to <span class="math notranslate nohighlight">\(y\)</span>. The balls <span class="math notranslate nohighlight">\(B_y\)</span> cover <span class="math notranslate nohighlight">\(K\)</span>; finitely many, <span class="math notranslate nohighlight">\(B_{y_1},\dots,B_{y_m}\)</span>, do. But then <span class="math notranslate nohighlight">\(x_n\in K\)</span> belongs to one of finitely many sets each containing only finitely many terms, so there are only finitely many indices <span class="math notranslate nohighlight">\(n\)</span>: a contradiction.</p>
+<p><strong>Step 2: (b)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(c).</strong> Completeness: a Cauchy sequence in <span class="math notranslate nohighlight">\(K\)</span> has a subsequence converging in <span class="math notranslate nohighlight">\(K\)</span>, hence converges in <span class="math notranslate nohighlight">\(K\)</span> (the lemma in step (d)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(e) of <a class="reference internal" href="../ch3/seq.html#thm-ra-forms">Theorem 3.2</a>, whose proof uses only the triangle inequality). Total boundedness: if for some <span class="math notranslate nohighlight">\(\varepsilon\)</span> no finite family of <span class="math notranslate nohighlight">\(\varepsilon\)</span>-balls covered <span class="math notranslate nohighlight">\(K\)</span>, we could choose <span class="math notranslate nohighlight">\(x_1\in K\)</span>, then <span class="math notranslate nohighlight">\(x_2\notin B_\varepsilon(x_1)\)</span>, then <span class="math notranslate nohighlight">\(x_3\notin B_\varepsilon(x_1)\cup B_\varepsilon(x_2)\)</span>, and so on. Then <span class="math notranslate nohighlight">\(d(x_m,x_n)\ge\varepsilon\)</span> for <span class="math notranslate nohighlight">\(m\ne n\)</span>, so no subsequence is Cauchy, contradicting (b).</p>
+<p><strong>Step 3: (c)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b), by diagonal extraction (T8).</strong> Let <span class="math notranslate nohighlight">\((x_n)\)</span> lie in <span class="math notranslate nohighlight">\(K\)</span>. Cover <span class="math notranslate nohighlight">\(K\)</span> by finitely many balls of radius <span class="math notranslate nohighlight">\(1\)</span>; one of them contains <span class="math notranslate nohighlight">\(x_n\)</span> for infinitely many <span class="math notranslate nohighlight">\(n\)</span>; let <span class="math notranslate nohighlight">\(N_1\)</span> be that infinite set of indices. Cover <span class="math notranslate nohighlight">\(K\)</span> by finitely many balls of radius <span class="math notranslate nohighlight">\(1/2\)</span>; one of them contains <span class="math notranslate nohighlight">\(x_n\)</span> for infinitely many <span class="math notranslate nohighlight">\(n\in N_1\)</span>; let <span class="math notranslate nohighlight">\(N_2\subseteq N_1\)</span> be that set. Continue, obtaining infinite sets <span class="math notranslate nohighlight">\(N_1\supseteq N_2\supseteq\cdots\)</span> such that all <span class="math notranslate nohighlight">\(x_n\)</span> with <span class="math notranslate nohighlight">\(n\in N_k\)</span> lie in one ball of radius <span class="math notranslate nohighlight">\(1/k\)</span>. Choose <span class="math notranslate nohighlight">\(n_1&lt;n_2&lt;\cdots\)</span> with <span class="math notranslate nohighlight">\(n_k\in N_k\)</span>. For <span class="math notranslate nohighlight">\(k\le l\)</span>, <span class="math notranslate nohighlight">\(x_{n_k}\)</span> and <span class="math notranslate nohighlight">\(x_{n_l}\)</span> both lie in the ball of radius <span class="math notranslate nohighlight">\(1/k\)</span> attached to <span class="math notranslate nohighlight">\(N_k\)</span>, so <span class="math notranslate nohighlight">\(d(x_{n_k},x_{n_l})&lt;2/k\)</span>: the subsequence is Cauchy, and it converges in <span class="math notranslate nohighlight">\(K\)</span> by completeness.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Total boundedness supplies the pigeonhole at each scale; the diagonal choice <span class="math notranslate nohighlight">\(n_k\in N_k\)</span> satisfies all scales at once. This is Cantor’s diagonal argument (<a class="reference internal" href="../ch1/sets.html#thm-lp-count">Theorem 1.6</a>) used constructively.</p>
+</div>
+<p><strong>Step 4: (b)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(a).</strong> Let <span class="math notranslate nohighlight">\(\{U_\alpha\}\)</span> cover <span class="math notranslate nohighlight">\(K\)</span>, and let <span class="math notranslate nohighlight">\(\lambda\)</span> be a Lebesgue number (<a class="reference internal" href="#lem-fs-lebesgue">Lemma 4.1</a>). By step 2, <span class="math notranslate nohighlight">\(K\)</span> is totally bounded, so finitely many balls <span class="math notranslate nohighlight">\(B_\lambda(x_1),\dots,B_\lambda(x_m)\)</span> with <span class="math notranslate nohighlight">\(x_i\in K\)</span> cover it. Each lies in some <span class="math notranslate nohighlight">\(U_{\alpha_i}\)</span>, and <span class="math notranslate nohighlight">\(U_{\alpha_1},\dots,U_{\alpha_m}\)</span> cover <span class="math notranslate nohighlight">\(K\)</span>.</p>
+</div>
+<div class="proof proposition admonition" id="prop-fs-compclosed">
+<p class="admonition-title"><span class="caption-number">Proposition 4.3 </span> (Closed subsets and boundedness)</p>
+<section class="proposition-content" id="proof-content">
+<p>A closed subset of a compact set is compact. A compact subset of a metric space is closed and bounded.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fs-compclosed">Proposition 4.3</a></p>
+<p><strong>Step 1: closed subsets.</strong> If <span class="math notranslate nohighlight">\(F\subseteq K\)</span> is closed and <span class="math notranslate nohighlight">\((x_n)\subseteq F\)</span>, a subsequence converges to some <span class="math notranslate nohighlight">\(x\in K\)</span>, and <span class="math notranslate nohighlight">\(x\in F\)</span> because <span class="math notranslate nohighlight">\(F\)</span> is closed (<a class="reference internal" href="../ch3/open.html#prop-ra-closed">Proposition 3.6</a>).</p>
+<p><strong>Step 2: closed and bounded.</strong> If <span class="math notranslate nohighlight">\(x_n\in K\)</span> and <span class="math notranslate nohighlight">\(x_n\to x\)</span>, a subsequence converges in <span class="math notranslate nohighlight">\(K\)</span>, and limits are unique, so <span class="math notranslate nohighlight">\(x\in K\)</span>. The balls <span class="math notranslate nohighlight">\(B_m(x_0)\)</span>, <span class="math notranslate nohighlight">\(m\in\N\)</span>, cover <span class="math notranslate nohighlight">\(K\)</span>, so finitely many do and <span class="math notranslate nohighlight">\(K\)</span> is bounded.</p>
+</div>
+<div class="proof theorem admonition" id="thm-fs-hb">
+<p class="admonition-title"><span class="caption-number">Theorem 4.4 </span> (Heine–Borel)</p>
+<section class="theorem-content" id="proof-content">
+<p>A subset of <span class="math notranslate nohighlight">\(\R^n\)</span> is compact if and only if it is closed and bounded. In particular every bounded sequence in <span class="math notranslate nohighlight">\(\R^n\)</span> has a convergent subsequence.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-fs-hb">Theorem 4.4</a></p>
+<p><strong>Step 1: Bolzano–Weierstrass in <span class="math notranslate nohighlight">\(\R^n\)</span> (T8).</strong> Let <span class="math notranslate nohighlight">\((x^k)\)</span> be bounded in <span class="math notranslate nohighlight">\(\R^n\)</span>. By <a class="reference internal" href="../ch3/seq.html#thm-ra-forms">Theorem 3.2</a>(d) a subsequence has convergent first coordinates; from it extract a further subsequence with convergent second coordinates; after <span class="math notranslate nohighlight">\(n\)</span> extractions all coordinates converge.</p>
+<p><strong>Step 2: closed bounded sets are compact.</strong> If <span class="math notranslate nohighlight">\(K\)</span> is closed and bounded, every sequence in <span class="math notranslate nohighlight">\(K\)</span> has a convergent subsequence by step 1, and its limit lies in <span class="math notranslate nohighlight">\(K\)</span> because <span class="math notranslate nohighlight">\(K\)</span> is closed. So <span class="math notranslate nohighlight">\(K\)</span> is sequentially compact, hence compact by <a class="reference internal" href="#thm-fs-compmetric">Theorem 4.3</a>. The converse is <a class="reference internal" href="#prop-fs-compclosed">Proposition 4.3</a>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The theorem rests on completeness of <span class="math notranslate nohighlight">\(\R\)</span> and on finite dimension (finitely many extractions). It fails in <span class="math notranslate nohighlight">\(\Q^n\)</span> (not complete) and in every infinite-dimensional normed space (<a class="reference internal" href="../ch7/infdim.html#prop-fs-ball">Proposition 7.1</a>).</p>
+</div>
+</div>
+<div class="think think-reading admonition">
+<p class="admonition-title">Reading the definition: sequential compactness</p>
+<p>“<span class="math notranslate nohighlight">\(K\)</span> is sequentially compact iff every sequence in <span class="math notranslate nohighlight">\(K\)</span> has a subsequence converging to a point of <span class="math notranslate nohighlight">\(K\)</span>.” From the end: “to a point of <span class="math notranslate nohighlight">\(K\)</span>”: the limit must not fall into a hole at the edge, which is closedness. “converging”: the subsequence must settle down, which rules out running off to infinity. “has a subsequence”: we do not need the whole sequence to converge, and usually it does not; a maximising sequence may oscillate between two maximisers. “every sequence in <span class="math notranslate nohighlight">\(K\)</span>”: the property is about all sequences, which is why it can be used in proofs without knowing which sequence will arise.</p>
+</div>
+<div class="think think-misconception admonition">
+<p class="admonition-title">Misconception: “compact means closed” or “compact means bounded”</p>
+<p>In <span class="math notranslate nohighlight">\(\R^n\)</span> compact means closed <em>and</em> bounded, and each half matters. <span class="math notranslate nohighlight">\([0,\infty)\)</span> is closed and not compact; <span class="math notranslate nohighlight">\((0,1)\)</span> is bounded and not compact. Outside <span class="math notranslate nohighlight">\(\R^n\)</span>, even closed and bounded is not enough: the closed unit ball of <span class="math notranslate nohighlight">\(\ell^\infty\)</span>, the space of bounded consumption streams, is not compact (<a class="reference internal" href="../ch7/infdim.html#prop-fs-ball">Proposition 7.1</a>). Compactness is a property of the set <em>and the metric</em>: <span class="math notranslate nohighlight">\([0,1]^\N\)</span> is compact with the product metric and not with the sup metric (<a class="reference internal" href="../ch8/product.html#sec-gt-product"><span class="std std-ref">Product topologies and Tychonoff’s theorem</span></a>).</p>
+</div>
+</section>
+<section id="continuous-functions-on-compact-sets">
+<h2><span class="section-number">4.4.3. </span>Continuous functions on compact sets<a class="headerlink" href="#continuous-functions-on-compact-sets" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-fs-image">
+<p class="admonition-title"><span class="caption-number">Theorem 4.5 </span> (Continuous images of compact sets)</p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(K\)</span> is compact and <span class="math notranslate nohighlight">\(f\)</span> is continuous, then <span class="math notranslate nohighlight">\(f(K)\)</span> is compact.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-fs-image">Theorem 4.5</a></p>
+<p><strong>Pull the cover back (T1).</strong> If <span class="math notranslate nohighlight">\(\{U_\alpha\}\)</span> is an open cover of <span class="math notranslate nohighlight">\(f(K)\)</span>, then <span class="math notranslate nohighlight">\(\{f^{-1}(U_\alpha)\}\)</span> is an open cover of <span class="math notranslate nohighlight">\(K\)</span>. Finitely many, <span class="math notranslate nohighlight">\(f^{-1}(U_{\alpha_1}),\dots,f^{-1}(U_{\alpha_m})\)</span>, cover <span class="math notranslate nohighlight">\(K\)</span>, and then <span class="math notranslate nohighlight">\(U_{\alpha_1},\dots,U_{\alpha_m}\)</span> cover <span class="math notranslate nohighlight">\(f(K)\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The definitions of compactness (open covers) and continuity (preimages of open sets) fit together exactly; that is the reason for choosing these definitions.</p>
+</div>
+</div>
+<div class="proof theorem admonition" id="thm-fs-weier">
+<p class="admonition-title"><span class="caption-number">Theorem 4.6 </span> (Weierstrass extreme value theorem)</p>
+<section class="theorem-content" id="proof-content">
+<p>An upper semicontinuous function on a non-empty compact set attains its maximum. A continuous function attains both its maximum and its minimum.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-fs-weier">Theorem 4.6</a>)</p>
+<p>Completeness of <span class="math notranslate nohighlight">\(\R\)</span> gives a supremum <span class="math notranslate nohighlight">\(s\)</span> (possibly <span class="math notranslate nohighlight">\(+\infty\)</span>); the approximation property gives a maximising sequence; compactness extracts a convergent subsequence (T2); upper semicontinuity says the value at the limit is at least the limit of the values. Each hypothesis does one job, and dropping any one breaks the theorem: <span class="math notranslate nohighlight">\(f(x)=x\)</span> has no maximum on <span class="math notranslate nohighlight">\((0,1)\)</span> (not closed) or on <span class="math notranslate nohighlight">\([0,\infty)\)</span> (not bounded), and <span class="math notranslate nohighlight">\(f(x)=x\)</span> for <span class="math notranslate nohighlight">\(x&lt;1\)</span>, <span class="math notranslate nohighlight">\(f(1)=0\)</span> has no maximum on <span class="math notranslate nohighlight">\([0,1]\)</span> (not usc at 1).</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-fs-weier">Theorem 4.6</a></p>
+<p><strong>Step 1: a maximising sequence.</strong> Let <span class="math notranslate nohighlight">\(s=\sup_Kf\in(-\infty,\infty]\)</span> and choose <span class="math notranslate nohighlight">\(x_n\in K\)</span> with <span class="math notranslate nohighlight">\(f(x_n)\to s\)</span> (<a class="reference internal" href="../ch1/real.html#lem-lp-approx">Lemma 1.1</a>).</p>
+<p><strong>Step 2: extract (T2).</strong> By compactness a subsequence converges, <span class="math notranslate nohighlight">\(x_{n_k}\to x^*\in K\)</span>.</p>
+<p><strong>Step 3: usc.</strong> <span class="math notranslate nohighlight">\(f(x^*)\ge\limsup_kf(x_{n_k})=s\)</span>. Since <span class="math notranslate nohighlight">\(f(x^*)\)</span> is a real number, <span class="math notranslate nohighlight">\(s&lt;\infty\)</span> and <span class="math notranslate nohighlight">\(f(x^*)=s\)</span>.</p>
+</div>
+<div class="proof theorem admonition" id="thm-fs-heinecantor">
+<p class="admonition-title"><span class="caption-number">Theorem 4.7 </span> (Heine–Cantor)</p>
+<section class="theorem-content" id="proof-content">
+<p>A continuous function on a compact metric space is uniformly continuous.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-fs-heinecantor">Theorem 4.7</a></p>
+<p><strong>Contradiction via bad sequences (T6).</strong> If not, some <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> has, for each <span class="math notranslate nohighlight">\(n\)</span>, points <span class="math notranslate nohighlight">\(x_n,y_n\)</span> with <span class="math notranslate nohighlight">\(d(x_n,y_n)&lt;1/n\)</span> and <span class="math notranslate nohighlight">\(\rho(f(x_n),f(y_n))\ge\varepsilon\)</span>. Extract <span class="math notranslate nohighlight">\(x_{n_k}\to x\)</span>; then <span class="math notranslate nohighlight">\(y_{n_k}\to x\)</span> too, and continuity at <span class="math notranslate nohighlight">\(x\)</span> gives <span class="math notranslate nohighlight">\(\rho(f(x_{n_k}),f(y_{n_k}))\le\rho(f(x_{n_k}),f(x))+\rho(f(x),f(y_{n_k}))\to0\)</span>, a contradiction.</p>
+</div>
+<div class="think think-premises admonition">
+<p class="admonition-title">Drop a premise: the extreme value theorem</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Drop</p></th>
+<th class="head"><p>An economic example in which no maximum exists</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bounded</p></td>
+<td><p>A consumer with <span class="math notranslate nohighlight">\(u(x)=x_1+x_2\)</span> facing prices <span class="math notranslate nohighlight">\((1,0)\)</span>: the budget set <span class="math notranslate nohighlight">\(\{x\ge0:\ x_1\le m\}\)</span> is closed but unbounded in <span class="math notranslate nohighlight">\(x_2\)</span>, and utility increases without bound.</p></td>
+</tr>
+<tr class="row-odd"><td><p>closed</p></td>
+<td><p>The seller of <a class="reference internal" href="../ch3/ex.html#ex-ra-strict"><span class="std std-numref">Exercise 3.11</span></a>(a): feasible prices <span class="math notranslate nohighlight">\([0,v)\)</span>, revenue <span class="math notranslate nohighlight">\(p\)</span>, supremum <span class="math notranslate nohighlight">\(v\)</span> not attained.</p></td>
+</tr>
+<tr class="row-even"><td><p>usc</p></td>
+<td><p>Bertrand (<a class="reference internal" href="semi.html#ex-ct-bertrand">Example 4.2</a>): on the compact set <span class="math notranslate nohighlight">\([c,p_2]\)</span> firm 1’s profit jumps down at <span class="math notranslate nohighlight">\(p_2\)</span> and has no maximum.</p></td>
+</tr>
+<tr class="row-odd"><td><p>non-empty</p></td>
+<td><p>A screening problem whose incentive and participation constraints cannot all be met. There is nothing to maximise over; the existence proof must show feasibility first, typically by exhibiting a mechanism (for example, no trade).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="think think-whynot admonition">
+<p class="admonition-title">Why not another route: solving the first-order conditions instead</p>
+<p>Why not skip existence and simply solve the first-order conditions? Because first-order conditions are <em>necessary</em> conditions for an optimum: they say what an optimum must look like <em>if there is one</em>. Applied to a problem without an optimum, they can produce a “solution” that is not. The classic warning is Perron’s paradox: “let <span class="math notranslate nohighlight">\(N\)</span> be the largest positive integer; if <span class="math notranslate nohighlight">\(N&gt;1\)</span> then <span class="math notranslate nohighlight">\(N^2&gt;N\)</span>, a contradiction; so <span class="math notranslate nohighlight">\(N=1\)</span>.” Every step is valid except the first, which assumes the object exists. An economic version: a monopolist with constant marginal cost <span class="math notranslate nohighlight">\(c\)</span> faces constant-elasticity demand <span class="math notranslate nohighlight">\(D(p)=p^{-\eta}\)</span>. The first-order condition gives the Lerner price <span class="math notranslate nohighlight">\(p=c\,\eta/(\eta-1)\)</span>. For <span class="math notranslate nohighlight">\(\eta&gt;1\)</span> this is the optimum. For <span class="math notranslate nohighlight">\(\eta&lt;1\)</span> the formula returns a <em>negative</em> price; the truth is that revenue <span class="math notranslate nohighlight">\(p^{1-\eta}\)</span> increases without bound as <span class="math notranslate nohighlight">\(p\to\infty\)</span>, while costs <span class="math notranslate nohighlight">\(cp^{-\eta}\)</span> vanish, so no optimal price exists. The first-order condition did not warn us. In models with many choice variables such failures are not visible by inspection, which is why careful papers prove existence first and use first-order conditions only to characterise an optimum known to exist.</p>
+</div>
+<div class="think think-selfexplain admonition">
+<p class="admonition-title">Explain it to yourself: <a class="reference internal" href="#thm-fs-weier">Theorem 4.6</a></p>
+<ul class="simple">
+<li><p><strong>(a)</strong> Which step of the proof uses compactness, which uses upper semicontinuity, and which uses completeness of <span class="math notranslate nohighlight">\(\R\)</span>?</p></li>
+<li><p><strong>(b)</strong> The proof extracts a subsequence of the maximising sequence. Why not use the maximising sequence itself?</p></li>
+<li><p><strong>(c)</strong> Does the proof show that the maximiser is unique? What extra assumption would, and where would it enter?</p></li>
+</ul>
+</div>
+<div class="application admonition">
+<p class="admonition-title">Economic application: existence results that are just Weierstrass</p>
+<ul class="simple">
+<li><p><strong>Demand.</strong> If <span class="math notranslate nohighlight">\(p\gg0\)</span> and <span class="math notranslate nohighlight">\(m&gt;0\)</span>, the budget set <span class="math notranslate nohighlight">\(\{x\in\R^n_+:\ p\cdot x\le m\}\)</span> is closed (a preimage of closed sets) and bounded (<span class="math notranslate nohighlight">\(0\le x_i\le m/p_i\)</span>), hence compact; a continuous (or usc) utility attains a maximum. If some price is zero the set is unbounded and demand may not exist, which is why existence of equilibrium requires care at the boundary of the price simplex.</p></li>
+<li><p><strong>Cost minimisation</strong> for a firm with a continuous production function: the set of input vectors producing at least <span class="math notranslate nohighlight">\(q\)</span> is closed but unbounded; restrict to the compact set of inputs costing no more than some feasible plan, and Weierstrass applies.</p></li>
+<li><p><strong>Mechanisms with finitely many types</strong> are points in a Euclidean space; incentive and participation constraints are weak inequalities between continuous functions, so the feasible set is closed, and bounding transfers makes it compact. With a continuum of types the mechanism is a function, and compactness requires the tools of <a class="reference internal" href="../ch7/aa.html#sec-fs-aa"><span class="std std-ref">Compact sets of functions</span></a>.</p></li>
+</ul>
+</div>
+</section>
+<section id="compactness-at-work-in-econometrics-consistency">
+<h2><span class="section-number">4.4.4. </span>Compactness at work in econometrics: consistency<a class="headerlink" href="#compactness-at-work-in-econometrics-consistency" title="Link to this heading">#</a></h2>
+<p>The standard consistency theorem for extremum estimators (maximum likelihood, GMM, nonlinear least squares, quantile regression) is a pure compactness argument. Let <span class="math notranslate nohighlight">\(\Theta\)</span> be the parameter space and suppose the estimator <span class="math notranslate nohighlight">\(\hat\theta_n\)</span> maximises a sample criterion <span class="math notranslate nohighlight">\(\hat Q_n(\theta)\)</span>, for instance an average log-likelihood, which approximates a population criterion <span class="math notranslate nohighlight">\(Q_0(\theta)\)</span>.</p>
+<div class="proof theorem admonition" id="thm-fs-consistency">
+<p class="admonition-title"><span class="caption-number">Theorem 4.8 </span> (Consistency of extremum estimators)</p>
+<section class="theorem-content" id="proof-content">
+<p>Suppose (i) <span class="math notranslate nohighlight">\(\Theta\)</span> is a compact metric space; (ii) <span class="math notranslate nohighlight">\(Q_0\)</span> is continuous on <span class="math notranslate nohighlight">\(\Theta\)</span>; (iii) <span class="math notranslate nohighlight">\(Q_0\)</span> is uniquely maximised at <span class="math notranslate nohighlight">\(\theta_0\)</span> (identification); (iv) <span class="math notranslate nohighlight">\(\sup_{\theta\in\Theta}|\hat Q_n(\theta)-Q_0(\theta)|\pto0\)</span> (uniform convergence). If <span class="math notranslate nohighlight">\(\hat\theta_n\)</span> maximises <span class="math notranslate nohighlight">\(\hat Q_n\)</span> (or comes within <span class="math notranslate nohighlight">\(o_p(1)\)</span> of the maximum), then <span class="math notranslate nohighlight">\(\hat\theta_n\pto\theta_0\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-fs-consistency">Theorem 4.8</a>)</p>
+<p>Identification says <span class="math notranslate nohighlight">\(\theta_0\)</span> is the unique maximiser; compactness and continuity upgrade this to a <em>well-separated</em> maximum: outside any neighbourhood of <span class="math notranslate nohighlight">\(\theta_0\)</span>, <span class="math notranslate nohighlight">\(Q_0\)</span> is smaller than <span class="math notranslate nohighlight">\(Q_0(\theta_0)\)</span> by a positive margin <span class="math notranslate nohighlight">\(\eta\)</span>. Uniform convergence makes <span class="math notranslate nohighlight">\(\hat Q_n\)</span> within <span class="math notranslate nohighlight">\(\eta/2\)</span> of <span class="math notranslate nohighlight">\(Q_0\)</span> everywhere with high probability, so the sample maximiser cannot be outside the neighbourhood. Compactness is used exactly once, to turn “unique” into “well separated”, by the extreme value theorem.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-fs-consistency">Theorem 4.8</a></p>
+<p><strong>Step 1: a well-separated maximum.</strong> Fix an open neighbourhood <span class="math notranslate nohighlight">\(N\)</span> of <span class="math notranslate nohighlight">\(\theta_0\)</span>. The set <span class="math notranslate nohighlight">\(\Theta\setminus N\)</span> is closed in the compact <span class="math notranslate nohighlight">\(\Theta\)</span>, hence compact; if it is empty there is nothing to prove. Otherwise <span class="math notranslate nohighlight">\(Q_0\)</span> attains its maximum on it (<a class="reference internal" href="#thm-fs-weier">Theorem 4.6</a>) at some <span class="math notranslate nohighlight">\(\bar\theta\ne\theta_0\)</span>, so <span class="math notranslate nohighlight">\(\eta=Q_0(\theta_0)-\sup_{\Theta\setminus N}Q_0=Q_0(\theta_0)-Q_0(\bar\theta)&gt;0\)</span> by identification.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Without compactness, <span class="math notranslate nohighlight">\(Q_0\)</span> could approach <span class="math notranslate nohighlight">\(Q_0(\theta_0)\)</span> along a sequence escaping to infinity or to the boundary, and no margin would exist.</p>
+</div>
+<p><strong>Step 2: the event of uniform closeness.</strong> Let <span class="math notranslate nohighlight">\(A_n=\{\sup_\theta|\hat Q_n(\theta)-Q_0(\theta)|&lt;\eta/3\}\)</span> and suppose also <span class="math notranslate nohighlight">\(\hat Q_n(\hat\theta_n)\ge\sup_\theta\hat Q_n(\theta)-\eta/3\)</span>; both events have probability tending to one. On them,</p>
+<div class="math notranslate nohighlight">
+\[
+Q_0(\hat\theta_n)&gt;\hat Q_n(\hat\theta_n)-\tfrac\eta3\ge\hat Q_n(\theta_0)-\tfrac{2\eta}3&gt;Q_0(\theta_0)-\eta .
+\]</div>
+<p><strong>Step 3: conclusion.</strong> By step 1, every <span class="math notranslate nohighlight">\(\theta\notin N\)</span> has <span class="math notranslate nohighlight">\(Q_0(\theta)\le Q_0(\theta_0)-\eta\)</span>. So on these events <span class="math notranslate nohighlight">\(\hat\theta_n\in N\)</span>, and <span class="math notranslate nohighlight">\(\Prob(\hat\theta_n\in N)\to1\)</span>. As <span class="math notranslate nohighlight">\(N\)</span> was arbitrary, <span class="math notranslate nohighlight">\(\hat\theta_n\pto\theta_0\)</span>.</p>
+</div>
+<p>For a researcher the theorem is a checklist, and each item can fail in practice. <em>Compactness</em> is often imposed artificially (bounding parameters in a box); when parameters can drift to the boundary (variance components going to zero, mixture weights vanishing), consistency can fail or the limit distribution becomes non-standard. <em>Identification</em> must be proved, not assumed. <em>Uniform convergence</em> is a uniform law of large numbers, which needs more than pointwise convergence: a compact parameter space plus a Lipschitz or dominance condition on the criterion, which is an Arzelà–Ascoli-type equicontinuity argument (<a class="reference internal" href="../ch7/aa.html#sec-fs-aa"><span class="std std-ref">Compact sets of functions</span></a>; Newey and McFadden 1994). In nonparametric problems the parameter is a function, <span class="math notranslate nohighlight">\(\Theta\)</span> is infinite-dimensional, and compactness in the sup norm requires smoothness restrictions (<a class="reference internal" href="../ch7/infdim.html#sec-fs-infdim"><span class="std std-ref">Infinite dimensions: what goes wrong, and ill-posed problems</span></a>).</p>
+</section>
+<section id="when-compactness-fails-mirrlees-non-existence-example">
+<h2><span class="section-number">4.4.5. </span>When compactness fails: Mirrlees’ non-existence example<a class="headerlink" href="#when-compactness-fails-mirrlees-non-existence-example" title="Link to this heading">#</a></h2>
+<p>A famous example shows that the optimal contract in a simple principal–agent model need not exist, and the reason is a failure of compactness.</p>
+<div class="proof example admonition" id="ex-fs-mirrlees">
+<p class="admonition-title"><span class="caption-number">Example 4.3 </span> (Mirrlees 1999 (circulated 1975))</p>
+<section class="example-content" id="proof-content">
+<p>A risk-neutral principal wants an agent to take the high action <span class="math notranslate nohighlight">\(a_H\)</span> rather than <span class="math notranslate nohighlight">\(a_L&lt;a_H\)</span>, at a utility cost <span class="math notranslate nohighlight">\(c&gt;0\)</span>. Output is <span class="math notranslate nohighlight">\(x=a+\varepsilon\)</span> with <span class="math notranslate nohighlight">\(\varepsilon\sim N(0,1)\)</span>. The agent’s utility is <span class="math notranslate nohighlight">\(u(w)-\text{cost}\)</span>, with <span class="math notranslate nohighlight">\(u\)</span> strictly increasing, strictly concave and unbounded below (for example <span class="math notranslate nohighlight">\(u=\ln\)</span> on <span class="math notranslate nohighlight">\((0,\infty)\)</span>), and reservation utility <span class="math notranslate nohighlight">\(\bar u\)</span>. In the first best, the principal pays the constant wage <span class="math notranslate nohighlight">\(w^*\)</span> with <span class="math notranslate nohighlight">\(u(w^*)-c=\bar u\)</span>, at cost <span class="math notranslate nohighlight">\(w^*\)</span>.</p>
+<p><em>Claim: the principal can get arbitrarily close to cost <span class="math notranslate nohighlight">\(w^*\)</span>, but no contract attains it.</em> No contract attains it: a constant wage does not induce <span class="math notranslate nohighlight">\(a_H\)</span>, and a non-constant wage that gives the agent expected utility <span class="math notranslate nohighlight">\(u(w^*)\)</span> under <span class="math notranslate nohighlight">\(a_H\)</span> costs strictly more than <span class="math notranslate nohighlight">\(w^*\)</span> by Jensen’s inequality.</p>
+<p>To approach it, consider the contract paying <span class="math notranslate nohighlight">\(w_k\)</span> if <span class="math notranslate nohighlight">\(x&lt;k\)</span> and <span class="math notranslate nohighlight">\(\bar w_k\)</span> if <span class="math notranslate nohighlight">\(x\ge k\)</span>, for a threshold <span class="math notranslate nohighlight">\(k\to-\infty\)</span>. Let <span class="math notranslate nohighlight">\(q_H=\Phi(k-a_H)\)</span> and <span class="math notranslate nohighlight">\(q_L=\Phi(k-a_L)\)</span> be the probabilities of the low region under the two actions. Incentive compatibility requires the utility drop <span class="math notranslate nohighlight">\(P=u(\bar w_k)-u(w_k)\)</span> to satisfy <span class="math notranslate nohighlight">\((q_L-q_H)P\ge c\)</span>. Choose <span class="math notranslate nohighlight">\(P=c/(q_L-q_H)\)</span>. The key fact is that the normal <em>likelihood ratio</em> <span class="math notranslate nohighlight">\(q_L/q_H\to\infty\)</span> as <span class="math notranslate nohighlight">\(k\to-\infty\)</span> (the left tail of <span class="math notranslate nohighlight">\(N(a_L,1)\)</span> is infinitely fatter than that of <span class="math notranslate nohighlight">\(N(a_H,1)\)</span>). Hence the expected punishment borne under <span class="math notranslate nohighlight">\(a_H\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+q_HP=\frac{c\,q_H}{q_L-q_H}=\frac{c}{q_L/q_H-1}\to0 .
+\]</div>
+<p>Participation, <span class="math notranslate nohighlight">\((1-q_H)u(\bar w_k)+q_Hu(w_k)=u(w^*)\)</span>, then forces <span class="math notranslate nohighlight">\(u(\bar w_k)=u(w^*)+q_HP\to u(w^*)\)</span>, so <span class="math notranslate nohighlight">\(\bar w_k\to w^*\)</span>; and <span class="math notranslate nohighlight">\(q_Hw_k\to0\)</span> because <span class="math notranslate nohighlight">\(0&lt;w_k&lt;\bar w_k\)</span> and <span class="math notranslate nohighlight">\(q_H\to0\)</span>. The expected wage <span class="math notranslate nohighlight">\((1-q_H)\bar w_k+q_Hw_k\to w^*\)</span>.</p>
+</section>
+</div><p><strong>Diagnosis.</strong> The approximating contracts punish ever more severely (<span class="math notranslate nohighlight">\(u(w_k)\to-\infty\)</span>) on events of ever smaller probability. In any reasonable topology on contracts, the sequence has no convergent subsequence with a feasible limit: the set of incentive-compatible contracts with cost below <span class="math notranslate nohighlight">\(w^*+1\)</span> is not compact. Each ingredient is needed: unbounded-below utility (or unbounded punishments) and an unbounded likelihood ratio. The modelling responses in the literature are exactly the restorations of compactness: bounding wages below (limited liability), assuming bounded likelihood ratios, or working with finitely many output levels, as in Grossman and Hart (1983), whose existence theorem is a Weierstrass argument on a compact set of utility-payment vectors.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch4"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="semi.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">4.3. </span>Semicontinuity</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="corr.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">4.5. </span>Hemicontinuity and the maximum theorem</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first-nowhere-to-escape">4.4.1. Intuition first: nowhere to escape</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">4.4.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-functions-on-compact-sets">4.4.3. Continuous functions on compact sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compactness-at-work-in-econometrics-consistency">4.4.4. Compactness at work in econometrics: consistency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-compactness-fails-mirrlees-non-existence-example">4.4.5. When compactness fails: Mirrlees’ non-existence example</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

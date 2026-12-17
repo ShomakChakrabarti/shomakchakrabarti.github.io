@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.5. Open and closed sets &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/open';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.6. Completeness" href="complete.html" />
+    <link rel="prev" title="3.4. Metric spaces" href="metric.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">3. Limits, sequences, and open and closed sets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. Why topology, and general topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Open and closed sets</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first-robustness-and-feasibility">3.5.1. Intuition first: robustness and feasibility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">3.5.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-algebra-of-open-sets">3.5.3. The algebra of open sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-sets-and-limits">3.5.4. Closed sets and limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#separability-and-equivalent-metrics">3.5.5. Separability and equivalent metrics</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="open-and-closed-sets">
+<span id="sec-ra-open"></span><h1><span class="section-number">3.5. </span>Open and closed sets<a class="headerlink" href="#open-and-closed-sets" title="Link to this heading">#</a></h1>
+<section id="intuition-first-robustness-and-feasibility">
+<h2><span class="section-number">3.5.1. </span>Intuition first: robustness and feasibility<a class="headerlink" href="#intuition-first-robustness-and-feasibility" title="Link to this heading">#</a></h2>
+<p>Two properties of sets do most of the work in economic theory, and both have plain economic meanings.</p>
+<p><em>Open</em> means <em>robust to small perturbations</em>. If a bundle <span class="math notranslate nohighlight">\(y\)</span> is strictly preferred to <span class="math notranslate nohighlight">\(x\)</span>, then bundles close enough to <span class="math notranslate nohighlight">\(y\)</span> are still strictly preferred to <span class="math notranslate nohighlight">\(x\)</span>. If a mechanism satisfies every incentive constraint with slack, small errors in the type distribution do not break it. If a Nash equilibrium is strict, it remains an equilibrium after small payoff changes. Each of these says that a set (of bundles, mechanisms or games) contains a neighbourhood of each of its points.</p>
+<p><em>Closed</em> means <em>limits of feasible things are feasible</em>. If each bundle in a sequence is affordable and the sequence converges, the limit is affordable. If each of a sequence of contracts satisfies a participation constraint written as a weak inequality, so does the limit. This is what lets us approximate an optimum by a sequence and conclude that the limit is still feasible.</p>
+<p>The first property is about having room around each point; the second is about not having holes at the edge. Neither is the opposite of the other.</p>
+</section>
+<section id="definition-first">
+<h2><span class="section-number">3.5.2. </span>Definition first<a class="headerlink" href="#definition-first" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="def-ra-open">
+<p class="admonition-title"><span class="caption-number">Definition 3.5 </span> (Open and closed sets)</p>
+<section class="definition-content" id="proof-content">
+<p>In a metric space <span class="math notranslate nohighlight">\((X,d)\)</span>, the <em>open ball</em> of radius <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> about <span class="math notranslate nohighlight">\(x\)</span> is <span class="math notranslate nohighlight">\(B_\varepsilon(x)=\{y:\ d(x,y)&lt;\varepsilon\}\)</span>. A set <span class="math notranslate nohighlight">\(U\subseteq X\)</span> is <em>open</em> if and only if</p>
+<div class="math notranslate nohighlight">
+\[
+\forall x\in U\ \ \exists\varepsilon&gt;0\ \ \text{such that}\ \ B_\varepsilon(x)\subseteq U .
+\]</div>
+<p>A set <span class="math notranslate nohighlight">\(F\)</span> is <em>closed</em> if and only if its complement <span class="math notranslate nohighlight">\(F^c=X\setminus F\)</span> is open. The <em>interior</em> <span class="math notranslate nohighlight">\(\interior A\)</span> is the union of all open subsets of <span class="math notranslate nohighlight">\(A\)</span>; the <em>closure</em> <span class="math notranslate nohighlight">\(\cl A\)</span> is the intersection of all closed supersets of <span class="math notranslate nohighlight">\(A\)</span>; the <em>boundary</em> is <span class="math notranslate nohighlight">\(\partial A=\cl A\setminus\interior A\)</span>. A set <span class="math notranslate nohighlight">\(D\)</span> is <em>dense</em> if <span class="math notranslate nohighlight">\(\cl D=X\)</span>.</p>
+</section>
+</div><div class="think think-reading admonition">
+<p class="admonition-title">Reading the definition: open sets</p>
+<p>From the end: “<span class="math notranslate nohighlight">\(B_\varepsilon(x)\subseteq U\)</span>”: every point within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(x\)</span> is in <span class="math notranslate nohighlight">\(U\)</span>. “<span class="math notranslate nohighlight">\(\exists\varepsilon&gt;0\)</span>”: some positive radius works; it may be tiny. “<span class="math notranslate nohighlight">\(\forall x\in
+U\)</span>”: this holds at <em>every</em> point of <span class="math notranslate nohighlight">\(U\)</span>, and the radius may depend on the point. Picture <span class="math notranslate nohighlight">\(U=(0,1)\)</span>: near <span class="math notranslate nohighlight">\(x=0.001\)</span> the radius must be below <span class="math notranslate nohighlight">\(0.001\)</span>, but some radius exists. For <span class="math notranslate nohighlight">\([0,1)\)</span> the definition fails at the single point <span class="math notranslate nohighlight">\(0\)</span>: every ball around <span class="math notranslate nohighlight">\(0\)</span> contains negative numbers. One bad point is enough to make a set not open.</p>
+</div>
+<p>Examples as objects. Generate examples in all four combinations, because the combinations that feel impossible are where the misconceptions live.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Open, not closed</p></td>
+<td><p><span class="math notranslate nohighlight">\((0,1)\)</span>; <span class="math notranslate nohighlight">\(\{x\in\R^n:\ u(x)&gt;\bar u\}\)</span> for continuous <span class="math notranslate nohighlight">\(u\)</span>; the set of prices at which every agent’s demand is strictly positive.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Closed, not open</p></td>
+<td><p><span class="math notranslate nohighlight">\([0,1]\)</span>; a single point; the budget set <span class="math notranslate nohighlight">\(\{x\in\R^n_+:\ p\cdot x\le m\}\)</span>; <span class="math notranslate nohighlight">\(\Z\)</span>; the set of Nash equilibria of a game.</p></td>
+</tr>
+<tr class="row-even"><td><p>Both</p></td>
+<td><p><span class="math notranslate nohighlight">\(\varnothing\)</span> and <span class="math notranslate nohighlight">\(X\)</span>; in <span class="math notranslate nohighlight">\(\R\)</span> there are no others (<a class="reference internal" href="../ch5/ivt.html#sec-ca-ivt"><span class="std std-ref">The intermediate value theorem</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Neither</p></td>
+<td><p><span class="math notranslate nohighlight">\([0,1)\)</span>; <span class="math notranslate nohighlight">\(\Q\)</span>; <span class="math notranslate nohighlight">\(\{1/n:\ n\in\N\}\)</span>; <span class="math notranslate nohighlight">\(\R^n_{++}\cup\{0\}\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="think think-misconception admonition">
+<p class="admonition-title">Misconception: “closed means not open”</p>
+<p>In everyday language a door is open or closed. Sets are not doors. Most sets are neither, and <span class="math notranslate nohighlight">\(\varnothing\)</span> and <span class="math notranslate nohighlight">\(X\)</span> are both. When you need to show a set is closed, showing that it is not open proves nothing. The habit leads to real errors: “the set of strictly positive prices is not closed, so it must be open” happens to be true, but “the set of prices at which some market clears is not open, so it is closed” is an argument with no force at all.</p>
+</div>
+<div class="think think-misconception admonition">
+<p class="admonition-title">Misconception: “openness is a property of the set”</p>
+<p>Openness depends on the space the set lives in. <span class="math notranslate nohighlight">\([0,\frac12)\)</span> is not open in <span class="math notranslate nohighlight">\(\R\)</span>, but it is open in <span class="math notranslate nohighlight">\(X=[0,1]\)</span>, because the ball <span class="math notranslate nohighlight">\(B_\varepsilon(0)\)</span> in <span class="math notranslate nohighlight">\(X\)</span> is <span class="math notranslate nohighlight">\([0,\varepsilon)\)</span>. In general, <span class="math notranslate nohighlight">\(V\subseteq Y\)</span> is open in <span class="math notranslate nohighlight">\(Y\)</span> if and only if <span class="math notranslate nohighlight">\(V=U\cap Y\)</span> for some <span class="math notranslate nohighlight">\(U\)</span> open in <span class="math notranslate nohighlight">\(X\)</span>. Economic models live on constrained spaces (the simplex, the non-negative orthant, a type interval), and “open” always means open relative to the space on which the model is posed. A demand function on the price simplex is continuous if it is continuous <em>relative to the simplex</em>.</p>
+</div>
+</section>
+<section id="the-algebra-of-open-sets">
+<h2><span class="section-number">3.5.3. </span>The algebra of open sets<a class="headerlink" href="#the-algebra-of-open-sets" title="Link to this heading">#</a></h2>
+<div class="proof proposition admonition" id="prop-ra-openalg">
+<p class="admonition-title"><span class="caption-number">Proposition 3.5 </span> (The algebra of open sets)</p>
+<section class="proposition-content" id="proof-content">
+<p>In a metric space: (a) <span class="math notranslate nohighlight">\(\varnothing\)</span> and <span class="math notranslate nohighlight">\(X\)</span> are open; (b) any union of open sets is open; (c) any <em>finite</em> intersection of open sets is open. Dually, any intersection of closed sets and any finite union of closed sets is closed. Open balls are open.</p>
+</section>
+</div><div class="think think-skeleton admonition">
+<p class="admonition-title">Proof skeleton: showing a set is open</p>
+<p>To show <span class="math notranslate nohighlight">\(U\)</span> is open: “Let <span class="math notranslate nohighlight">\(x\in U\)</span> be arbitrary. Let <span class="math notranslate nohighlight">\(\varepsilon=\dots\)</span>. Let <span class="math notranslate nohighlight">\(y\in
+B_\varepsilon(x)\)</span>. Then …, so <span class="math notranslate nohighlight">\(y\in U\)</span>.” The work is in choosing <span class="math notranslate nohighlight">\(\varepsilon\)</span>, which may depend on <span class="math notranslate nohighlight">\(x\)</span>.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ra-openalg">Proposition 3.5</a></p>
+<p><strong>Step 1: unions.</strong> If <span class="math notranslate nohighlight">\(x\in\bigcup_\alpha U_\alpha\)</span>, then <span class="math notranslate nohighlight">\(x\in U_\beta\)</span> for some <span class="math notranslate nohighlight">\(\beta\)</span>, and a ball around <span class="math notranslate nohighlight">\(x\)</span> inside <span class="math notranslate nohighlight">\(U_\beta\)</span> lies in the union.</p>
+<p><strong>Step 2: finite intersections.</strong> If <span class="math notranslate nohighlight">\(x\in U_1\cap\dots\cap U_m\)</span>, choose <span class="math notranslate nohighlight">\(\varepsilon_i\)</span> with <span class="math notranslate nohighlight">\(B_{\varepsilon_i}(x)\subseteq U_i\)</span> and take <span class="math notranslate nohighlight">\(\varepsilon=\min_i\varepsilon_i&gt;0\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The minimum of finitely many positive numbers is positive; the infimum of infinitely many need not be.</p>
+</div>
+<p><strong>Step 3: closed sets and balls.</strong> The statements about closed sets follow by De Morgan’s laws (<a class="reference internal" href="../ch1/sets.html#thm-lp-demorgan">Theorem 1.5</a>). If <span class="math notranslate nohighlight">\(y\in B_\varepsilon(x)\)</span>, then <span class="math notranslate nohighlight">\(B_{\varepsilon-d(x,y)}(y)\subseteq B_\varepsilon(x)\)</span> by the triangle inequality, so balls are open.</p>
+</div>
+<div class="think think-premises admonition">
+<p class="admonition-title">Drop a premise: why only finite intersections</p>
+<p><span class="math notranslate nohighlight">\(\bigcap_n(-\frac1n,\frac1n)=\{0\}\)</span> is an infinite intersection of open sets that is not open: the radii <span class="math notranslate nohighlight">\(\frac1n\)</span> allowed at <span class="math notranslate nohighlight">\(0\)</span> shrink to nothing. Dually, <span class="math notranslate nohighlight">\(\bigcup_n[\frac1n,1]=(0,1]\)</span> is an infinite union of closed sets that is not closed. In economics: the set of bundles that are strictly preferred to <span class="math notranslate nohighlight">\(x\)</span> by each of finitely many agents is open (robust Pareto improvements exist near any Pareto improvement); with a continuum of agents this can fail, which is one reason continuum economies need measure-theoretic rather than topological arguments (<a class="reference internal" href="../ch10/index.html#ch-mp"><span class="std std-ref">Measure, probability and information</span></a>).</p>
+</div>
+</section>
+<section id="closed-sets-and-limits">
+<h2><span class="section-number">3.5.4. </span>Closed sets and limits<a class="headerlink" href="#closed-sets-and-limits" title="Link to this heading">#</a></h2>
+<p>The definition of a closed set (“its complement is open”) is rarely the convenient way to check closedness. The useful characterisation is in terms of sequences.</p>
+<div class="proof proposition admonition" id="prop-ra-closed">
+<p class="admonition-title"><span class="caption-number">Proposition 3.6 </span> (Closed sets contain their limits)</p>
+<section class="proposition-content" id="proof-content">
+<p>A set <span class="math notranslate nohighlight">\(F\)</span> is closed if and only if whenever <span class="math notranslate nohighlight">\(x_n\in F\)</span> and <span class="math notranslate nohighlight">\(x_n\to x\)</span>, then <span class="math notranslate nohighlight">\(x\in F\)</span>. The closure <span class="math notranslate nohighlight">\(\cl A\)</span> is the set of limits of sequences in <span class="math notranslate nohighlight">\(A\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ra-closed">Proposition 3.6</a></p>
+<p><strong>Step 1: <span class="math notranslate nohighlight">\(\Rightarrow\)</span>, by contradiction.</strong> Suppose <span class="math notranslate nohighlight">\(F\)</span> is closed, <span class="math notranslate nohighlight">\(x_n\in F\)</span>, <span class="math notranslate nohighlight">\(x_n\to x\)</span> and <span class="math notranslate nohighlight">\(x\notin F\)</span>. The open set <span class="math notranslate nohighlight">\(F^c\)</span> contains a ball <span class="math notranslate nohighlight">\(B_\varepsilon(x)\)</span>, so <span class="math notranslate nohighlight">\(x_n\notin F\)</span> once <span class="math notranslate nohighlight">\(d(x_n,x)&lt;\varepsilon\)</span>: a contradiction.</p>
+<p><strong>Step 2: <span class="math notranslate nohighlight">\(\Leftarrow\)</span>, by contraposition.</strong> If <span class="math notranslate nohighlight">\(F\)</span> is not closed, <span class="math notranslate nohighlight">\(F^c\)</span> is not open: some <span class="math notranslate nohighlight">\(x\in F^c\)</span> has every ball <span class="math notranslate nohighlight">\(B_{1/n}(x)\)</span> meeting <span class="math notranslate nohighlight">\(F\)</span>. Choosing <span class="math notranslate nohighlight">\(x_n\in B_{1/n}(x)\cap F\)</span> gives <span class="math notranslate nohighlight">\(x_n\in F\)</span>, <span class="math notranslate nohighlight">\(x_n\to x\notin F\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>“every ball meets <span class="math notranslate nohighlight">\(F\)</span>” becomes a sequence by taking radii <span class="math notranslate nohighlight">\(1/n\)</span>: the bridge from <span class="math notranslate nohighlight">\(\varepsilon\)</span>-arguments to sequences of <a class="reference internal" href="../ch1/real.html#lem-lp-approx">Lemma 1.1</a>.</p>
+</div>
+<p><strong>Step 3: closure.</strong> The set of limits of sequences in <span class="math notranslate nohighlight">\(A\)</span> is closed (a diagonal argument) and contains <span class="math notranslate nohighlight">\(A\)</span>, so it contains <span class="math notranslate nohighlight">\(\cl A\)</span>; it is contained in every closed superset of <span class="math notranslate nohighlight">\(A\)</span> by step 1.</p>
+</div>
+<div class="think think-whynot admonition">
+<p class="admonition-title">Why not another route: three ways to prove that a set is closed</p>
+<p>There are three routes, and choosing well saves pages.</p>
+<ol class="arabic simple">
+<li><p><em>Complement open</em> (the definition): take a point outside <span class="math notranslate nohighlight">\(F\)</span> and find a ball outside <span class="math notranslate nohighlight">\(F\)</span>. Good when <span class="math notranslate nohighlight">\(F\)</span> is described by what it excludes; otherwise awkward.</p></li>
+<li><p><em>Sequences</em> (<a class="reference internal" href="#prop-ra-closed">Proposition 3.6</a>): take <span class="math notranslate nohighlight">\(x_n\in F\)</span>, <span class="math notranslate nohighlight">\(x_n\to x\)</span>, and show <span class="math notranslate nohighlight">\(x\in F\)</span>. Good when membership is a condition you can pass to the limit, such as a weak inequality (<a class="reference internal" href="seq.html#thm-ra-alg">Theorem 3.1</a>(c)).</p></li>
+<li><p><em>Preimages</em> (<a class="reference internal" href="../ch4/cont.html#thm-ra-cont">Theorem 4.1</a>): if <span class="math notranslate nohighlight">\(F=\{x:\ g(x)\le0\}\)</span> with <span class="math notranslate nohighlight">\(g\)</span> continuous, <span class="math notranslate nohighlight">\(F\)</span> is the preimage of the closed set <span class="math notranslate nohighlight">\((-\infty,0]\)</span>. One line, and it handles any number of constraints at once.</p></li>
+</ol>
+<p>For a budget set, route 3 is immediate. For the set of Nash equilibria, route 2 is natural: if <span class="math notranslate nohighlight">\(\sigma^n\to\sigma\)</span> and each <span class="math notranslate nohighlight">\(\sigma^n\)</span> is an equilibrium, pass the equilibrium inequalities <span class="math notranslate nohighlight">\(u_i(\sigma^n)\ge u_i(s_i,\sigma^n_{-i})\)</span> to the limit using continuity of payoffs. Route 1 is rarely the best, which is why the definition and the working characterisation differ.</p>
+</div>
+<div class="think think-research admonition">
+<p class="admonition-title">In research: strict and weak inequalities in economic models</p>
+<ul class="simple">
+<li><p><strong>Feasible sets are closed by design.</strong> Budget, technology, incentive and participation constraints are written as weak inequalities between continuous functions, so feasible sets are closed (route 3), and a limit of feasible choices is feasible. This is half of every existence argument (<a class="reference internal" href="../ch4/compact.html#sec-ct-compact"><span class="std std-ref">Compactness</span></a>).</p></li>
+<li><p><strong>Strict inequalities define open sets.</strong> Slater’s condition (some feasible point satisfies every inequality constraint strictly) asks for an interior point; it is what makes Lagrange multipliers exist in convex problems (<a class="reference internal" href="../ch6/index.html#ch-om"><span class="std std-ref">Optimisation: unconstrained and constrained</span></a>). Strict equilibria, strict incentive compatibility and strict single crossing are open conditions: they survive small perturbations, which is why robustness results are usually stated for them.</p></li>
+<li><p><strong>Generic results are “open and dense”.</strong> A property that holds on an open dense set of economies holds robustly (open) and typically (dense). Debreu’s (1970) regular economies and Harsanyi’s (1973) regular games are of this kind (<a class="reference internal" href="complete.html#sec-ra-complete"><span class="std std-ref">Completeness</span></a>).</p></li>
+</ul>
+</div>
+</section>
+<section id="separability-and-equivalent-metrics">
+<h2><span class="section-number">3.5.5. </span>Separability and equivalent metrics<a class="headerlink" href="#separability-and-equivalent-metrics" title="Link to this heading">#</a></h2>
+<p><strong>Separability.</strong> A metric space is <em>separable</em> if it has a countable dense subset. <span class="math notranslate nohighlight">\(\R^n\)</span> is separable (<span class="math notranslate nohighlight">\(\Q^n\)</span> is dense), and so are <span class="math notranslate nohighlight">\(\ell^p\)</span> for <span class="math notranslate nohighlight">\(1\le p&lt;\infty\)</span> (finitely supported sequences with rational entries) and <span class="math notranslate nohighlight">\(C(K)\)</span> for compact metric <span class="math notranslate nohighlight">\(K\)</span> (polynomials with rational coefficients on <span class="math notranslate nohighlight">\([0,1]\)</span>, by <a class="reference internal" href="../ch7/approx.html#thm-fs-weierstrass">Theorem 7.7</a>).</p>
+<div class="proof proposition admonition" id="prop-ra-linfty">
+<p class="admonition-title"><span class="caption-number">Proposition 3.7 </span> (<span class="math notranslate nohighlight">\(\ell^\infty\)</span> is not separable)</p>
+<section class="proposition-content" id="proof-content">
+<p>The space <span class="math notranslate nohighlight">\(\ell^\infty\)</span> of bounded sequences with the sup norm has an uncountable family of points at mutual distance <span class="math notranslate nohighlight">\(1\)</span>, and hence no countable dense subset.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ra-linfty">Proposition 3.7</a></p>
+<p><strong>An uncountable discrete family.</strong> The sequences in <span class="math notranslate nohighlight">\(\{0,1\}^\N\)</span> are uncountable (Cantor’s diagonal argument, <a class="reference internal" href="../ch1/sets.html#thm-lp-count">Theorem 1.6</a>), they lie in <span class="math notranslate nohighlight">\(\ell^\infty\)</span>, and two different ones differ by <span class="math notranslate nohighlight">\(1\)</span> in some coordinate, so <span class="math notranslate nohighlight">\(\|x-y\|_\infty=1\)</span>.</p>
+<p><strong>No countable dense set.</strong> The open balls of radius <span class="math notranslate nohighlight">\(1/2\)</span> around these points are disjoint. A dense set must meet each of them, so it is uncountable.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Separability is a “smallness” property; a space containing uncountably many points that are all far apart cannot be approximated by countably many.</p>
+</div>
+</div>
+<p>Non-separability is not a curiosity. <span class="math notranslate nohighlight">\(\ell^\infty\)</span> is the commodity space of infinite-horizon economies (Bewley 1972) and the space of bounded payoff streams. Its dual is large and contains “prices” that put weight only at infinity (<a class="reference internal" href="../ch8/weak.html#sec-gt-weak"><span class="std std-ref">Normed spaces, duality and weak topologies</span></a>); measurability problems arise because the Borel sets of a non-separable space behave badly; and utility representation theorems need separability (Debreu 1954). Each of these issues reappears in the case study of <a class="reference internal" href="streams.html#sec-ra-streams"><span class="std std-ref">Case study: which metric for infinite utility streams?</span></a>.</p>
+<p><strong>Equivalent metrics.</strong> Two metrics on <span class="math notranslate nohighlight">\(X\)</span> are <em>topologically equivalent</em> if they have the same open sets, equivalently the same convergent sequences. They are <em>strongly</em> (or uniformly) equivalent if <span class="math notranslate nohighlight">\(c\,d_1\le d_2\le C\,d_1\)</span> for constants <span class="math notranslate nohighlight">\(0&lt;c\le C\)</span>; strong equivalence preserves Cauchy sequences and completeness, while topological equivalence need not. On <span class="math notranslate nohighlight">\(\R\)</span>, <span class="math notranslate nohighlight">\(d_1(x,y)=|x-y|\)</span> and <span class="math notranslate nohighlight">\(d_2(x,y)=|\arctan x-\arctan y|\)</span> are topologically equivalent, but <span class="math notranslate nohighlight">\(x_n=n\)</span> is Cauchy for <span class="math notranslate nohighlight">\(d_2\)</span> and not for <span class="math notranslate nohighlight">\(d_1\)</span>: completeness is a property of the metric, not of the topology. All norms on <span class="math notranslate nohighlight">\(\R^n\)</span> are strongly equivalent (<a class="reference internal" href="../ch4/ex.html#ex-ra-normsall"><span class="std std-numref">Exercise 4.16</span></a>); on infinite-dimensional spaces, different norms are typically not even topologically equivalent, and choosing among them is a modelling decision.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="metric.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">3.4. </span>Metric spaces</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="complete.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">3.6. </span>Completeness</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first-robustness-and-feasibility">3.5.1. Intuition first: robustness and feasibility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">3.5.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-algebra-of-open-sets">3.5.3. The algebra of open sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-sets-and-limits">3.5.4. Closed sets and limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#separability-and-equivalent-metrics">3.5.5. Separability and equivalent metrics</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

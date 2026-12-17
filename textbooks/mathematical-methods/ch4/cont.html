@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.2. Continuity &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch4/cont';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.3. Semicontinuity" href="semi.html" />
+    <link rel="prev" title="4.1. Introduction" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. Why topology, and general topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/why.html">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Continuity</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first">4.2.1. Intuition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">4.2.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proving-that-a-function-is-continuous">4.2.3. Proving that a function is continuous</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#three-faces-of-continuity">4.2.4. Three faces of continuity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-preferences-and-utility-representation">4.2.5. Continuous preferences and utility representation</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="continuity">
+<span id="sec-ct-cont"></span><h1><span class="section-number">4.2. </span>Continuity<a class="headerlink" href="#continuity" title="Link to this heading">#</a></h1>
+<section id="intuition-first">
+<h2><span class="section-number">4.2.1. </span>Intuition first<a class="headerlink" href="#intuition-first" title="Link to this heading">#</a></h2>
+<p>A demand function is continuous if a small change in prices causes only a small change in the quantity demanded. Try to make “small causes only small” precise. A first attempt is: “as <span class="math notranslate nohighlight">\(x\)</span> gets closer to <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(f(x)\)</span> gets closer to <span class="math notranslate nohighlight">\(f(a)\)</span>.” Consider an income tax schedule with a <em>notch</em>: liability is <span class="math notranslate nohighlight">\(f(x)=tx\)</span> for <span class="math notranslate nohighlight">\(x&lt;a\)</span> and <span class="math notranslate nohighlight">\(f(x)=tx+\Delta\)</span> for <span class="math notranslate nohighlight">\(x\ge a\)</span>, so it jumps by <span class="math notranslate nohighlight">\(\Delta&gt;0\)</span> at the threshold <span class="math notranslate nohighlight">\(a\)</span>. As income approaches <span class="math notranslate nohighlight">\(a\)</span> from above, <span class="math notranslate nohighlight">\(f(x)\)</span> gets closer to <span class="math notranslate nohighlight">\(f(a)\)</span> and the gap goes to zero. As income approaches <span class="math notranslate nohighlight">\(a\)</span> from below, <span class="math notranslate nohighlight">\(f(x)\)</span> also gets closer to <span class="math notranslate nohighlight">\(f(a)\)</span>, in the sense that the gap falls, but it never falls below <span class="math notranslate nohighlight">\(\Delta\)</span>. “Closer” is not enough; we need “as close as we like”. The informal description that survives is:  by making <span class="math notranslate nohighlight">\(x\)</span> close enough to <span class="math notranslate nohighlight">\(a\)</span>, we can make <span class="math notranslate nohighlight">\(f(x)\)</span> as close as we like to <span class="math notranslate nohighlight">\(f(a)\)</span>.  Writing “as close as we like” as “within <span class="math notranslate nohighlight">\(\varepsilon\)</span>” and “close enough” as “within <span class="math notranslate nohighlight">\(\delta\)</span>” gives the formal definition. The structure is the same as for convergence of sequences (<a class="reference internal" href="../ch3/seq.html#sec-ra-seq"><span class="std std-ref">Sequences and limits</span></a>), with <span class="math notranslate nohighlight">\(\delta\)</span> playing the role of <span class="math notranslate nohighlight">\(N\)</span>.</p>
+</section>
+<section id="definition-first">
+<h2><span class="section-number">4.2.2. </span>Definition first<a class="headerlink" href="#definition-first" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="def-ct-cont">
+<p class="admonition-title"><span class="caption-number">Definition 4.1 </span> (Continuity at a point)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\((X,d)\)</span> and <span class="math notranslate nohighlight">\((Y,\rho)\)</span> be metric spaces. A function <span class="math notranslate nohighlight">\(f:X\to Y\)</span> is <em>continuous at</em> <span class="math notranslate nohighlight">\(a\in X\)</span> if and only if</p>
+<div class="math notranslate nohighlight">
+\[
+\forall\varepsilon&gt;0\ \ \exists\delta&gt;0\ \ \text{such that}\ \ \forall x\in X,\ \ d(x,a)&lt;\delta\ \Rightarrow\ \rho(f(x),f(a))&lt;\varepsilon .
+\]</div>
+<p>It is <em>continuous</em> if it is continuous at every point of <span class="math notranslate nohighlight">\(X\)</span>.</p>
+</section>
+</div><div class="think think-reading admonition">
+<p class="admonition-title">Reading the definition: <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(\delta\)</span></p>
+<p>From the end: “<span class="math notranslate nohighlight">\(\rho(f(x),f(a))&lt;\varepsilon\)</span>”: the output is within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(f(a)\)</span>, a horizontal band around <span class="math notranslate nohighlight">\(f(a)\)</span> on the graph. “<span class="math notranslate nohighlight">\(d(x,a)&lt;\delta\Rightarrow\)</span>”: every input within <span class="math notranslate nohighlight">\(\delta\)</span> of <span class="math notranslate nohighlight">\(a\)</span> produces such an output; a vertical strip around <span class="math notranslate nohighlight">\(a\)</span> whose part of the graph lies inside the band. “<span class="math notranslate nohighlight">\(\exists\delta&gt;0\)</span>”: some strip width works. “<span class="math notranslate nohighlight">\(\forall\varepsilon&gt;0\)</span>”: for every band, however thin. As with sequences, <span class="math notranslate nohighlight">\(\delta\)</span> is chosen after <span class="math notranslate nohighlight">\(\varepsilon\)</span> and may depend on it, and on the point <span class="math notranslate nohighlight">\(a\)</span>. For the notched tax schedule at the threshold, any band thinner than <span class="math notranslate nohighlight">\(\Delta\)</span> defeats every strip: inputs just below <span class="math notranslate nohighlight">\(a\)</span> land outside it. Notice also “<span class="math notranslate nohighlight">\(\forall x\in X\)</span>”: only points of the domain count, so a function on <span class="math notranslate nohighlight">\(X=\N\)</span> is continuous whatever its values, because small enough strips contain no other point of the domain.</p>
+</div>
+</section>
+<section id="proving-that-a-function-is-continuous">
+<h2><span class="section-number">4.2.3. </span>Proving that a function is continuous<a class="headerlink" href="#proving-that-a-function-is-continuous" title="Link to this heading">#</a></h2>
+<div class="think think-skeleton admonition">
+<p class="admonition-title">Proof skeleton: continuity at <span class="math notranslate nohighlight">\(a\)</span></p>
+<p>“Let <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> be arbitrary. Let <span class="math notranslate nohighlight">\(\delta=\dots\)</span> (depending on <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(a\)</span>). Let <span class="math notranslate nohighlight">\(x\)</span> satisfy <span class="math notranslate nohighlight">\(d(x,a)&lt;\delta\)</span>. Then <span class="math notranslate nohighlight">\(\rho(f(x),f(a))\le\dots&lt;\varepsilon\)</span>.” As with sequences, find <span class="math notranslate nohighlight">\(\delta\)</span> by working backwards from the last inequality.</p>
+</div>
+<div class="proof example admonition" id="ex-ct-sqrt">
+<p class="admonition-title"><span class="caption-number">Example 4.1 </span> (Square-root utility is continuous)</p>
+<section class="example-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(u(x)=\sqrt x\)</span> on <span class="math notranslate nohighlight">\([0,\infty)\)</span>. At <span class="math notranslate nohighlight">\(a&gt;0\)</span>: <span class="math notranslate nohighlight">\(|\sqrt x-\sqrt a|=|x-a|/(\sqrt x+\sqrt a)\le|x-a|/\sqrt a\)</span>, so <span class="math notranslate nohighlight">\(\delta=\varepsilon\sqrt a\)</span> works. At <span class="math notranslate nohighlight">\(a=0\)</span>: <span class="math notranslate nohighlight">\(|\sqrt x|&lt;\varepsilon\)</span> when <span class="math notranslate nohighlight">\(x&lt;\varepsilon^2\)</span>, so <span class="math notranslate nohighlight">\(\delta=\varepsilon^2\)</span> works. Notice that the <span class="math notranslate nohighlight">\(\delta\)</span> found at <span class="math notranslate nohighlight">\(a&gt;0\)</span> shrinks as <span class="math notranslate nohighlight">\(a\to0\)</span>, but a different argument works at <span class="math notranslate nohighlight">\(0\)</span> itself. Is there a single <span class="math notranslate nohighlight">\(\delta\)</span> that works at every <span class="math notranslate nohighlight">\(a\)</span> for a given <span class="math notranslate nohighlight">\(\varepsilon\)</span>? (Yes: <span class="math notranslate nohighlight">\(\delta=\varepsilon^2\)</span> works everywhere, because <span class="math notranslate nohighlight">\(|\sqrt x-\sqrt a|\le\sqrt{|x-a|}\)</span>. So <span class="math notranslate nohighlight">\(u\)</span> is <em>uniformly</em> continuous; see below.)</p>
+</section>
+</div><div class="think think-whynot admonition">
+<p class="admonition-title">Why not another route: proving every continuity claim from <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(\delta\)</span></p>
+<p>For <span class="math notranslate nohighlight">\(u(x_1,x_2)=x_1^{1/3}x_2^{2/3}\)</span>, finding <span class="math notranslate nohighlight">\(\delta\)</span> directly is messy, and it is unnecessary. Once the three faces of continuity (<a class="reference internal" href="#thm-ra-cont">Theorem 4.1</a>) are established, the sequence form gives sums, products, quotients and compositions of continuous functions for free, by <a class="reference internal" href="../ch3/seq.html#thm-ra-alg">Theorem 3.1</a>. So the efficient route is: prove a handful of basic functions continuous from the definition (constants, coordinate projections, <span class="math notranslate nohighlight">\(\sqrt{\cdot}\)</span>, <span class="math notranslate nohighlight">\(\exp\)</span>, <span class="math notranslate nohighlight">\(\log\)</span>), then assemble everything else. Use <span class="math notranslate nohighlight">\(\varepsilon\)</span>–<span class="math notranslate nohighlight">\(\delta\)</span> when you need a <em>quantitative</em> statement, such as a uniform modulus of continuity or a Lipschitz bound.</p>
+</div>
+</section>
+<section id="three-faces-of-continuity">
+<h2><span class="section-number">4.2.4. </span>Three faces of continuity<a class="headerlink" href="#three-faces-of-continuity" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="thm-ra-cont">
+<p class="admonition-title"><span class="caption-number">Theorem 4.1 </span> (Three faces of continuity)</p>
+<section class="theorem-content" id="proof-content">
+<p>For <span class="math notranslate nohighlight">\(f:(X,d)\to(Y,\rho)\)</span> the following are equivalent:</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> <span class="math notranslate nohighlight">\(f^{-1}(U)\)</span> is open in <span class="math notranslate nohighlight">\(X\)</span> for every open <span class="math notranslate nohighlight">\(U\subseteq Y\)</span>;</p></li>
+<li><p><strong>(b)</strong> for every <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span> there is <span class="math notranslate nohighlight">\(\delta&gt;0\)</span> with <span class="math notranslate nohighlight">\(\rho(f(x'),f(x))&lt;\varepsilon\)</span> whenever <span class="math notranslate nohighlight">\(d(x',x)&lt;\delta\)</span>;</p></li>
+<li><p><strong>(c)</strong> <span class="math notranslate nohighlight">\(x_n\to x\)</span> implies <span class="math notranslate nohighlight">\(f(x_n)\to f(x)\)</span>.</p></li>
+</ul>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-ra-cont">Theorem 4.1</a></p>
+<p><strong>Step 1: (a)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(b).</strong> <span class="math notranslate nohighlight">\(f^{-1}(B_\varepsilon(f(x)))\)</span> is open and contains <span class="math notranslate nohighlight">\(x\)</span>, so it contains a ball <span class="math notranslate nohighlight">\(B_\delta(x)\)</span>.</p>
+<p><strong>Step 2: (b)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(c).</strong> Given <span class="math notranslate nohighlight">\(\varepsilon\)</span>, take <span class="math notranslate nohighlight">\(\delta\)</span> as in (b), then <span class="math notranslate nohighlight">\(N\)</span> with <span class="math notranslate nohighlight">\(d(x_n,x)&lt;\delta\)</span> for <span class="math notranslate nohighlight">\(n\ge N\)</span>.</p>
+<p><strong>Step 3: (c)<span class="math notranslate nohighlight">\(\Rightarrow\)</span>(a), by contradiction (T6).</strong> If <span class="math notranslate nohighlight">\(f^{-1}(U)\)</span> is not open, some <span class="math notranslate nohighlight">\(x\)</span> in it has points <span class="math notranslate nohighlight">\(x_n\in B_{1/n}(x)\)</span> with <span class="math notranslate nohighlight">\(f(x_n)\notin U\)</span>. Then <span class="math notranslate nohighlight">\(x_n\to x\)</span>, so <span class="math notranslate nohighlight">\(f(x_n)\to f(x)\in U\)</span>; since <span class="math notranslate nohighlight">\(U\)</span> is open, <span class="math notranslate nohighlight">\(f(x_n)\in U\)</span> for large <span class="math notranslate nohighlight">\(n\)</span>, a contradiction.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The negation of openness supplies a bad sequence, and sequential continuity is applied to it.</p>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (why three definitions)</p>
+<p>The preimage form (a) is the definition: it needs no metric, it makes compositions immediate (<span class="math notranslate nohighlight">\((g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))\)</span>), and it fits the open-cover definition of compactness exactly (T1). The sequence form (c) is the working tool in metric spaces. The <span class="math notranslate nohighlight">\(\varepsilon\)</span>–<span class="math notranslate nohighlight">\(\delta\)</span> form (b) is the one that quantifies: it is the starting point for uniform continuity and Lipschitz bounds. In general topological spaces (weak topologies, product topologies on uncountable products) sequences do not detect continuity, and (c) can hold while (a) fails.</p>
+</div>
+<p>A function is <em>uniformly continuous</em> if the <span class="math notranslate nohighlight">\(\delta\)</span> in (b) can be chosen independently of <span class="math notranslate nohighlight">\(x\)</span>, and <em>Lipschitz</em> with constant <span class="math notranslate nohighlight">\(L\)</span> if <span class="math notranslate nohighlight">\(\rho(f(x),f(x'))\le L\,d(x,x')\)</span>. Lipschitz implies uniformly continuous implies continuous; on compact spaces continuity implies uniform continuity (<a class="reference internal" href="compact.html#thm-fs-heinecantor">Theorem 4.7</a>). A contraction is a Lipschitz map with <span class="math notranslate nohighlight">\(L&lt;1\)</span>.</p>
+<div class="think think-misconception admonition">
+<p class="admonition-title">Misconception: “continuous means you can draw it without lifting the pen”</p>
+<p>The pen picture is about functions on intervals. On other domains it misleads both ways. <span class="math notranslate nohighlight">\(f(x)=1/x\)</span> on <span class="math notranslate nohighlight">\(\R\setminus\{0\}\)</span> is continuous (at every point of its domain) although its graph has two pieces. A function on <span class="math notranslate nohighlight">\(\N\)</span>, such as a payoff indexed by a discrete choice, is always continuous. And <span class="math notranslate nohighlight">\(f(x)=x\sin(1/x)\)</span>, <span class="math notranslate nohighlight">\(f(0)=0\)</span>, is continuous on <span class="math notranslate nohighlight">\(\R\)</span> but its graph cannot be drawn by any pen near <span class="math notranslate nohighlight">\(0\)</span>. Use the definition, not the picture.</p>
+</div>
+<div class="think think-misconception admonition">
+<p class="admonition-title">Misconception: “continuous in each variable means continuous”</p>
+<p>Let <span class="math notranslate nohighlight">\(f(x,y)=xy/(x^2+y^2)\)</span> for <span class="math notranslate nohighlight">\((x,y)\ne0\)</span> and <span class="math notranslate nohighlight">\(f(0,0)=0\)</span>. For each fixed <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(x\mapsto
+f(x,y)\)</span> is continuous, and vice versa. But along the diagonal <span class="math notranslate nohighlight">\(f(t,t)=\frac12\)</span>, so <span class="math notranslate nohighlight">\(f\)</span> is not continuous at the origin. In game theory this matters: a payoff <span class="math notranslate nohighlight">\(u_i(s_i,s_{-i})\)</span> that is continuous in own strategy for each opponent profile, and in the opponents’ profile for each own strategy, need not be jointly continuous, and existence theorems that rely on Berge’s theorem need joint continuity (<a class="reference internal" href="corr.html#thm-fs-berge">Theorem 4.9</a>).</p>
+</div>
+<div class="think think-research admonition">
+<p class="admonition-title">In research: notches, kinks and discontinuous budget sets</p>
+<p>Kinks and notches in tax and benefit schedules are now a central identification device in public finance. A <em>kink</em> is a change in the marginal tax rate: tax liability is continuous but not differentiable, and optimising agents <em>bunch</em> at the kink (Saez 2010; <a class="reference internal" href="../ch5/deriv.html#sec-ca-deriv"><span class="std std-ref">Derivatives</span></a>). A <em>notch</em> is a jump in liability or in a benefit: the budget set is discontinuous, a region of income just above the threshold is strictly dominated, and agents bunch just below it while leaving a hole above. Kleven and Waseem (2013) used notches in Pakistan’s income tax to estimate elasticities and optimisation frictions; the size of the dominated region is determined by the jump, so the estimates depend on the discontinuity itself. Which of the three objects (continuous and smooth, continuous but kinked, discontinuous) a policy creates determines the empirical design.</p>
+</div>
+</section>
+<section id="continuous-preferences-and-utility-representation">
+<h2><span class="section-number">4.2.5. </span>Continuous preferences and utility representation<a class="headerlink" href="#continuous-preferences-and-utility-representation" title="Link to this heading">#</a></h2>
+<p>A preference relation <span class="math notranslate nohighlight">\(\succsim\)</span> on a metric space <span class="math notranslate nohighlight">\(X\)</span> (complete and transitive) is <em>continuous</em> if for every <span class="math notranslate nohighlight">\(x\)</span> the upper contour set <span class="math notranslate nohighlight">\(\{y:\ y\succsim x\}\)</span> and the lower contour set <span class="math notranslate nohighlight">\(\{y:\ x\succsim y\}\)</span> are closed. Equivalently, the strict contour sets <span class="math notranslate nohighlight">\(\{y:\ y\succ x\}\)</span> and <span class="math notranslate nohighlight">\(\{y:\ x\succ y\}\)</span> are open.</p>
+<div class="proof proposition admonition" id="prop-ra-prefcont">
+<p class="admonition-title"><span class="caption-number">Proposition 4.1 </span> (Continuity as a closed graph)</p>
+<section class="proposition-content" id="proof-content">
+<p><span class="math notranslate nohighlight">\(\succsim\)</span> is continuous if and only if its graph <span class="math notranslate nohighlight">\(\{(x,y):\ x\succsim y\}\)</span> is closed in <span class="math notranslate nohighlight">\(X\times X\)</span>: whenever <span class="math notranslate nohighlight">\(x_n\to x\)</span>, <span class="math notranslate nohighlight">\(y_n\to y\)</span> and <span class="math notranslate nohighlight">\(x_n\succsim y_n\)</span> for all <span class="math notranslate nohighlight">\(n\)</span>, then <span class="math notranslate nohighlight">\(x\succsim y\)</span>.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ra-prefcont">Proposition 4.1</a></p>
+<p><strong>Step 1: closed graph implies continuity.</strong> Fix <span class="math notranslate nohighlight">\(x\)</span> and take <span class="math notranslate nohighlight">\(y_n\to y\)</span> with <span class="math notranslate nohighlight">\(y_n\succsim x\)</span>; apply the graph property to the pairs <span class="math notranslate nohighlight">\((y_n,x)\)</span>. The lower contour sets are handled symmetrically.</p>
+<p><strong>Step 2: continuity implies closed graph, by contradiction (T6).</strong> Suppose <span class="math notranslate nohighlight">\(x_n\to x\)</span>, <span class="math notranslate nohighlight">\(y_n\to y\)</span>, <span class="math notranslate nohighlight">\(x_n\succsim y_n\)</span>, but <span class="math notranslate nohighlight">\(y\succ x\)</span>. Case 1: there is <span class="math notranslate nohighlight">\(z\)</span> with <span class="math notranslate nohighlight">\(y\succ z\succ x\)</span>. Then <span class="math notranslate nohighlight">\(\{w:\ w\succ z\}\)</span> is an open set containing <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(\{w:\ z\succ w\}\)</span> is an open set containing <span class="math notranslate nohighlight">\(x\)</span>, so for large <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(y_n\succ z\succ x_n\)</span>, contradicting <span class="math notranslate nohighlight">\(x_n\succsim y_n\)</span>. Case 2: no such <span class="math notranslate nohighlight">\(z\)</span>. Then <span class="math notranslate nohighlight">\(\{w:\ w\succ x\}=\{w:\ w\succsim y\}\)</span> (anything strictly better than <span class="math notranslate nohighlight">\(x\)</span> is at least as good as <span class="math notranslate nohighlight">\(y\)</span>), a set that is both open and closed and contains <span class="math notranslate nohighlight">\(y\)</span>; similarly <span class="math notranslate nohighlight">\(\{w:\ x\succsim w\}\)</span> is open and contains <span class="math notranslate nohighlight">\(x\)</span>. So <span class="math notranslate nohighlight">\(y_n\succsim y\succ x\succsim x_n\)</span> for large <span class="math notranslate nohighlight">\(n\)</span>, again a contradiction.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The case split handles the possibility of a “gap” in the preference between <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>. In a connected space gaps cannot occur, and case 2 is empty; the general argument does not need connectedness.</p>
+</div>
+</div>
+<p>The closed-graph form is the one used when preferences themselves vary, as in the literature on the space of preferences (Kannai 1970; Hildenbrand 1974), where a sequence of agents’ preferences converges if their graphs converge in the closed-convergence topology. It also shows why continuity is a <em>robustness</em> assumption: if <span class="math notranslate nohighlight">\(x\)</span> is strictly preferred to <span class="math notranslate nohighlight">\(y\)</span>, then everything near <span class="math notranslate nohighlight">\(x\)</span> is strictly preferred to everything near <span class="math notranslate nohighlight">\(y\)</span>, so small measurement errors do not reverse strict rankings.</p>
+<div class="proof theorem admonition" id="thm-ra-debreu">
+<p class="admonition-title"><span class="caption-number">Theorem 4.2 </span> (Debreu 1954; Eilenberg 1941)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a connected and separable metric space and <span class="math notranslate nohighlight">\(\succsim\)</span> a continuous preference on <span class="math notranslate nohighlight">\(X\)</span>. Then <span class="math notranslate nohighlight">\(\succsim\)</span> has a continuous utility representation.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-ra-debreu">Theorem 4.2</a>)</p>
+<p>The proof has two parts. First, <em>order-separability</em>: a countable dense set <span class="math notranslate nohighlight">\(D\)</span> contains, between any two strictly ranked points, a point strictly between them; this is where connectedness and continuity are spent. Given that, a utility function can be written down as a weighted count of the points of <span class="math notranslate nohighlight">\(D\)</span> that <span class="math notranslate nohighlight">\(x\)</span> beats, exactly as for countable sets in <a class="reference internal" href="../ch1/rel.html#thm-lp-countrep">Theorem 1.8</a>. Second, <em>continuity</em>: a representation is continuous if its range has no gaps that the preference does not “see”. Debreu’s open gap lemma says the range can always be re-parametrised by an increasing transformation to remove the troublesome gaps. We prove the first part in full and state the lemma.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#thm-ra-debreu">Theorem 4.2</a></p>
+<p><strong>Step 1: order-separability.</strong> Suppose <span class="math notranslate nohighlight">\(x\succ y\)</span>. The sets <span class="math notranslate nohighlight">\(U=\{z:\ z\succ y\}\)</span> and <span class="math notranslate nohighlight">\(V=\{z:\ x\succ z\}\)</span> are open, non-empty (<span class="math notranslate nohighlight">\(x\in U\)</span>, <span class="math notranslate nohighlight">\(y\in V\)</span>) and cover <span class="math notranslate nohighlight">\(X\)</span> (if <span class="math notranslate nohighlight">\(z\notin U\)</span> then <span class="math notranslate nohighlight">\(y\succsim z\)</span>, so <span class="math notranslate nohighlight">\(x\succ z\)</span>). Since <span class="math notranslate nohighlight">\(X\)</span> is connected, <span class="math notranslate nohighlight">\(U\cap V=\{z:\ x\succ z\succ y\}\)</span> is non-empty; it is open, so it contains a point of the dense set <span class="math notranslate nohighlight">\(D=\{d_1,d_2,\dots\}\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>Connectedness rules out a “jump” in the preference between <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>; continuity makes the set of points strictly between them open, so a dense set reaches it.</p>
+</div>
+<p><strong>Step 2: a representation.</strong> Define <span class="math notranslate nohighlight">\(u(x)=\sum_{n:\ x\succ d_n}2^{-n}\)</span>. If <span class="math notranslate nohighlight">\(x\sim y\)</span>, the index sets coincide, so <span class="math notranslate nohighlight">\(u(x)=u(y)\)</span>. If <span class="math notranslate nohighlight">\(x\succ y\)</span>, every <span class="math notranslate nohighlight">\(d_n\)</span> beaten by <span class="math notranslate nohighlight">\(y\)</span> is beaten by <span class="math notranslate nohighlight">\(x\)</span>, and by step 1 some <span class="math notranslate nohighlight">\(d_k\)</span> has <span class="math notranslate nohighlight">\(x\succ d_k\succ y\)</span>, so <span class="math notranslate nohighlight">\(u(x)\ge u(y)+2^{-k}&gt;u(y)\)</span>. Hence <span class="math notranslate nohighlight">\(u\)</span> represents <span class="math notranslate nohighlight">\(\succsim\)</span>.</p>
+<p><strong>Step 3: continuity.</strong> A <em>gap</em> of a set <span class="math notranslate nohighlight">\(S\subseteq\R\)</span> is a maximal non-degenerate interval of <span class="math notranslate nohighlight">\(\R\setminus S\)</span> with points of <span class="math notranslate nohighlight">\(S\)</span> both above and below it. <em>Debreu’s open gap lemma</em> (which we state without proof) says that there is a strictly increasing <span class="math notranslate nohighlight">\(g:S\to\R\)</span> such that every gap of <span class="math notranslate nohighlight">\(g(S)\)</span> is open: its two endpoints either both belong to <span class="math notranslate nohighlight">\(g(S)\)</span> or both do not. Apply it to <span class="math notranslate nohighlight">\(S=u(X)\)</span> and let <span class="math notranslate nohighlight">\(v=g\circ u\)</span>, which still represents <span class="math notranslate nohighlight">\(\succsim\)</span>. We show that <span class="math notranslate nohighlight">\(\{x:\ v(x)&gt;t\}\)</span> is open for every <span class="math notranslate nohighlight">\(t\)</span>. If <span class="math notranslate nohighlight">\(t=v(z)\)</span> for some <span class="math notranslate nohighlight">\(z\)</span>, the set is <span class="math notranslate nohighlight">\(\{x:\ x\succ z\}\)</span>, which is open. If <span class="math notranslate nohighlight">\(t\)</span> lies above or below all of <span class="math notranslate nohighlight">\(v(X)\)</span>, the set is empty or <span class="math notranslate nohighlight">\(X\)</span>. Otherwise <span class="math notranslate nohighlight">\(t\)</span> lies in a gap with endpoints <span class="math notranslate nohighlight">\(a&lt;b\)</span>, and <span class="math notranslate nohighlight">\(v(x)&gt;t\)</span> if and only if <span class="math notranslate nohighlight">\(v(x)&gt;a\)</span>. If <span class="math notranslate nohighlight">\(a=v(z)\)</span>, the set is <span class="math notranslate nohighlight">\(\{x:\ x\succ z\}\)</span>. If <span class="math notranslate nohighlight">\(a\notin v(X)\)</span>, then <span class="math notranslate nohighlight">\(b\notin v(X)\)</span> (the gap is open), so every value of <span class="math notranslate nohighlight">\(v\)</span> above the gap exceeds some other value <span class="math notranslate nohighlight">\(v(z)&gt;b\)</span>, and the set is the union of the open sets <span class="math notranslate nohighlight">\(\{x:\ x\succ z\}\)</span> over such <span class="math notranslate nohighlight">\(z\)</span>. The sets <span class="math notranslate nohighlight">\(\{x:\ v(x)&lt;t\}\)</span> are handled symmetrically, so <span class="math notranslate nohighlight">\(v\)</span> is continuous.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>A representation can fail to be continuous only by jumping across a half-open gap of its range; re-parametrising the range removes such gaps without changing the order.</p>
+</div>
+</div>
+<p>Three remarks for applied work. (i) Every subset of <span class="math notranslate nohighlight">\(\R^n\)</span> is separable, so every continuous preference on any subset of <span class="math notranslate nohighlight">\(\R^n\)</span> has a continuous utility representation (Debreu’s theorem does not actually require connectedness, at the cost of a harder step 1). (ii) The lexicographic order on <span class="math notranslate nohighlight">\(\R^2\)</span> is complete and transitive but not continuous, and has no representation at all (<a class="reference internal" href="../ch1/rel.html#thm-lp-lex">Theorem 1.9</a>): the failure is the uncountable family of disjoint “indifference gaps”. (iii) In infinite-dimensional commodity spaces separability can fail (<a class="reference internal" href="../ch3/open.html#prop-ra-linfty">Proposition 3.7</a>), and with it the existence of a utility function; this is one reason Bewley (1972) and Mas-Colell (1986) work directly with preferences.</p>
+<div class="application admonition">
+<p class="admonition-title">Economic application: continuity of expected utility</p>
+<p>On lotteries over a metric space of outcomes, the vNM continuity (“Archimedean”) axiom is an algebraic condition on mixtures. Topological continuity requires a topology on lotteries, and the natural one is the topology of weak convergence of probability measures (<a class="reference internal" href="../ch8/wconv.html#sec-gt-wconv"><span class="std std-ref">Weak convergence of probability measures</span></a>): a sequence of lotteries converges if expectations of all bounded continuous functions converge. Grandmont (1972) showed that an expected-utility preference <span class="math notranslate nohighlight">\(\E_Lu\)</span> is continuous in this topology exactly when the utility index <span class="math notranslate nohighlight">\(u\)</span> is bounded and continuous. Unbounded utility (logarithmic, CRRA with large risk aversion) is therefore <em>discontinuous</em> in the natural topology: lotteries that converge weakly can have expected utilities that do not converge, which is the mathematical content of the St Petersburg paradox. Models with unbounded utility must restrict the space of lotteries (moment conditions) and use a finer topology.</p>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch4"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">4.1. </span>Introduction</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="semi.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">4.3. </span>Semicontinuity</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-first">4.2.1. Intuition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-first">4.2.2. Definition first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proving-that-a-function-is-continuous">4.2.3. Proving that a function is continuous</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#three-faces-of-continuity">4.2.4. Three faces of continuity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-preferences-and-utility-representation">4.2.5. Continuous preferences and utility representation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

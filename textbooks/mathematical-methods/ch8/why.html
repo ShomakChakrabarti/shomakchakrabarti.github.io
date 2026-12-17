@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.2. Why topology, and why more than metrics &#8212; Mathematical Methods for Economists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=e916c296" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "C": "\\mathbb{C}", "Prob": "\\mathbb{P}", "dto": "\\xrightarrow{d}", "pto": "\\xrightarrow{p}", "wto": "\\rightharpoonup", "Var": "\\operatorname{Var}", "Cov": "\\operatorname{Cov}", "tr": "\\operatorname{tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}", "spn": "\\operatorname{span}", "col": "\\operatorname{col}", "interior": "\\operatorname{int}", "cl": "\\operatorname{cl}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch8/why';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.3. Topological spaces" href="topo.html" />
+    <link rel="prev" title="8.1. Introduction" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematical Methods for Economists</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1 · Proof and linear algebra</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Logic, sets and proof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/prop.html">1.2. Propositional logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/pred.html">1.3. Predicate logic and quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/tech.html">1.4. Proof techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/sets.html">1.5. Sets, functions and cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rel.html">1.6. Relations, orders and utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/real.html">1.7. The real numbers: suprema and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/grad.html">1.8. Two graduate tools: Debreu’s theorem and Zorn’s lemma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/write.html">1.9. Writing proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.10. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Linear algebra: spectra, decompositions and estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/proj.html">2.2. Projections and least squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eig.html">2.3. Eigenvalues and linear dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/spec.html">2.4. The spectral theorem and quadratic forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/svd.html">2.5. The singular value decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/pca.html">2.6. Principal components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/metrics.html">2.7. Shrinkage and factor models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.8. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2 · Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Limits, sequences, and open and closed sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">3.1. Introduction: how to think about analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/reals.html">3.2. The real line and completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/seq.html">3.3. Sequences and limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/metric.html">3.4. Metric spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/open.html">3.5. Open and closed sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/complete.html">3.6. Completeness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/streams.html">3.7. Case study: which metric for infinite utility streams?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Continuity, semicontinuity, hemicontinuity and compactness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cont.html">4.2. Continuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/semi.html">4.3. Semicontinuity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/compact.html">4.4. Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/corr.html">4.5. Hemicontinuity and the maximum theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.6. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Calculus for economists</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ivt.html">5.2. The intermediate value theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/deriv.html">5.3. Derivatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/mvt.html">5.4. The mean value theorem and Taylor approximations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ift.html">5.5. The inverse and implicit function theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/env.html">5.6. The envelope theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Optimisation: unconstrained and constrained</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/unc.html">6.2. Unconstrained optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/lagrange.html">6.3. Equality constraints: Lagrange multipliers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/kkt.html">6.4. Inequality constraints: the Karush–Kuhn–Tucker conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/foa.html">6.5. Relaxing a problem: the first-order approach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cs.html">6.6. Comparative statics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3 · Infinite dimensions, probability and machine learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/intro.html">7.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/funcsp.html">7.2. Function spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/dp.html">7.3. Dynamic programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/aa.html">7.4. Compact sets of functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/approx.html">7.5. Approximation: Weierstrass and Stone–Weierstrass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/infdim.html">7.6. Infinite dimensions: what goes wrong, and ill-posed problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">8. Why topology, and general topology</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">8.1. Introduction</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.2. Why topology, and why more than metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topo.html">8.3. Topological spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="product.html">8.4. Product topologies and Tychonoff’s theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fixed.html">8.5. Fixed-point theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weak.html">8.6. Normed spaces, duality and weak topologies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wconv.html">8.7. Weak convergence of probability measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">8.8. Choosing the mathematical structure: a modeller’s guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">8.9. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Optimisation in function spaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/intro.html">9.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/kkt.html">9.2. The finite-dimensional benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/deriv.html">9.3. Derivatives and projections in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/dual.html">9.4. Lagrange duality in normed spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cov.html">9.5. The calculus of variations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/pmp.html">9.6. Pontryagin’s maximum principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ramsey.html">9.7. Application: optimal growth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch10/index.html">10. Measure, probability and information</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/intro.html">10.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/why.html">10.2. Why measure theory?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/measure.html">10.3. Measure spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/int.html">10.4. Integration and the convergence theorems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cond.html">10.5. Information, conditioning and Bayes’ rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/limits.html">10.6. Modes of convergence and the laws of large numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/mart.html">10.7. Martingales and learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/cont.html">10.8. News in continuous time: Poisson and Brownian learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/exper.html">10.9. Strategic experimentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/games.html">10.10. Games of incomplete information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/model.html">10.11. Modelling choices in information economics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch10/ex.html">10.12. Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch11/index.html">11. The mathematics of large language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/intro.html">11.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/prob.html">11.2. Language as a probability distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/linalg.html">11.3. Representations: vectors and matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/softmax.html">11.4. Softmax: from scores to probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/train.html">11.5. Training: maximum likelihood and cross-entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/attn.html">11.6. Attention and the transformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/opt.html">11.7. Optimisation: gradient descent and backpropagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/scaling.html">11.8. Scaling laws and compute-optimal training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/align.html">11.9. Alignment: preferences, logit and KL regularisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/icl.html">11.10. In-context learning as Bayesian inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/econ.html">11.11. Using language models in economic research</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch11/ex.html">11.12. Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Why topology, and why more than metrics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mathematical-case">8.2.1. The mathematical case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-philosophical-case">8.2.2. The philosophical case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-economic-case">8.2.3. The economic case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-a-metric-is-enough">8.2.4. When a metric is enough</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="why-topology-and-why-more-than-metrics">
+<span id="sec-gt-why"></span><h1><span class="section-number">8.2. </span>Why topology, and why more than metrics<a class="headerlink" href="#why-topology-and-why-more-than-metrics" title="Link to this heading">#</a></h1>
+<p>A first-year student could reasonably ask why this chapter exists. Calculus already has limits and continuity; metric spaces already generalise them to spaces of functions. Why go further, to an abstract notion of “open set” with no distances at all? This section answers the question from three directions: mathematics, philosophy and economics. The short answer is that a metric carries information that most arguments never use, that some of the most important spaces in economic theory have no natural metric, and that choosing what counts as “close” is frequently an economic modelling decision that ought to be made explicitly rather than inherited from a formula.</p>
+<section id="the-mathematical-case">
+<h2><span class="section-number">8.2.1. </span>The mathematical case<a class="headerlink" href="#the-mathematical-case" title="Link to this heading">#</a></h2>
+<p><strong>A metric says more than continuity needs.</strong> A metric assigns a number to every pair of points. But the definitions of continuity, convergence, closedness and compactness never use the <em>values</em> of the metric, only which sets are neighbourhoods. Two metrics with the same open sets (for instance <span class="math notranslate nohighlight">\(\|\cdot\|_1\)</span> and <span class="math notranslate nohighlight">\(\|\cdot\|_\infty\)</span> on <span class="math notranslate nohighlight">\(\R^n\)</span>, or <span class="math notranslate nohighlight">\(d\)</span> and <span class="math notranslate nohighlight">\(\min\{d,1\}\)</span> on any space) have the same convergent sequences, the same continuous functions and the same compact sets. Whatever is true of all of them is a statement about the topology, and stating it in terms of one particular metric hides what the argument really depends on. This is the same economy of assumptions that leads a theorist to state a result for “all utility functions representing <span class="math notranslate nohighlight">\(\succsim\)</span>” rather than for one of them.</p>
+<p>Conversely, some properties are <em>metric</em> rather than topological, and it matters to know which. Completeness is not a topological property: <span class="math notranslate nohighlight">\(\R\)</span> and the open interval <span class="math notranslate nohighlight">\((0,1)\)</span> are homeomorphic (via <span class="math notranslate nohighlight">\(x\mapsto\tfrac12+\tfrac1\pi\arctan x\)</span>), yet <span class="math notranslate nohighlight">\(\R\)</span> is complete and <span class="math notranslate nohighlight">\((0,1)\)</span> is not. Uniform continuity, Lipschitz constants, contraction moduli and boundedness are likewise metric notions. Banach’s fixed-point theorem is a metric theorem; Brouwer’s is a topological one. Knowing which kind of theorem you are using tells you which kind of assumption you need, and how fragile the conclusion is to a change of units or of distance.</p>
+<p><strong>Some spaces have no natural metric, and some have none at all.</strong> Three constructions that economics uses constantly produce non-metrisable spaces.</p>
+<ul class="simple">
+<li><p><strong>Uncountable products.</strong> The space <span class="math notranslate nohighlight">\([0,1]^{\R}\)</span> of all functions from <span class="math notranslate nohighlight">\(\R\)</span> to <span class="math notranslate nohighlight">\([0,1]\)</span>, with the topology of pointwise convergence, is compact (Tychonoff) but not metrisable: no countable family of neighbourhoods suffices at any point, since each neighbourhood constrains only finitely many coordinates. Strategy spaces of games with a continuum of information sets and the space of all preference-to-choice maps are of this kind.</p></li>
+<li><p><strong>Weak topologies.</strong> The weak topology on any infinite-dimensional normed space is not metrisable (<a class="reference internal" href="#prop-gt-weaknotmetric">Proposition 8.1</a>), and neither is the weak<span class="math notranslate nohighlight">\(^*\)</span> topology on <span class="math notranslate nohighlight">\((\ell^\infty)^*\)</span>. These are the topologies in which infinite-dimensional existence theorems are proved.</p></li>
+<li><p><strong>Function spaces with pointwise or compact-open topologies,</strong> quotient spaces (identifying strategies that induce the same outcome, or preferences that differ by a monotone transformation), and order topologies on non-separable chains (the lexicographic order).</p></li>
+</ul>
+<div class="proof proposition admonition" id="prop-gt-weaknotmetric">
+<p class="admonition-title"><span class="caption-number">Proposition 8.1 </span> (The weak topology is not metrisable)</p>
+<section class="proposition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be an infinite-dimensional normed space. Every weak neighbourhood of <span class="math notranslate nohighlight">\(0\)</span> contains a closed linear subspace of finite codimension; consequently the weak topology on <span class="math notranslate nohighlight">\(X\)</span> is not induced by any metric (indeed <span class="math notranslate nohighlight">\(0\)</span> has no countable neighbourhood base).</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-gt-weaknotmetric">Proposition 8.1</a></p>
+<p><strong>Step 1: basic weak neighbourhoods contain subspaces.</strong> A basic weak neighbourhood of <span class="math notranslate nohighlight">\(0\)</span> has the form <span class="math notranslate nohighlight">\(U=\{x:\ |\phi_k(x)|&lt;\varepsilon,\ k=1,\dots,m\}\)</span> for finitely many <span class="math notranslate nohighlight">\(\phi_k\in X^*\)</span>. It contains <span class="math notranslate nohighlight">\(\bigcap_k\ker\phi_k\)</span>, a closed subspace of codimension at most <span class="math notranslate nohighlight">\(m\)</span>, which is non-trivial (indeed infinite-dimensional) because <span class="math notranslate nohighlight">\(X\)</span> is infinite-dimensional.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>A weak neighbourhood only constrains finitely many linear summaries, so it leaves infinitely many directions completely free. This is the precise sense in which weak neighbourhoods are “huge”.</p>
+</div>
+<p><strong>Step 2: a countable base would make <span class="math notranslate nohighlight">\(X^*\)</span> countable-dimensional.</strong> Suppose <span class="math notranslate nohighlight">\(U_1,U_2,\dots\)</span> were a countable neighbourhood base at <span class="math notranslate nohighlight">\(0\)</span>, with <span class="math notranslate nohighlight">\(U_n\)</span> defined by a finite set <span class="math notranslate nohighlight">\(\Phi_n\subseteq X^*\)</span>, and let <span class="math notranslate nohighlight">\(K_n=\bigcap_{\phi\in\Phi_n}\ker\phi\)</span>. Take any <span class="math notranslate nohighlight">\(\psi\in X^*\)</span>. The weak neighbourhood <span class="math notranslate nohighlight">\(\{x:\ |\psi(x)|&lt;1\}\)</span> contains some <span class="math notranslate nohighlight">\(U_n\)</span>, hence the subspace <span class="math notranslate nohighlight">\(K_n\)</span>. A linear functional bounded on a subspace vanishes on it, so <span class="math notranslate nohighlight">\(\ker\psi\supseteq K_n\)</span>, and by elementary linear algebra <span class="math notranslate nohighlight">\(\psi\)</span> is a linear combination of the finitely many functionals in <span class="math notranslate nohighlight">\(\Phi_n\)</span>. So every element of <span class="math notranslate nohighlight">\(X^*\)</span> lies in the span of the countable set <span class="math notranslate nohighlight">\(\bigcup_n\Phi_n\)</span>.</p>
+<p><strong>Step 3: contradiction.</strong> <span class="math notranslate nohighlight">\(X^*\)</span> is an infinite-dimensional Banach space, and by the Baire category theorem no infinite-dimensional Banach space is the span of countably many vectors. A metric space has a countable base at each point (the balls <span class="math notranslate nohighlight">\(B_{1/n}\)</span>), so the weak topology is not metrisable.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The argument turns a topological statement (countably many neighbourhoods) into an algebraic one (countably many functionals span everything), and then uses completeness through Baire to rule it out.</p>
+</div>
+</div>
+<p><strong>Sequences are not enough.</strong> In a metric space, closure, continuity and compactness can all be tested with sequences. In a general topological space they cannot: a point can be in the closure of a set without being the limit of any sequence from it. (In <span class="math notranslate nohighlight">\([0,1]^{\R}\)</span>, the zero function is in the pointwise closure of the set of functions equal to 1 except at finitely many points, but no sequence from that set converges to it, because a countable union of finite sets is countable.) The general tool is the <em>net</em>, a sequence indexed by a directed set rather than by <span class="math notranslate nohighlight">\(\N\)</span>, and the results of this chapter that are stated with sequences remain true with nets in general spaces. In practice economists sidestep nets by proving that the relevant topology is metrisable on the relevant set: the weak<span class="math notranslate nohighlight">\(^*\)</span> topology is metrisable on bounded subsets of the dual of a separable space (<a class="reference internal" href="weak.html#thm-gt-alaoglu">Theorem 8.13</a>), and the weak topology on probability measures is metrisable on separable metric spaces. Knowing when this is possible, and when it is not, requires the topological point of view.</p>
+<p><strong>Topology captures the invariant core.</strong> Historically, topology grew out of exactly this observation. Fréchet (1906) introduced metric spaces to unify convergence of functions and of points; Hausdorff (1914) noticed that his theorems used only neighbourhoods and axiomatised them; Banach, Riesz and von Neumann then found that the spaces of analysis needed several topologies at once (norm, weak, weak<span class="math notranslate nohighlight">\(^*\)</span>, pointwise), none of them privileged. The lesson, which economics relearned in the 1950s and 1970s, is that the choice of topology is part of the statement of a theorem.</p>
+</section>
+<section id="the-philosophical-case">
+<h2><span class="section-number">8.2.2. </span>The philosophical case<a class="headerlink" href="#the-philosophical-case" title="Link to this heading">#</a></h2>
+<p><strong>Nearness is qualitative before it is quantitative.</strong> Ordinary reasoning about closeness rarely involves numbers. “A small change in prices leaves demand nearly unchanged” does not specify how small or how near; it says that for every tolerance on demand there is a tolerance on prices. A topology is exactly the structure needed to make such statements precise without committing to a scale. Aristotle’s discussion of the continuum and the long tradition of qualitative reasoning about wholes, parts and contact (today’s mereotopology) are attempts to formalise this qualitative idea of nearness; topology is the successful version.</p>
+<p>The parallel with utility theory is exact. Ordinal utility records only <em>which</em> bundle is better; cardinal utility adds <em>how much</em>, and most of consumer theory does not need it. A topology records only <em>which</em> points are near which; a metric adds <em>how near</em>, and most existence and continuity results do not need it. In both cases the economist’s instinct to avoid unnecessary structure (and unverifiable assumptions about magnitudes) points to the weaker notion.</p>
+<p><strong>Open sets as observable properties.</strong> A deeper interpretation, developed in logic and theoretical computer science (Smyth 1983; Abramsky 1987; Vickers 1989), reads open sets as <em>properties that can be verified by a finite observation</em>. “The price is below 10” is open in <span class="math notranslate nohighlight">\(\R\)</span>: if it is true, a measurement of finite precision will eventually confirm it. “The price is exactly 10” is closed and not open: it can be refuted by a finite measurement but never confirmed. The axioms of a topology then become laws of observation: if each of a family of properties is verifiable, so is their disjunction (wait for any one of them to be confirmed), but only <em>finite</em> conjunctions are verifiable (you cannot wait for infinitely many confirmations). This explains the asymmetry between arbitrary unions and finite intersections in <a class="reference internal" href="topo.html#def-gt-topology">Definition 8.1</a>, which otherwise looks like a technicality.</p>
+<p>Under this reading, continuity of a function says that every verifiable property of the output can be guaranteed by some verifiable property of the input: an outside observer with finite-precision data can predict the output to any finite precision. This is why continuity is the natural requirement on predictions, on decision rules that must be implemented from noisy data, and on equilibrium predictions that an econometrician is to estimate. Discontinuous models make predictions that no finite data set can discipline.</p>
+<p><strong>Robustness and genericity.</strong> Many economic claims are of the form “this happens in almost all economies” or “this conclusion is robust to small perturbations”. “Small perturbation” requires a topology, not a metric: a property is <em>robust</em> at a model if it holds on a neighbourhood of it, that is, if the set of models where it holds is open. A property is <em>generic</em> if it holds on an open dense set, or more generally on a <em>residual</em> set (a countable intersection of open dense sets), which by the Baire category theorem is dense in any complete metric space. Topological genericity is the natural notion of “almost all” in infinite-dimensional spaces of economies or games, where there is no analogue of Lebesgue measure. It is the notion behind the theorem that equilibria of almost all economies are finite in number and locally stable (Debreu 1970), and that almost all normal-form games have an odd number of equilibria (Wilson 1971; Harsanyi 1973). It also exposes a philosophical tension: a set can be topologically large (residual) and measure-theoretically small (measure zero) at the same time, so “almost all” is a choice, and conclusions that depend on it should say which notion they use.</p>
+</section>
+<section id="the-economic-case">
+<h2><span class="section-number">8.2.3. </span>The economic case<a class="headerlink" href="#the-economic-case" title="Link to this heading">#</a></h2>
+<p>The most compelling reasons are the economic ones: in each example below the right notion of closeness is not given by any obvious metric, and the choice of topology carries economic content.</p>
+<p><strong>1. Infinite horizons and impatience.</strong> For consumption streams in <span class="math notranslate nohighlight">\(\ell^\infty\)</span> the sup-norm topology treats a change of one unit of consumption at date <span class="math notranslate nohighlight">\(10^6\)</span> as just as large as a change at date 1. Preferences continuous in this topology can care about the infinitely distant future, and equilibrium prices may include “bubble” components that value consumption only at infinity (<a class="reference internal" href="weak.html#ex-gt-duals">Example 8.2</a>(c)). Brown and Lewis (1981) define a family of <em>myopic topologies</em> in which far-future changes are small, and show that continuity of preferences in such a topology is equivalent to a form of impatience; Bewley (1972) uses the Mackey topology for the same purpose. These topologies are not norm topologies. The modelling question “are agents impatient?” becomes “in which topology are preferences continuous?”.</p>
+<p><strong>2. Strategic topologies on types and beliefs.</strong> In games of incomplete information, a player’s <em>type</em> encodes beliefs about the state, beliefs about others’ beliefs, and so on. Mertens and Zamir (1985) and Brandenburger and Dekel (1993) build the universal type space as a limit of hierarchies of beliefs, with the product of weak topologies on each level. Rubinstein’s (1989) email game shows that this topology is economically too coarse: types that are arbitrarily close in it (agreeing on beliefs up to any finite order) can behave completely differently in equilibrium. Dekel, Fudenberg and Morris (2006) therefore define the <em>strategic topology</em>, the coarsest topology in which equilibrium behaviour is continuous, and show it is strictly finer than the product topology. Here the topology is <em>defined</em> by the economic requirement that predictions be robust, which is the observational reading of continuity above made into a design principle. The robust mechanism design programme (Bergemann and Morris 2005) rests on the same idea.</p>
+<p><strong>3. Spaces of preferences and economies.</strong> To ask whether demand varies continuously with <em>preferences</em>, or whether equilibrium is robust to small changes in tastes, one needs a topology on the space of preference relations. Kannai (1970) and Hildenbrand (1974) use the topology of closed convergence on the graphs of preferences (viewed as closed subsets of <span class="math notranslate nohighlight">\(X\times X\)</span>), which is metrisable but is defined topologically and has no natural “distance between tastes”. Hildenbrand’s theory of large economies then treats an economy as a probability distribution over agents’ characteristics, with the weak topology on distributions (<a class="reference internal" href="wconv.html#sec-gt-wconv"><span class="std std-ref">Weak convergence of probability measures</span></a>), and proves that the core converges to the set of Walrasian allocations as the economy grows: a statement about continuity in a space of measures.</p>
+<p><strong>4. Utility representation without a metric.</strong> Debreu’s (1954) representation theorem in its general form says that a complete, transitive preference on a <em>connected, separable topological space</em> that is continuous (has closed upper and lower contour sets) admits a continuous utility function. No metric appears: the theorem is purely ordinal and purely topological, and the lexicographic order (<a class="reference internal" href="../ch1/rel.html#thm-lp-lex">Theorem 1.9</a>) fails it because the order topology it generates is not separable. Consumption sets of contingent commodities, lotteries over infinite sets of prizes, and menus in the theory of preference for flexibility are naturally topological rather than metric spaces.</p>
+<p><strong>5. Infinite games.</strong> In extensive-form games of infinite length, or with a continuum of moves at each node, a pure strategy is a choice at every information set: an element of a product over uncountably many coordinates. Compactness of this product (Tychonoff) is what makes existence of equilibrium and of subgame-perfect equilibrium possible (<a class="reference internal" href="topo.html#sec-gt-topo"><span class="std std-ref">Topological spaces</span></a>); its non-metrisability is why such proofs use nets or restrict to countable structures. Continuity at infinity, the key condition in Fudenberg and Levine (1983), is continuity in the product topology.</p>
+<p><strong>6. Topological social choice.</strong> Chichilnisky (1980) asks whether preferences can be aggregated by a rule that is continuous (small changes in individual preferences cause small changes in the social preference), anonymous and respects unanimity. On the space of linear preferences on <span class="math notranslate nohighlight">\(\R^2\)</span>, which is topologically a circle, the answer is no: an anonymous, unanimous, continuous aggregator would give a continuous map from a torus to a circle with incompatible behaviour on loops, which algebraic topology rules out. Chichilnisky and Heal (1983) show that such rules exist exactly when the space of preferences is <em>contractible</em>. This is a version of Arrow’s impossibility theorem in which the obstruction is the <em>shape</em> of the space of preferences, an intrinsically topological property that no metric could detect.</p>
+<p><strong>7. Fixed points and the shape of strategy spaces.</strong> Brouwer’s theorem holds on a disc but fails on a circle (a rotation has no fixed point) and on an annulus. The difference is topological, not metric: it concerns holes, not distances. Existence of equilibrium therefore depends on the shape of the space of prices or strategies, which is why the simplex, convex sets and contractible sets appear in every existence theorem, and why equilibria can fail to exist when strategy spaces are non-convex in essential ways.</p>
+</section>
+<section id="when-a-metric-is-enough">
+<h2><span class="section-number">8.2.4. </span>When a metric is enough<a class="headerlink" href="#when-a-metric-is-enough" title="Link to this heading">#</a></h2>
+<p>None of this means that metrics should be avoided. Contraction arguments, rates of convergence, error bounds, Lipschitz estimates, uniform continuity and completeness are metric notions, and dynamic programming, numerical analysis and econometric rates of convergence depend on them. The working rule of this chapter is:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Structure needed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Does a solution exist? Is it continuous in parameters? Is a property robust or generic?</p></td>
+<td><p>Topology (often compactness, connectedness, convexity)</p></td>
+</tr>
+<tr class="row-odd"><td><p>How fast does an algorithm converge? How far is an approximation from the truth?</p></td>
+<td><p>Metric (contraction modulus, error bound)</p></td>
+</tr>
+<tr class="row-even"><td><p>Does a limit exist that we cannot compute?</p></td>
+<td><p>Completeness (metric) or compactness (topological)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Is a prediction robust to finitely precise data?</p></td>
+<td><p>Continuity in the topology that encodes what can be observed</p></td>
+</tr>
+<tr class="row-even"><td><p>Which choices of “close” are economically meaningful?</p></td>
+<td><p>An explicit topology, justified by the economics (impatience, strategic robustness)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The rest of the chapter develops metric spaces first, because they are concrete and cover most applications, and then the general notion, with each step motivated by an economic need that the previous structure could not meet.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch8"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">8.1. </span>Introduction</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="topo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">8.3. </span>Topological spaces</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mathematical-case">8.2.1. The mathematical case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-philosophical-case">8.2.2. The philosophical case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-economic-case">8.2.3. The economic case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-a-metric-is-enough">8.2.4. When a metric is enough</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

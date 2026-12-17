@@ -57,7 +57,7 @@
     root.querySelector('.d-full').addEventListener('click', function () { self.fullscreen(); });
     // \jump{label}{text} buttons: move to the slide with that label (proof sketches, summary, appendix)
     root.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a.jump') : null;
+      var a = e.target.closest ? e.target.closest('a.jump, a[data-goto]') : null;
       if (!a || !root.contains(a)) return;
       e.preventDefault();
       var t = a.getAttribute('data-goto');
