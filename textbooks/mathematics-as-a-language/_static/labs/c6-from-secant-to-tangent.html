@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From secant to tangent · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c6-from-secant-to-tangent">
+<main class="labpage">
+  <h1>From secant to tangent</h1>
+  <p class="lead">Shrink the gap h between the two points. The secant (amber) turns into the tangent, whose slope is the derivative.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var H = LK.slider({label: 'Gap h', min: 0.01, max: 2, step: 0.01, value: 1.5});
+var ch = LK.chart('c1', {xmin: 0, xmax: 5, ymin: -2, ymax: 25, xlabel: 'x', ylabel: 'y'});
+LK.ready(function () {
+  var h = H.value, s = ((3 + h) * (3 + h) - 9) / h;
+  ch.frame();
+  ch.fn(function (x) { return 9 + 6 * (x - 3); }, {color: c.grey, dash: '5 4', width: 1.4});
+  ch.fn(function (x) { return 9 + s * (x - 3); }, {color: c.orange, width: 1.8});
+  ch.fn(function (x) { return x * x; }, {color: c.violet});
+  ch.point(3, 9, {color: c.ink}); ch.point(3 + h, (3 + h) * (3 + h), {color: c.ink});
+  ch.legend([{label: 'y = x²', color: c.violet}, {label: 'secant through the two points', color: c.orange}, {label: 'tangent at x = 3 (slope 6)', color: c.grey, kind: 'dash'}]);
+  ch.title('gap h = ' + fmt(h, 2) + '  →  slope between the points = 6 + h = ' + fmt(s, 3));
+  LK.out('As h shrinks towards 0, the slope 6 + h gets closer and closer to <b>6</b>: the derivative of x² at x = 3.');
+});
+})();
+</script>
+</body>
+</html>

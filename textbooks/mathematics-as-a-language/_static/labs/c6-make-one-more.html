@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make one more? · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c6-make-one-more">
+<main class="labpage">
+  <h1>Make one more?</h1>
+  <p class="lead">Change the price of a loaf. Each bar is the marginal cost of that loaf. A loaf is worth making when its bar is below the price line.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var P = LK.slider({label: 'Price of a loaf (£)', min: 6, max: 32, step: 1, value: 15});
+var MC = [10, 6, 8, 12, 16, 20, 25, 31], FIXED = 20;
+var ch = LK.chart('c1', {xmin: 0.4, xmax: 8.6, ymin: 0, ymax: 35, xticks: [1, 2, 3, 4, 5, 6, 7, 8], xlabel: 'the 1st, 2nd, 3rd … loaf', ylabel: '£'});
+LK.ready(function () {
+  var p = P.value, tc = [FIXED], best = 0, bestProfit = -FIXED;
+  MC.forEach(function (m, i) { tc.push(tc[i] + m); });
+  for (var q = 0; q < tc.length; q++) { var pr = p * q - tc[q]; if (pr > bestProfit) { bestProfit = pr; best = q; } }
+  ch.frame();
+  MC.forEach(function (m, i) { ch.bar(i + 1, 0.6, m, {color: i + 1 <= best ? c.aqua : c.grey}); });
+  ch.hline(p, {dash: null, color: c.blue, width: 2.4});
+  ch.legend([{label: 'marginal cost of that loaf (made)', color: c.aqua, kind: 'box'}, {label: 'not worth making', color: c.grey, kind: 'box'},
+    {label: 'price = marginal revenue', color: c.blue}]);
+  ch.title('Best plan: make ' + best + ' loaves');
+  LK.out('Profit = ' + p + ' × ' + best + ' − ' + tc[best] + ' = <b>' + money(bestProfit, 0) + '</b>. ' +
+    (best < MC.length ? 'The next loaf would cost ' + money(MC[best], 0) + ' but only bring in ' + money(p, 0) + ', so stop.' : ''));
+});
+})();
+</script>
+</body>
+</html>

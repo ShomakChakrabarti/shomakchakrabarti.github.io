@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climb the profit hill · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c9-climb-the-profit-hill">
+<main class="labpage">
+  <h1>Climb the profit hill</h1>
+  <p class="lead">The map shows the farm's profit π = 40x + 50y − x² − xy − y²; each line joins points with the same profit. The arrow points uphill: it is made of the two partial derivatives. Follow it until it disappears.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var X = LK.slider({label: 'apples x (tonnes)', min: 0, max: 25, step: 1, value: 3});
+var Y = LK.slider({label: 'pears y (tonnes)', min: 0, max: 35, step: 1, value: 5});
+var ch = LK.chart('c1', {xmin: 0, xmax: 25, ymin: 0, ymax: 35, xlabel: 'apples, x (tonnes)', ylabel: 'pears, y (tonnes)', w: 620, h: 520, noGrid: true});
+function pi(x, y) { return 40 * x + 50 * y - x * x - x * y - y * y; }
+LK.ready(function () {
+  var x = X.value, y = Y.value, p = pi(x, y), dx = 40 - 2 * x - y, dy = 50 - x - 2 * y;
+  ch.frame();
+  var nx = 50, ny = 70;
+  for (var i = 0; i < nx; i++) for (var j = 0; j < ny; j++) {
+    var x0 = 25 * i / nx, y0 = 35 * j / ny, v = pi(x0 + 0.25, y0 + 0.25);
+    var band = Math.floor(Math.max(-300, Math.min(799, v)) / 100) * 100;
+    ch.rect(x0, y0, x0 + 25 / nx + 0.02, y0 + 35 / ny + 0.02, {color: LK.lerpColour(c.ramp0, c.ramp1, (band + 300) / 1100)});
+  }
+  for (var lev = 0; lev <= 600; lev += 100) {   // contour ellipses: u² + uv + v² = 700 − level
+    var R = 700 - lev, pts = [];
+    for (var k = 0; k <= 120; k++) { var th = 2 * Math.PI * k / 120, rr = Math.sqrt(R / (1 + 0.5 * Math.sin(2 * th))); pts.push([10 + rr * Math.cos(th), 20 + rr * Math.sin(th)]); }
+    ch.line(pts, {color: c.bg, width: 1, opacity: 0.8});
+    var lp = pts[75]; if (lp[0] > 0.5 && lp[1] > 0.5) ch.text(lp[0], lp[1], 'π = ' + lev, {size: 11, color: c.ink, anchor: 'middle', dy: 4});
+  }
+  var len = Math.hypot(dx, dy);
+  if (len > 0.5) {
+    var sx = (ch.W - ch.m.l - ch.m.r) / 25, sy = (ch.H - ch.m.t - ch.m.b) / 35;   // pixels per tonne
+    var t = 55 / Math.hypot(dx * sx, dy * sy);                                      // a 55-pixel arrow
+    ch.arrow(x, y, x + t * dx, y + t * dy, {color: c.orange, width: 3});
+  }
+  ch.point(x, y, {color: c.orange, r: 7});
+  ch.legend([{label: 'low profit', color: LK.lerpColour(c.ramp0, c.ramp1, 0.1), kind: 'box'}, {label: 'high profit', color: LK.lerpColour(c.ramp0, c.ramp1, 0.95), kind: 'box'}, {label: 'uphill (the gradient)', color: c.orange}]);
+  ch.title('π = ' + fmt(p, 0) + '   ∂π/∂x = ' + (dx >= 0 ? '+' : '') + dx + '   ∂π/∂y = ' + (dy >= 0 ? '+' : '') + dy);
+  var tips = [];
+  if (Math.abs(dx) > 0.5) tips.push(dx > 0 ? 'more apples' : 'fewer apples');
+  if (Math.abs(dy) > 0.5) tips.push(dy > 0 ? 'more pears' : 'fewer pears');
+  LK.out(len > 0.5 ? 'Go uphill: <b>' + tips.join(' and ') + '</b>.' : '<span class="good">You are at the top.</span> Both partial derivatives are 0: x = 10, y = 20, profit 700.');
+});
+})();
+</script>
+</body>
+</html>

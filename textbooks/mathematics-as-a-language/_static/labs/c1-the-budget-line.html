@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The budget line · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c1-the-budget-line">
+<main class="labpage">
+  <h1>The budget line</h1>
+  <p class="lead">Change your money and the two prices. Every dot is a whole-number bundle you can afford.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var M = LK.slider({label: 'Money (£)', min: 6, max: 60, step: 3, value: 30});
+var pt = LK.slider({label: 'Ticket price (£)', min: 3, max: 12, step: 1, value: 6});
+var ps = LK.slider({label: 'Pizza slice price (£)', min: 1, max: 6, step: 1, value: 3});
+var ch = LK.chart('c1', {xmin: 0, xmax: 10.5, ymin: 0, ymax: 20.5, xticks: [0,2,4,6,8,10], yticks: [0,5,10,15,20],
+  xlabel: 'cinema tickets, t', ylabel: 'pizza slices, p'});
+LK.ready(function () {
+  var m = M.value, a = pt.value, b = ps.value, tmax = m / a, pmax = m / b;
+  ch.frame().title(a + 't + ' + b + 'p = ' + m);
+  ch.area([[0, pmax], [tmax, 0]], [[0, 0], [tmax, 0]], {color: c.blue, opacity: 0.08});
+  ch.line([[0, pmax], [tmax, 0]], {color: c.blue});
+  var exact = 0, total = 0;
+  for (var t = 0; t <= 10; t++) for (var p = 0; p <= 20; p++) {
+    var cost = a * t + b * p;
+    if (cost <= m + 1e-9) { total++; var ex = Math.abs(cost - m) < 1e-9; if (ex) exact++;
+      ch.point(t, p, {r: ex ? 5 : 3.6, color: ex ? c.aqua : c.grey, ring: ex}); }
+  }
+  ch.legend([{label: 'budget line: all money spent', color: c.blue}, {label: 'spends exactly all your money', color: c.aqua, kind: 'dot'},
+    {label: 'money left over', color: c.grey, kind: 'dot'}]);
+  LK.out('With £' + m + ' you could buy at most <b>' + fmt(tmax, tmax % 1 ? 1 : 0) + '</b> tickets or <b>' + fmt(pmax, pmax % 1 ? 1 : 0) +
+    '</b> slices. Each extra ticket costs you <b>' + fmt(a / b, (a / b) % 1 ? 2 : 0) + '</b> slices of pizza: that is the opportunity cost (the slope of the line is −' + a + '/' + b + ').');
+});
+})();
+</script>
+</body>
+</html>

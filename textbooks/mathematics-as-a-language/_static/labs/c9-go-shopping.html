@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go shopping · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c9-go-shopping">
+<main class="labpage">
+  <h1>Go shopping</h1>
+  <p class="lead">U = xy for games (x) and tickets (y). Choose how much of your money to spend on games, then change the prices and your income. Does the best split ever change?</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div><div class="chart" id="c2"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var S = LK.slider({label: '% of money spent on games', min: 0, max: 100, step: 5, value: 20, fmt: function (v) { return v + '%'; }});
+var PX = LK.slider({label: 'price of a game, p_x (£)', min: 1, max: 10, step: 1, value: 2});
+var PY = LK.slider({label: 'price of a ticket, p_y (£)', min: 1, max: 10, step: 1, value: 4});
+var M = LK.slider({label: 'income M (£)', min: 10, max: 100, step: 5, value: 40});
+var a = LK.chart('c1', {xmin: 0, xmax: 1, ymin: 0, ymax: 1, xlabel: 'games, x', ylabel: 'tickets, y', w: 430, h: 380});
+var b = LK.chart('c2', {xmin: 0, xmax: 100, ymin: 0, ymax: 1, xlabel: '% of your money spent on games', ylabel: 'happiness U = xy', w: 430, h: 380});
+LK.ready(function () {
+  var s = S.value / 100, px = PX.value, py = PY.value, m = M.value;
+  var x = s * m / px, y = (1 - s) * m / py, U = x * y, xb = m / (2 * px), yb = m / (2 * py), Ub = xb * yb;
+  var xmax = m / px * 1.3, ymax = m / py * 1.3;
+  a.frame({xmax: xmax, ymax: ymax});
+  [0.25, 0.6, 1.0, 1.5, 2.2].forEach(function (f) { a.fn(function (t) { return f * Ub / t; }, {from: Math.max(f * Ub / ymax, xmax / 400), to: xmax, color: c.grey, width: 1, opacity: 0.6}); });
+  if (U > 0) a.fn(function (t) { return U / t; }, {from: U / ymax, to: xmax, color: c.violet, width: 2.4});
+  a.line([[0, m / py], [m / px, 0]], {color: c.blue, width: 2.6});
+  a.point(xb, yb, {color: c.aqua, r: 7}); a.point(x, y, {color: c.orange, r: 7});
+  a.legend([{label: 'budget: ' + px + 'x + ' + py + 'y = ' + m, color: c.blue}, {label: 'your indifference curve', color: c.violet},
+    {label: 'best bundle', color: c.aqua, kind: 'dot'}, {label: 'your bundle', color: c.orange, kind: 'dot'}]);
+  a.title('You buy ' + fmt(x, 1) + ' games and ' + fmt(y, 1) + ' tickets');
+  var pts = []; for (var k = 0; k <= 100; k++) { var t = k / 100; pts.push([k, (t * m / px) * ((1 - t) * m / py)]); }
+  b.frame({ymax: Ub * 1.12}); b.vline(50); b.line(pts, {color: c.violet}); b.point(S.value, U, {color: c.orange, r: 7});
+  b.title('U = ' + fmt(U, 1) + '   (best possible: ' + fmt(Ub, 1) + ')');
+  LK.out(S.value === 50 ? '<span class="good">This is the best split.</span> Spending half on each makes MRS = y/x = ' + fmt(yb / xb, 2) + ' equal the price ratio p<sub>x</sub>/p<sub>y</sub> = ' + fmt(px / py, 2) +
+    '. Best bundle: x* = M/(2p<sub>x</sub>) = ' + fmt(xb, 2) + ', y* = M/(2p<sub>y</sub>) = ' + fmt(yb, 2) + '.' :
+    'Your bundle is on the budget line but not on the highest indifference curve you can reach. Move towards spending 50% on games.');
+});
+})();
+</script>
+</body>
+</html>

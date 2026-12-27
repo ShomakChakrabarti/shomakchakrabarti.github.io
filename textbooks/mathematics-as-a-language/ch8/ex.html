@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+<meta name="robots" content="noindex, nofollow">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.8 Exercises &#8212; Mathematics as a Language</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/book-theme.css?v=861fdcdf" />
+    <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=b1b17288" />
+    <link rel="stylesheet" type="text/css" href="../_static/book-extra.css?v=dc31bb0f" />
+    <link rel="stylesheet" type="text/css" href="../_static/labs/labkit.css?v=d7a8853f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch8/ex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/protect.js?v=4901d252"></script>
+    <script src="../_static/quiz.js?v=e8046135"></script>
+    <script src="../_static/labs/translate.js?v=826b0b6d"></script>
+    <script src="../_static/labs/labkit.js?v=498ddd87"></script>
+    <script src="../_static/labs/translate-data.js?v=bfc336e2"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="9. Many variables at once: partial differentiation and optimisation" href="../ch9/index.html" />
+    <link rel="prev" title="8.7 Generalisations (optional)" href="gen.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book"
+         aria-label="Search this book"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematics as a Language</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before you start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../before-you-start.html">Before you start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../diagnostic.html">The diagnostic test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../phrasebook.html">Phrasebook</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Words into symbols: the algebra toolkit</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/found.html">1.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/test.html">1.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bridge.html">1.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/cases.html">1.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/math.html">1.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/gen.html">1.7 Generalisations (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.8 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Two statements at once: equilibrium</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/found.html">2.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/test.html">2.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/bridge.html">2.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/cases.html">2.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/math.html">2.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">2.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Functions and graphs: sentences about dependence</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/found.html">3.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/test.html">3.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/bridge.html">3.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/cases.html">3.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/math.html">3.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">3.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Percentages and indices: the language of comparison</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/found.html">4.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/test.html">4.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/bridge.html">4.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cases.html">4.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/math.html">4.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">4.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Elasticity: how strongly does one thing respond?</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/found.html">5.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/test.html">5.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/bridge.html">5.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/cases.html">5.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/math.html">5.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">5.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Marginal thinking: the language of change</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/found.html">6.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/test.html">6.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/bridge.html">6.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/cases.html">6.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/math.html">6.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/ex.html">6.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Growth and time: the language of doubling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/found.html">7.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/test.html">7.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/bridge.html">7.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/cases.html">7.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/math.html">7.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/ex.html">7.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">8. Data and evidence: speaking carefully about numbers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="found.html">8.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test.html">8.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bridge.html">8.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cases.html">8.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math.html">8.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gen.html">8.7 Generalisations (optional)</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.8 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch9/index.html">9. Many variables at once: partial differentiation and optimisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/found.html">9.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/test.html">9.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/bridge.html">9.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/cases.html">9.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/math.html">9.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/gen.html">9.7 Generalisations (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch9/ex.html">9.8 Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8.8 Exercises</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core">Core</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cases">Cases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced">Advanced</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sources-and-further-reading">8.9 Sources and further reading</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="exercises">
+<span id="sec-da-ex"></span><h1>8.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h1>
+<section id="core">
+<h2>Core<a class="headerlink" href="#core" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ex-da-c1">
+<p class="admonition-title">Exercise 8.6 · Core</p>
+<p><em>Words to maths.</em> “Add up the squares of the first four whole numbers.” Write this with <span class="math notranslate nohighlight">\(\sum\)</span>. What is its value?</p>
+<script type="application/json" class="q-data">{"id": "ex:da-c1", "hint": "Begin with \\(i=1\\).", "explain": "\\(\\sum_{i=1}^4 i^2=1+4+9+16=30\\).", "answers": [{"name": "", "unit": "", "value": 30.0}], "wrong": [[100.0, "You added first and then squared. The sentence says to square each number and then to add."], [10.0, "You have added the numbers themselves. Square each one first."]]}</script></div>
+<div class="exercise admonition" id="ex-da-c2">
+<p class="admonition-title">Exercise 8.7 · Core</p>
+<p>Find the mean and the median of <span class="math notranslate nohighlight">\(12,\,7,\,3,\,8,\,20,\,10\)</span>.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-c2", "hint": "Put the numbers in order. There are two in the middle.", "explain": "The total is \\(60\\), so the mean is \\(10\\). In order they are \\(3,7,8,10,12,20\\). The median is halfway between \\(8\\) and \\(10\\).", "answers": [{"name": "mean", "unit": "", "value": 10.0}, {"name": "median", "unit": "", "value": 9.0}], "wrong": []}</script></div>
+<div class="exercise admonition" id="ex-da-c3">
+<p class="admonition-title">Exercise 8.8 · Core</p>
+<p>Find the standard deviation of <span class="math notranslate nohighlight">\(2,4,6,8\)</span>, dividing by <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-c3", "hint": "Find the mean first, and then the average of the squared distances from it.", "explain": "The mean is \\(5\\). The squared distances are \\(9,1,1,9\\), with an average of \\(5\\). The standard deviation is \\(\\sqrt5\\approx2.24\\).", "answers": [{"name": "", "unit": "", "value": 2.236}], "wrong": [[5.0, "This is the variance. Take its square root."], [2.582, "You divided by \\(n-1\\). This question asks you to divide by \\(n\\)."], [2.0, "You averaged the distances without squaring them. This is a sensible measure too, but it is not the standard deviation."]], "tol": 0.006}</script></div>
+<div class="exercise admonition" id="ex-da-c4">
+<p class="admonition-title">Exercise 8.9 · Core</p>
+<p><em>Maths to words.</em> For students at one college, <span class="math notranslate nohighlight">\(\hat y=48+2.5x\)</span>, where <span class="math notranslate nohighlight">\(x\)</span> is the number of hours of revision each week and <span class="math notranslate nohighlight">\(y\)</span> is the exam mark. Choose the best sentence.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-c4", "hint": "Name the group, use “tend to”, and give the units.", "explain": "The sentence names the group, speaks of a tendency, and does not claim a cause.", "choices": [{"html": "Each extra hour of revision gives every student \\(2.5\\) more marks.", "fb": "This claims a cause for every student. The line describes a pattern on average."}, {"html": "At this college, students who revise one hour more tend to score about \\(2.5\\) marks more.", "ok": 1}, {"html": "Students who revise one hour more score \\(48\\) marks more.", "fb": "The slope is \\(2.5\\) marks for each hour, not \\(48\\)."}, {"html": "One more hour of revision is linked with a mark that is \\(2.5\\%\\) higher.", "fb": "The slope is in marks, not in per cent."}]}</script></div>
+<div class="exercise admonition" id="ex-da-c5">
+<p class="admonition-title">Exercise 8.10 · Core</p>
+<p>For the points <span class="math notranslate nohighlight">\((1,2)\)</span>, <span class="math notranslate nohighlight">\((2,3)\)</span> and <span class="math notranslate nohighlight">\((3,7)\)</span>, find the slope of the regression line.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-c5", "hint": "Use the formula for \\(b\\) in <a href=\"../ch8/math.html#prop-da-ols\">Theorem 8.5<\/a>.", "explain": "\\(\\bar x=2\\) and \\(\\bar y=4\\). The top is \\((-1)(-2)+0\\times(-1)+1\\times3=5\\) and the bottom is \\(1+0+1=2\\). So \\(b=2.5\\).", "answers": [{"name": "\\(b\\)", "unit": "", "value": 2.5}], "wrong": []}</script></div>
+</section>
+<section id="cases">
+<h2>Cases<a class="headerlink" href="#cases" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ex-da-k1">
+<p class="admonition-title">Exercise 8.11 · Case</p>
+<p>Hospital A treats <span class="math notranslate nohighlight">\(100\)</span> patients with mild illness, of whom <span class="math notranslate nohighlight">\(98\)</span> recover, and <span class="math notranslate nohighlight">\(900\)</span> with severe illness, of whom <span class="math notranslate nohighlight">\(720\)</span> recover. Hospital B treats <span class="math notranslate nohighlight">\(900\)</span> with mild illness, of whom <span class="math notranslate nohighlight">\(855\)</span> recover, and <span class="math notranslate nohighlight">\(100\)</span> with severe illness, of whom <span class="math notranslate nohighlight">\(70\)</span> recover. (The numbers are invented.) Which hospital has the higher recovery rate overall? Which would you choose? Explain this to a relative.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-k1", "hint": "Work out the rates for each kind of illness."}</script></div>
+<div class="exercise admonition" id="ex-da-k2">
+<p class="admonition-title">Exercise 8.12 · Case</p>
+<p>Find a headline that says that one thing “boosts”, “causes” or “prevents” another. Find out how the study was done. Rewrite the headline so that it says no more than the study shows.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-k2", "hint": "Was anything decided by chance, or did people choose for themselves?"}</script></div>
+</section>
+<section id="advanced">
+<h2>Advanced<a class="headerlink" href="#advanced" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ex-da-a1">
+<p class="admonition-title">Exercise 8.13 · Advanced</p>
+<p>Show that <span class="math notranslate nohighlight">\(\frac1n\sum(x_i-\bar x)^2=\frac1n\sum x_i^2-\bar x^2\)</span>. Say the result in words.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-a1", "hint": "Use <a href=\"../ch8/bridge.html#thm-da-mean\">Theorem 8.3<\/a> with a clever choice of \\(m\\)."}</script></div>
+<div class="exercise admonition" id="ex-da-a2">
+<p class="admonition-title">Exercise 8.14 · Advanced</p>
+<p>Which guess <span class="math notranslate nohighlight">\(m\)</span> makes <span class="math notranslate nohighlight">\(\sum|x_i-m|\)</span>, the total of the plain distances, as small as possible? Begin with <span class="math notranslate nohighlight">\(x=1,2,10\)</span>, and then explain the general answer in words.</p>
+<script type="application/json" class="q-data">{"id": "ex:da-a2", "hint": "Start at some \\(m\\) and take a small step to the right. How many distances grow, and how many shrink?"}</script></div>
+</section>
+<section id="sources-and-further-reading">
+<span id="sec-da-read"></span><h2>8.9 Sources and further reading<a class="headerlink" href="#sources-and-further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Anscombe, F. J. (1973), <a class="reference external" href="https://doi.org/10.1080/00031305.1973.10478966">“Graphs in Statistical Analysis”</a>, <em>The American Statistician</em> 27(1), 17–21.</p></li>
+<li><p>Bickel, P. J., Hammel, E. A. and O’Connell, J. W. (1975), <a class="reference external" href="https://doi.org/10.1126/science.187.4175.398">“Sex Bias in Graduate Admissions: Data from Berkeley”</a>, <em>Science</em> 187(4175), 398–404.</p></li>
+<li><p>Freedman, D., Pisani, R. and Purves, R. (1998), <em>Statistics</em>, 3rd edition, W. W. Norton. Chapter 2 gives the figures for the six departments.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch8"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="gen.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">8.7 Generalisations (optional)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch9/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">9. Many variables at once: partial differentiation and optimisation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core">Core</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cases">Cases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced">Advanced</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sources-and-further-reading">8.9 Sources and further reading</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

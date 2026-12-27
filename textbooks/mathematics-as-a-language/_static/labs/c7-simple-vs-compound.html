@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple vs compound · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c7-simple-vs-compound">
+<main class="labpage">
+  <h1>Simple vs compound</h1>
+  <p class="lead">Compare £1,000 saved at simple and at compound interest. Push the years up to 40. When does the gap become huge?</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var R = LK.slider({label: 'Interest rate (%)', min: 1, max: 15, step: 1, value: 5});
+var Y = LK.slider({label: 'Years', min: 1, max: 40, step: 1, value: 20});
+var ch = LK.chart('c1', {xmin: 0, xmax: 20, ymin: 0, ymax: 1, xlabel: 'years', ylabel: '£', yfmt: function (v) { return '£' + fmt(v, 0); }, margin: {l: 78}});
+LK.ready(function () {
+  var r = R.value / 100, n = Y.value, s = [], cp = [];
+  for (var t = 0; t <= n; t++) { s.push([t, 1000 * (1 + r * t)]); cp.push([t, 1000 * Math.pow(1 + r, t)]); }
+  ch.frame({xmax: n, ymin: 900, ymax: cp[n][1] * 1.06});
+  ch.area(cp, s, {color: c.blue, opacity: 0.08});
+  ch.line(s, {color: c.grey}); ch.line(cp, {color: c.blue});
+  ch.legend([{label: 'simple interest', color: c.grey}, {label: 'compound interest', color: c.blue}]);
+  ch.title('After ' + n + ' years: simple ' + money(s[n][1], 0) + ', compound ' + money(cp[n][1], 0));
+  LK.out('Compound interest earns <b>' + money(cp[n][1] - s[n][1], 0) + '</b> more, because you earn interest on your interest. ' +
+    'Rule of 72: at ' + R.value + '% your money doubles in about <b>' + fmt(72 / R.value, 1) + ' years</b>.');
+});
+})();
+</script>
+</body>
+</html>

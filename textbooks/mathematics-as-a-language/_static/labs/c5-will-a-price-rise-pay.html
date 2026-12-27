@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will a price rise pay? · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c5-will-a-price-rise-pay">
+<main class="labpage">
+  <h1>Will a price rise pay?</h1>
+  <p class="lead">The cinema charges £10 and sells 500 tickets. Set how strongly customers respond (the elasticity) and the price change, and compare revenue before and after.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div><div class="chart" id="c2"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var E = LK.slider({label: 'Elasticity (PED)', min: -3, max: -0.1, step: 0.1, value: -1.5});
+var D = LK.slider({label: 'Price change (%)', min: -40, max: 40, step: 5, value: 20});
+var q = LK.chart('c1', {xmin: -0.5, xmax: 1.5, ymin: 0, ymax: 900, xcats: ['before', 'after'], w: 430, h: 340});
+var r = LK.chart('c2', {xmin: -0.5, xmax: 1.5, ymin: 0, ymax: 8000, xcats: ['before', 'after'], w: 430, h: 340, yfmt: function (v) { return '£' + fmt(v, 0); }, margin: {l: 70}});
+LK.ready(function () {
+  var e = Math.round(E.value * 100) / 100, d = D.value, P1 = 10 * (1 + d / 100), Q1 = 500 * Math.pow(P1 / 10, e), R1 = P1 * Q1;
+  q.frame().title('Tickets sold: 500 → ' + fmt(Q1, 0));
+  q.bar(0, 0.5, 500, {color: c.grey}); q.bar(1, 0.5, Q1, {color: c.blue});
+  r.frame().title('Revenue: £5,000 → ' + money(R1, 0));
+  r.bar(0, 0.5, 5000, {color: c.grey}); r.bar(1, 0.5, R1, {color: R1 >= 4999.5 ? c.aqua : c.red});
+  var kind = e < -1 ? 'elastic' : e > -1 ? 'inelastic' : 'unit elastic';
+  LK.out('Price £10 → ' + money(P1) + ' (' + (d > 0 ? '+' : '') + d + '%). Demand is <b>' + kind + '</b> (PED = ' + fmt(e, 1) + '), so revenue ' +
+    (R1 > 5000.5 ? '<span class="good">rises</span>' : R1 < 4999.5 ? '<span class="bad">falls</span>' : 'stays the same') + ' by ' + money(Math.abs(R1 - 5000), 0) + '.');
+});
+})();
+</script>
+</body>
+</html>

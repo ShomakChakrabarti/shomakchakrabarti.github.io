@@ -1,0 +1,54 @@
+/* Additions of this book to book-theme.css. The colours and fonts are those of the theme. */
+.theme-switch-button, .theme-switch-container{display:none!important}
+.bd-article .admonition.example, .bd-article .admonition.exercise, .bd-article .admonition.question{background:transparent!important;border-left:0!important;padding-left:0!important;padding-right:0!important}
+.bd-article .admonition.example > .admonition-title, .bd-article .admonition.exercise > .admonition-title, .bd-article .admonition.question > .admonition-title{padding-left:0!important;color:var(--ie-ink)}
+.bd-article .admonition.exercise, .bd-article .admonition.question{border-top:1px solid var(--ie-rule)!important;padding-top:.6rem}
+.bd-article .admonition.definition{border-left:0!important}
+.bd-article .admonition > .admonition-title{background:transparent!important}
+.why{color:var(--ie-muted);font-size:.93em;padding-left:1.4rem}
+.proof-body strong.step, .proof-body > p > strong:first-child{color:var(--ie-accent);font-weight:500}
+.bd-article table.phrasebook td, .bd-article table.booktable td{vertical-align:middle;padding:.45rem .7rem}
+.bd-article .table-wrap{overflow-x:auto}
+.bd-article figure{margin:1.6rem auto}
+.bd-article figure img{background:#fff}
+.bd-article figcaption p{text-align:center}
+iframe.lab{display:block;width:100%;min-height:420px;border:1px solid var(--ie-rule);background:#fff}
+.lab-box{margin:1.6rem 0}
+.lab-box p{font-family:var(--ie-sans);font-size:.88rem;margin:0 0 .4rem;text-align:left!important}
+.lab-box .lab-label{color:var(--ie-accent);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;margin-right:.6rem}
+.q-ui{font-family:var(--ie-sans);margin:.6rem 0 .4rem}
+.bd-article .q-ui p{font-family:var(--ie-serif);text-align:left;margin:.5rem 0;-webkit-hyphens:manual;hyphens:manual}
+.q-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.q-choices{border:0;padding:0;margin:0 0 .6rem;min-width:0}
+.q-choice{display:flex;gap:.6rem;align-items:baseline;padding:.45rem .6rem;cursor:pointer;font-family:var(--ie-serif);font-weight:300}
+.q-choice:hover, .q-choice:has(input:checked){background:var(--ie-wash)}
+.q-choice input{accent-color:var(--ie-accent);flex:none}
+.q-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.q-answer{display:inline-flex;align-items:center;gap:.5rem}
+.q-answer input{width:8.5rem;font:inherit;padding:.4rem .6rem;border:1px solid #8A8B8E;background:#fff;color:var(--ie-ink);min-height:2.5rem}
+.q-unit{color:var(--ie-muted)}
+.q-btn{font:inherit;font-family:var(--ie-sans);min-height:2.5rem;padding:.4rem .95rem;border:1px solid var(--ie-accent);background:#fff;color:var(--ie-accent);cursor:pointer}
+.q-btn.main{background:var(--ie-accent);color:#fff}
+.q-btn:focus-visible, .q-ui input:focus-visible{outline:3px solid var(--ie-teal);outline-offset:2px}
+.q-good{color:var(--ie-teal);font-weight:500}.q-bad{color:var(--ie-red);font-weight:500}
+.q-quiet{color:var(--ie-muted);font-size:.9em}
+.q-hint{color:var(--ie-muted)}
+.q-score{margin:1rem 0;padding:.2rem 1rem;border-left:2px solid var(--ie-accent);background:var(--ie-wash)}
+.q-score:empty{display:none}
+.bd-article .q-score p{text-align:left}
+.q-scroll{overflow-x:auto}
+.q-score .q-btn{margin:.2rem 0 .8rem}
+.bd-article .admonition.question.q-right{border-left:3px solid var(--ie-teal)!important;padding-left:.9rem!important}
+.bd-article .admonition.question.q-wrong{border-left:3px solid var(--ie-red)!important;padding-left:.9rem!important}
+.start-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.4rem 0}
+.start-links a{display:block;padding:1rem 1.1rem;background:var(--ie-wash);border-top:1px solid var(--ie-accent);color:var(--ie-ink)}
+.start-links b{display:block;color:var(--ie-accent);font-weight:500}
+mjx-container{max-width:100%}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+.bd-header{display:none!important}
+.bd-article .admonition > .admonition-title{margin-left:0!important;margin-right:0!important}
+.bd-article figcaption .caption-number{display:none}
+.bd-article .qed p{text-align:right;margin:-.6rem 0 0}
+.bd-article table.booktable, .bd-article table.phrasebook{margin-bottom:1.4rem}
+.q-score table{margin:.4rem 0 1rem;width:100%}
+.bd-article .q-score th, .bd-article .q-score td{padding:.35rem .7rem;text-align:left}

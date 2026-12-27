@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortage, surplus and equilibrium · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c2-shortage-surplus-and-equilibrium">
+<main class="labpage">
+  <h1>Shortage, surplus and equilibrium</h1>
+  <p class="lead">Move the price of bubble tea. Watch the gap between what people want and what shops offer.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var P = LK.slider({label: 'Price (£)', min: 3, max: 9, step: 0.25, value: 4});
+var ch = LK.chart('c1', {xmin: 0, xmax: 130, ymin: 2, ymax: 10, xlabel: 'quantity of bubble tea (cups per hour)', ylabel: 'price, P (£)'});
+LK.ready(function () {
+  var p = P.value, qd = 120 - 10 * p, qs = Math.max(20 * p - 60, 0);
+  ch.frame();
+  ch.fn(function (q) { return (120 - q) / 10; }, {color: c.blue});
+  ch.fn(function (q) { return (q + 60) / 20; }, {color: c.orange});
+  ch.hline(p);
+  if (Math.abs(qd - qs) > 0.01) ch.arrow(Math.min(qd, qs), p + 0.3, Math.max(qd, qs), p + 0.3, {color: c.red, both: true, width: 1.6});
+  ch.point(qd, p, {color: c.blue}); ch.point(qs, p, {color: c.orange});
+  ch.legend([{label: 'demand: Qd = 120 − 10P', color: c.blue}, {label: 'supply: Qs = 20P − 60', color: c.orange}]);
+  var msg;
+  if (qd > qs + 0.01) msg = '<span class="bad">Shortage of ' + fmt(qd - qs) + ' cups</span>: queues form, so the price will rise.';
+  else if (qs > qd + 0.01) msg = '<span class="bad">Surplus of ' + fmt(qs - qd) + ' cups</span>: unsold tea piles up, so the price will fall.';
+  else msg = '<span class="good">Equilibrium.</span> Demand = supply = 60 cups. Nothing pushes the price up or down.';
+  ch.title('At ' + money(p) + ': people want ' + fmt(qd) + ', shops offer ' + fmt(qs));
+  LK.out(msg);
+});
+})();
+</script>
+</body>
+</html>

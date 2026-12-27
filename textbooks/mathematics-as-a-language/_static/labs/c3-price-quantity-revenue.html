@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price × quantity = revenue · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c3-price-quantity-revenue">
+<main class="labpage">
+  <h1>Price × quantity = revenue</h1>
+  <p class="lead">Slide along the demand line on the left. The shaded rectangle is price × quantity: total revenue. Where is the rectangle largest?</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div><div class="chart" id="c2"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var Q = LK.slider({label: 'Quantity Q', min: 0, max: 25, step: 0.5, value: 5});
+var d = LK.chart('c1', {xmin: 0, xmax: 25, ymin: 0, ymax: 52, xlabel: 'quantity Q', ylabel: 'price P', w: 430, h: 360});
+var r = LK.chart('c2', {xmin: 0, xmax: 25, ymin: 0, ymax: 340, xlabel: 'quantity Q', ylabel: '£', w: 430, h: 360});
+LK.ready(function () {
+  var q = Q.value, p = 50 - 2 * q;
+  d.frame().title('Demand: P = 50 − 2Q.  P = ' + money(p, 1));
+  d.rect(0, 0, q, p, {color: c.aqua, opacity: 0.35});
+  d.fn(function (x) { return 50 - 2 * x; }, {color: c.blue}); d.point(q, p, {color: c.ink});
+  r.frame().title('Total revenue: TR = 50Q − 2Q²');
+  r.vline(12.5); r.text(12.5, 30, 'top of the hill, Q = 12.5', {dx: 6, color: c.muted, size: 12});
+  r.fn(function (x) { return 50 * x - 2 * x * x; }, {color: c.violet}); r.point(q, p * q, {color: c.ink});
+  LK.out('Q = ' + fmt(q, 1) + ', P = ' + money(p, 1) + ', so revenue = ' + fmt(p, 1) + ' × ' + fmt(q, 1) + ' = <b>' + money(p * q, 1) + '</b>. ' +
+    (q < 12.5 ? 'Selling more still raises revenue.' : q > 12.5 ? 'Price cuts now hurt more than extra sales help: revenue is falling.' : '<span class="good">The largest rectangle: £312.50.</span>'));
+});
+})();
+</script>
+</body>
+</html>

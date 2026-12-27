@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elasticity along a straight line · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c5-elasticity-along-a-straight-line">
+<main class="labpage">
+  <h1>Elasticity along a straight line</h1>
+  <p class="lead">Move along the demand line Q = 100 − 2P. The slope never changes, but the elasticity does. Where is revenue biggest?</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div><div class="chart" id="c2"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var P = LK.slider({label: 'Price P (£)', min: 1, max: 49, step: 1, value: 20});
+var d = LK.chart('c1', {xmin: 0, xmax: 100, ymin: 0, ymax: 52, xlabel: 'quantity Q', ylabel: 'price P', w: 430, h: 360});
+var r = LK.chart('c2', {xmin: 0, xmax: 50, ymin: 0, ymax: 1350, xlabel: 'price P', ylabel: '£', w: 430, h: 360});
+LK.ready(function () {
+  var p = P.value, q = 100 - 2 * p, e = -2 * p / q;
+  d.frame().title('ε = −2 × ' + p + '/' + q + ' = ' + fmt(e, 2));
+  d.line([[0, 50], [50, 25]], {color: c.orange}); d.line([[50, 25], [100, 0]], {color: c.blue});
+  d.hline(25, {dash: '2 4'}); d.point(q, p, {color: c.ink});
+  d.legend([{label: 'elastic (|ε| > 1)', color: c.orange}, {label: 'inelastic (|ε| < 1)', color: c.blue}]);
+  r.frame().title('Total revenue = P × Q = ' + money(p * q, 0));
+  r.vline(25, {dash: '2 4'}); r.text(25, 220, 'ε = −1: revenue is biggest', {dx: 6, color: c.muted, size: 12});
+  r.fn(function (x) { return x * (100 - 2 * x); }, {color: c.violet}); r.point(p, p * q, {color: c.ink});
+  var kind = e < -1 ? 'elastic, so a price <b>cut</b> would raise revenue' : e > -1 ? 'inelastic, so a price <b>rise</b> would raise revenue' : 'unit elastic: revenue is at its maximum';
+  LK.out('At P = £' + p + ', Q = ' + q + ' and ε = ' + fmt(e, 2) + ': demand is ' + kind + '.');
+});
+})();
+</script>
+</body>
+</html>

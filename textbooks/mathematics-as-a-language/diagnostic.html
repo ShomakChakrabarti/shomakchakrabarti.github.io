@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+<meta name="robots" content="noindex, nofollow">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The diagnostic test &#8212; Mathematics as a Language</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/book-theme.css?v=861fdcdf" />
+    <link rel="stylesheet" type="text/css" href="_static/protect.css?v=b1b17288" />
+    <link rel="stylesheet" type="text/css" href="_static/book-extra.css?v=dc31bb0f" />
+    <link rel="stylesheet" type="text/css" href="_static/labs/labkit.css?v=d7a8853f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'diagnostic';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/protect.js?v=4901d252"></script>
+    <script src="_static/quiz.js?v=e8046135"></script>
+    <script src="_static/labs/translate.js?v=826b0b6d"></script>
+    <script src="_static/labs/labkit.js?v=498ddd87"></script>
+    <script src="_static/labs/translate-data.js?v=bfc336e2"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Phrasebook" href="phrasebook.html" />
+    <link rel="prev" title="Before you start" href="before-you-start.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book"
+         aria-label="Search this book"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Mathematics as a Language</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before you start</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="before-you-start.html">Before you start</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">The diagnostic test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="phrasebook.html">Phrasebook</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch1/index.html">1. Words into symbols: the algebra toolkit</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch1/found.html">1.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch1/test.html">1.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch1/bridge.html">1.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch1/cases.html">1.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch1/math.html">1.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch1/gen.html">1.7 Generalisations (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch1/ex.html">1.8 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch2/index.html">2. Two statements at once: equilibrium</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch2/found.html">2.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch2/test.html">2.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch2/bridge.html">2.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch2/cases.html">2.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch2/math.html">2.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch2/ex.html">2.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch3/index.html">3. Functions and graphs: sentences about dependence</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch3/found.html">3.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch3/test.html">3.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch3/bridge.html">3.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch3/cases.html">3.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch3/math.html">3.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch3/ex.html">3.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch4/index.html">4. Percentages and indices: the language of comparison</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch4/found.html">4.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch4/test.html">4.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch4/bridge.html">4.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch4/cases.html">4.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch4/math.html">4.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch4/ex.html">4.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch5/index.html">5. Elasticity: how strongly does one thing respond?</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch5/found.html">5.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/test.html">5.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/bridge.html">5.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/cases.html">5.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/math.html">5.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/ex.html">5.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch6/index.html">6. Marginal thinking: the language of change</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch6/found.html">6.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch6/test.html">6.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch6/bridge.html">6.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch6/cases.html">6.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch6/math.html">6.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch6/ex.html">6.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch7/index.html">7. Growth and time: the language of doubling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch7/found.html">7.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch7/test.html">7.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch7/bridge.html">7.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch7/cases.html">7.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch7/math.html">7.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch7/ex.html">7.7 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch8/index.html">8. Data and evidence: speaking carefully about numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch8/found.html">8.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/test.html">8.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/bridge.html">8.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/cases.html">8.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/math.html">8.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/gen.html">8.7 Generalisations (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/ex.html">8.8 Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch9/index.html">9. Many variables at once: partial differentiation and optimisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch9/found.html">9.2 If you have not taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch9/test.html">9.3 Bridging test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch9/bridge.html">9.4 If you have taken A level Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch9/cases.html">9.5 The evidence, and the same language in other fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch9/math.html">9.6 The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch9/gen.html">9.7 Generalisations (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch9/ex.html">9.8 Exercises</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>The diagnostic test</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-1-algebra-toolkit">Chapter 1: Algebra toolkit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-2-equilibrium">Chapter 2: Equilibrium</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-3-functions-and-graphs">Chapter 3: Functions and graphs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-4-percentages-and-indices">Chapter 4: Percentages and indices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-5-elasticity">Chapter 5: Elasticity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-6-marginal-thinking">Chapter 6: Marginal thinking</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-7-growth-and-time">Chapter 7: Growth and time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-8-data-and-evidence">Chapter 8: Data and evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notation">Notation</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-diagnostic-test">
+<span id="sec-st-test"></span><h1>The diagnostic test<a class="headerlink" href="#the-diagnostic-test" title="Link to this heading">#</a></h1>
+<p>This short test has <span class="math notranslate nohighlight">\(25\)</span> questions and takes about half an hour. It tells you where to begin in each chapter. It is not a grade.</p>
+<p>You may use a calculator, pen and paper. If you do not know an answer, leave it blank. This is useful information too. Give your answer to two decimal places when a number does not come out exactly.</p>
+<p>For each of the first eight chapters there are two basic questions and one harder one. If both basic answers are right, begin with that chapter’s bridging test. If not, begin with its first section. Keep a note of your score out of <span class="math notranslate nohighlight">\(25\)</span>, and take the test again when you finish the book.</p>
+<section id="chapter-1-algebra-toolkit">
+<h2>Chapter 1: Algebra toolkit<a class="headerlink" href="#chapter-1-algebra-toolkit" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q1">
+<p class="admonition-title">Question 1</p>
+<p>Solve <span class="math notranslate nohighlight">\(3x + 5 = 20\)</span>. What is <span class="math notranslate nohighlight">\(x\)</span>?</p>
+<script type="application/json" class="q-data">{"id": "st-q1", "answers": [{"name": "", "unit": "", "value": 5.0}], "wrong": [], "test": ["1", "F"]}</script></div>
+<div class="question admonition" id="st-q2">
+<p class="admonition-title">Question 2</p>
+<p>A taxi charges £3 to start plus £2 for every kilometre. Your fare is £15. How many kilometres did you travel?</p>
+<script type="application/json" class="q-data">{"id": "st-q2", "answers": [{"name": "", "unit": "km", "value": 6.0}], "wrong": [], "test": ["1", "F"]}</script></div>
+<div class="question admonition" id="st-q3">
+<p class="admonition-title">Question 3</p>
+<p>A food stall sells burgers for £8 each. Each burger costs £3 to make, and the stall pays £400 a week in rent. How many burgers must it sell in a week to <strong>break even</strong> (make exactly zero profit)?</p>
+<script type="application/json" class="q-data">{"id": "st-q3", "answers": [{"name": "", "unit": "burgers", "value": 80.0}], "wrong": [], "test": ["1", "B"]}</script></div>
+</section>
+<section id="chapter-2-equilibrium">
+<h2>Chapter 2: Equilibrium<a class="headerlink" href="#chapter-2-equilibrium" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q4">
+<p class="admonition-title">Question 4</p>
+<p>Here is a market for bus tickets. At which price is the market in <strong>equilibrium</strong>?</p>
+<div class="pst-scrollable-table-container"><table class="booktable table">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Price (£)</strong></p></th>
+<th class="head"><p><strong>Tickets wanted (demand)</strong></p></th>
+<th class="head"><p><strong>Tickets offered (supply)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>90</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>75</p></td>
+<td><p>45</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>60</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>45</p></td>
+<td><p>75</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<script type="application/json" class="q-data">{"id": "st-q4", "choices": [{"html": "£1"}, {"html": "£2"}, {"html": "£3", "ok": 1}, {"html": "£4"}], "test": ["2", "F"]}</script></div>
+<div class="question admonition" id="st-q5">
+<p class="admonition-title">Question 5</p>
+<p>Demand for phone cases is <span class="math notranslate nohighlight">\(Q = 50 - 2P\)</span>, where <span class="math notranslate nohighlight">\(P\)</span> is the price in £. How many cases are demanded when <span class="math notranslate nohighlight">\(P = 10\)</span>?</p>
+<script type="application/json" class="q-data">{"id": "st-q5", "answers": [{"name": "", "unit": "", "value": 30.0}], "wrong": [], "test": ["2", "F"]}</script></div>
+<div class="question admonition" id="st-q6">
+<p class="admonition-title">Question 6</p>
+<p>Demand is <span class="math notranslate nohighlight">\(Q = 100 - 2P\)</span> and supply is <span class="math notranslate nohighlight">\(Q = 3P - 20\)</span>. Find the equilibrium <strong>price</strong>.</p>
+<script type="application/json" class="q-data">{"id": "st-q6", "answers": [{"name": "", "unit": "£", "value": 24.0}], "wrong": [], "test": ["2", "B"]}</script></div>
+</section>
+<section id="chapter-3-functions-and-graphs">
+<h2>Chapter 3: Functions and graphs<a class="headerlink" href="#chapter-3-functions-and-graphs" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q7">
+<p class="admonition-title">Question 7</p>
+<p>What is the slope (gradient) of the line <span class="math notranslate nohighlight">\(y = 3x + 2\)</span>?</p>
+<script type="application/json" class="q-data">{"id": "st-q7", "answers": [{"name": "", "unit": "", "value": 3.0}], "wrong": [], "test": ["3", "F"]}</script></div>
+<div class="question admonition" id="st-q8">
+<p class="admonition-title">Question 8</p>
+<p>A straight line passes through the points (0, 4) and (2, 10). What is its slope?</p>
+<script type="application/json" class="q-data">{"id": "st-q8", "answers": [{"name": "", "unit": "", "value": 3.0}], "wrong": [], "test": ["3", "F"]}</script></div>
+<div class="question admonition" id="st-q9">
+<p class="admonition-title">Question 9</p>
+<p>A firm’s cost is <span class="math notranslate nohighlight">\(C(q)=q^2-8q+30\)</span>. At what output <span class="math notranslate nohighlight">\(q\)</span> is the cost lowest?</p>
+<script type="application/json" class="q-data">{"id": "st-q9", "answers": [{"name": "", "unit": "", "value": 4.0}], "wrong": [], "test": ["3", "B"]}</script></div>
+</section>
+<section id="chapter-4-percentages-and-indices">
+<h2>Chapter 4: Percentages and indices<a class="headerlink" href="#chapter-4-percentages-and-indices" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q10">
+<p class="admonition-title">Question 10</p>
+<p>The price of a T-shirt rises from £50 to £60. What is the percentage increase?</p>
+<script type="application/json" class="q-data">{"id": "st-q10", "answers": [{"name": "", "unit": "%", "value": 20.0}], "wrong": [], "test": ["4", "F"]}</script></div>
+<div class="question admonition" id="st-q11">
+<p class="admonition-title">Question 11</p>
+<p>After a 20% discount, a jacket costs £240. What was the price before the discount?</p>
+<script type="application/json" class="q-data">{"id": "st-q11", "answers": [{"name": "", "unit": "£", "value": 300.0}], "wrong": [], "test": ["4", "F"]}</script></div>
+<div class="question admonition" id="st-q12">
+<p class="admonition-title">Question 12</p>
+<p>A country’s nominal GDP is £550 billion. The price index is 110 (base year = 100). What is real GDP, in base-year prices?</p>
+<script type="application/json" class="q-data">{"id": "st-q12", "answers": [{"name": "", "unit": "£ billion", "value": 500.0}], "wrong": [], "test": ["4", "B"]}</script></div>
+</section>
+<section id="chapter-5-elasticity">
+<h2>Chapter 5: Elasticity<a class="headerlink" href="#chapter-5-elasticity" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q13">
+<p class="admonition-title">Question 13</p>
+<p>The price of a snack rises by 10% and the quantity bought falls by 20%. What is the price elasticity of demand? (Include the sign.)</p>
+<script type="application/json" class="q-data">{"id": "st-q13", "answers": [{"name": "", "unit": "", "value": -2.0}], "wrong": [], "also": [2.0], "test": ["5", "F"]}</script></div>
+<div class="question admonition" id="st-q14">
+<p class="admonition-title">Question 14</p>
+<p>A good has a price elasticity of demand of <span class="math notranslate nohighlight">\(-0.5\)</span>. Demand for this good is …</p>
+<script type="application/json" class="q-data">{"id": "st-q14", "choices": [{"html": "elastic"}, {"html": "inelastic", "ok": 1}, {"html": "unit elastic"}, {"html": "perfectly elastic"}], "test": ["5", "F"]}</script></div>
+<div class="question admonition" id="st-q15">
+<p class="admonition-title">Question 15</p>
+<p>Demand is <span class="math notranslate nohighlight">\(Q = 100 - 2P\)</span>. Find the point price elasticity of demand when <span class="math notranslate nohighlight">\(P = 20\)</span>. Give your answer to 2 decimal places.</p>
+<script type="application/json" class="q-data">{"id": "st-q15", "answers": [{"name": "", "unit": "", "value": -0.67}], "wrong": [], "also": [0.67], "test": ["5", "B"]}</script></div>
+</section>
+<section id="chapter-6-marginal-thinking">
+<h2>Chapter 6: Marginal thinking<a class="headerlink" href="#chapter-6-marginal-thinking" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q16">
+<p class="admonition-title">Question 16</p>
+<p>Here are a bakery’s total costs:</p>
+<div class="pst-scrollable-table-container"><table class="booktable table">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Loaves made</strong></p></th>
+<th class="head"><p><strong>0</strong></p></th>
+<th class="head"><p><strong>1</strong></p></th>
+<th class="head"><p><strong>2</strong></p></th>
+<th class="head"><p><strong>3</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total cost (£)</p></td>
+<td><p>10</p></td>
+<td><p>15</p></td>
+<td><p>22</p></td>
+<td><p>31</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>What is the <strong>marginal cost</strong> of making the 3rd loaf?</p>
+<script type="application/json" class="q-data">{"id": "st-q16", "answers": [{"name": "", "unit": "£", "value": 9.0}], "wrong": [], "test": ["6", "F"]}</script></div>
+<div class="question admonition" id="st-q17">
+<p class="admonition-title">Question 17</p>
+<p>In economics, ‘marginal revenue’ means …</p>
+<script type="application/json" class="q-data">{"id": "st-q17", "choices": [{"html": "total revenue divided by quantity"}, {"html": "the extra revenue from selling one more unit", "ok": 1}, {"html": "revenue minus cost"}, {"html": "the smallest possible revenue"}], "test": ["6", "F"]}</script></div>
+<div class="question admonition" id="st-q18">
+<p class="admonition-title">Question 18</p>
+<p>A firm’s total cost is <span class="math notranslate nohighlight">\(C = 3q^2 + 5q + 10\)</span>. Find the marginal cost when <span class="math notranslate nohighlight">\(q = 2\)</span>.</p>
+<script type="application/json" class="q-data">{"id": "st-q18", "answers": [{"name": "", "unit": "£", "value": 17.0}], "wrong": [], "test": ["6", "B"]}</script></div>
+</section>
+<section id="chapter-7-growth-and-time">
+<h2>Chapter 7: Growth and time<a class="headerlink" href="#chapter-7-growth-and-time" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q19">
+<p class="admonition-title">Question 19</p>
+<p>You save £1,000 at 5% <strong>simple</strong> interest for 3 years. How much do you have at the end?</p>
+<script type="application/json" class="q-data">{"id": "st-q19", "answers": [{"name": "", "unit": "£", "value": 1150.0}], "wrong": [], "test": ["7", "F"]}</script></div>
+<div class="question admonition" id="st-q20">
+<p class="admonition-title">Question 20</p>
+<p>You save £1,000 at 10% <strong>compound</strong> interest for 2 years. How much do you have at the end?</p>
+<script type="application/json" class="q-data">{"id": "st-q20", "answers": [{"name": "", "unit": "£", "value": 1210.0}], "wrong": [], "test": ["7", "F"]}</script></div>
+<div class="question admonition" id="st-q21">
+<p class="admonition-title">Question 21</p>
+<p>How many years does it take £100 to grow to £200 at 7% a year compound interest? Give your answer to 1 decimal place.</p>
+<script type="application/json" class="q-data">{"id": "st-q21", "answers": [{"name": "", "unit": "", "value": 10.2}], "wrong": [], "tol": 0.06, "test": ["7", "B"]}</script></div>
+</section>
+<section id="chapter-8-data-and-evidence">
+<h2>Chapter 8: Data and evidence<a class="headerlink" href="#chapter-8-data-and-evidence" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q22">
+<p class="admonition-title">Question 22</p>
+<p>Find the mean (average) of 4, 8, 6, 10, 2.</p>
+<script type="application/json" class="q-data">{"id": "st-q22", "answers": [{"name": "", "unit": "", "value": 6.0}], "wrong": [], "test": ["8", "F"]}</script></div>
+<div class="question admonition" id="st-q23">
+<p class="admonition-title">Question 23</p>
+<p>Find the median of 3, 9, 1, 7, 5.</p>
+<script type="application/json" class="q-data">{"id": "st-q23", "answers": [{"name": "", "unit": "", "value": 5.0}], "wrong": [], "test": ["8", "F"]}</script></div>
+<div class="question admonition" id="st-q24">
+<p class="admonition-title">Question 24</p>
+<p>A study finds: <span class="math notranslate nohighlight">\(\text{hourly wage (£)} = 8 + 1.5 \times (\text{years of education})\)</span>. What does the 1.5 tell us?</p>
+<script type="application/json" class="q-data">{"id": "st-q24", "choices": [{"html": "Everyone earns at least £1.50 an hour"}, {"html": "Each extra year of education is linked with £1.50 more per hour, on average", "ok": 1}, {"html": "Education causes wages to rise by 1.5%"}, {"html": "Someone with no education earns £1.50 an hour"}], "test": ["8", "B"]}</script></div>
+</section>
+<section id="notation">
+<h2>Notation<a class="headerlink" href="#notation" title="Link to this heading">#</a></h2>
+<div class="question admonition" id="st-q25">
+<p class="admonition-title">Question 25</p>
+<p>In economics, what does <span class="math notranslate nohighlight">\(\Delta P\)</span> usually mean?</p>
+<script type="application/json" class="q-data">{"id": "st-q25", "choices": [{"html": "\\(P\\) multiplied by a triangle"}, {"html": "The change in \\(P\\)", "ok": 1}, {"html": "The total of all the \\(P\\) values"}, {"html": "The percentage of \\(P\\)"}], "test": ["0", "F"]}</script></div>
+<div class="q-diagnostic"><script type="application/json">[{"n": 1, "title": "Words into symbols", "found": "ch1/found.html", "test": "ch1/test.html", "bridge": "ch1/bridge.html"}, {"n": 2, "title": "Two statements at once", "found": "ch2/found.html", "test": "ch2/test.html", "bridge": "ch2/bridge.html"}, {"n": 3, "title": "Functions and graphs", "found": "ch3/found.html", "test": "ch3/test.html", "bridge": "ch3/bridge.html"}, {"n": 4, "title": "Percentages and indices", "found": "ch4/found.html", "test": "ch4/test.html", "bridge": "ch4/bridge.html"}, {"n": 5, "title": "Elasticity", "found": "ch5/found.html", "test": "ch5/test.html", "bridge": "ch5/bridge.html"}, {"n": 6, "title": "Marginal thinking", "found": "ch6/found.html", "test": "ch6/test.html", "bridge": "ch6/bridge.html"}, {"n": 7, "title": "Growth and time", "found": "ch7/found.html", "test": "ch7/test.html", "bridge": "ch7/bridge.html"}, {"n": 8, "title": "Data and evidence", "found": "ch8/found.html", "test": "ch8/test.html", "bridge": "ch8/bridge.html"}]</script></div></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="before-you-start.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Before you start</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="phrasebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Phrasebook</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-1-algebra-toolkit">Chapter 1: Algebra toolkit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-2-equilibrium">Chapter 2: Equilibrium</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-3-functions-and-graphs">Chapter 3: Functions and graphs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-4-percentages-and-indices">Chapter 4: Percentages and indices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-5-elasticity">Chapter 5: Elasticity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-6-marginal-thinking">Chapter 6: Marginal thinking</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-7-growth-and-time">Chapter 7: Growth and time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-8-data-and-evidence">Chapter 8: Data and evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notation">Notation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

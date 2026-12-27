@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who pays the tax? · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c2-who-pays-the-tax">
+<main class="labpage">
+  <h1>Who pays the tax?</h1>
+  <p class="lead">Raise the tax on sellers. Compare what buyers pay with what sellers keep. The green rectangle is the government's tax revenue.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var T = LK.slider({label: 'Tax per unit, t (£)', min: 0, max: 20, step: 1, value: 5});
+var ch = LK.chart('c1', {xmin: 0, xmax: 100, ymin: 0, ymax: 50, xlabel: 'quantity, Q', ylabel: 'price, P (£)'});
+LK.ready(function () {
+  var t = T.value, pb = 24 + 0.6 * t, qt = 100 - 2 * pb, ps = pb - t;
+  ch.frame();
+  if (t > 0) ch.rect(0, ps, qt, pb, {color: c.aqua, opacity: 0.28});
+  ch.fn(function (q) { return 50 - q / 2; }, {color: c.blue});
+  ch.fn(function (q) { return (q + 20) / 3; }, {color: c.orange});
+  if (t > 0) ch.fn(function (q) { return (q + 20) / 3 + t; }, {color: c.orange, dash: '7 5'});
+  ch.point(52, 24, {color: c.grey}); ch.text(52, 24, 'before tax', {dx: 10, dy: 4, color: c.muted, size: 12});
+  ch.point(qt, pb, {color: c.ink}); ch.point(qt, ps, {color: c.ink});
+  ch.text(qt, pb, 'buyers pay ' + money(pb), {dx: -8, dy: -10, anchor: 'end'});
+  ch.text(qt, ps, 'sellers keep ' + money(ps), {dx: -8, dy: 20, anchor: 'end'});
+  ch.legend([{label: 'demand: Q = 100 − 2P', color: c.blue}, {label: 'supply before tax', color: c.orange},
+    {label: 'supply with the tax', color: c.orange, kind: 'dash'}, {label: 'tax revenue', color: c.aqua, kind: 'box'}]);
+  ch.title('Tax £' + t + ': quantity falls from 52 to ' + fmt(qt, 0));
+  LK.out('Of the £' + t + ' tax, buyers pay <b>' + money(pb - 24) + '</b> and sellers pay <b>' + money(24 - ps) +
+    '</b>. Buyers always pay 3/5 here, because demand reacts less to price than supply does. Government revenue: <b>' + money(t * qt, 0) + '</b>.');
+});
+})();
+</script>
+</body>
+</html>

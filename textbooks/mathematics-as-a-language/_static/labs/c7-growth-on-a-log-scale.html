@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth on a log scale · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c7-growth-on-a-log-scale">
+<main class="labpage">
+  <h1>Growth on a log scale</h1>
+  <p class="lead">Two countries start the same size. Change their growth rates, and switch between a normal and a log scale.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var A = LK.slider({label: 'Country A growth (%)', min: 0.5, max: 10, step: 0.5, value: 3});
+var B = LK.slider({label: 'Country B growth (%)', min: 0.5, max: 10, step: 0.5, value: 7});
+var S = LK.seg({label: 'Axis', options: [['lin', 'normal scale'], ['log', 'log scale']], value: 'lin'});
+var ch = LK.chart('c1', {xmin: 0, xmax: 50, ymin: 0, ymax: 1, xlabel: 'years', ylabel: 'GDP (start = 100)'});
+LK.ready(function () {
+  var a = A.value / 100, b = B.value / 100, pa = [], pb = [];
+  for (var t = 0; t <= 50; t++) { pa.push([t, 100 * Math.pow(1 + a, t)]); pb.push([t, 100 * Math.pow(1 + b, t)]); }
+  var hi = Math.max(pa[50][1], pb[50][1]);
+  if (S.value === 'log') ch.frame({logy: true, ymin: 100, ymax: hi * 1.1, yticks: null});
+  else ch.frame({logy: false, ymin: 0, ymax: hi * 1.06});
+  ch.line(pa, {color: c.blue}); ch.line(pb, {color: c.orange});
+  var da = Math.log(2) / Math.log(1 + a), db = Math.log(2) / Math.log(1 + b);
+  ch.legend([{label: 'A: ' + A.value + '% a year, doubles every ' + fmt(da, 1) + ' years', color: c.blue},
+    {label: 'B: ' + B.value + '% a year, doubles every ' + fmt(db, 1) + ' years', color: c.orange}]);
+  ch.title('After 50 years: A is ' + fmt(pa[50][1] / 100, 1) + '× bigger, B is ' + fmt(pb[50][1] / 100, 1) + '× bigger');
+  LK.out(S.value === 'log' ? 'On a log scale, steady percentage growth is a <b>straight line</b>, and the faster grower has the steeper line.' :
+    'On a normal scale, steady percentage growth curves upwards, faster and faster. Try the log scale.');
+});
+})();
+</script>
+</body>
+</html>

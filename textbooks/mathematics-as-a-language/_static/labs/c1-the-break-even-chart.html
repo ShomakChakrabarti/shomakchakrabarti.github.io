@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The break-even chart · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c1-the-break-even-chart">
+<main class="labpage">
+  <h1>The break-even chart</h1>
+  <p class="lead">Change the price, the cost of each unit and the fixed cost. Where do the revenue and cost lines cross?</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var P = LK.slider({label: 'Price p (£)', min: 0.5, max: 6, step: 0.5, value: 3});
+var C = LK.slider({label: 'Cost per unit c (£)', min: 0, max: 4, step: 0.5, value: 1});
+var F = LK.slider({label: 'Fixed cost F (£)', min: 0, max: 500, step: 25, value: 200});
+var ch = LK.chart('c1', {xmin: 0, xmax: 300, ymin: 0, ymax: 1800, xlabel: 'quantity sold, q', ylabel: '£'});
+LK.ready(function () {
+  var p = P.value, cc = C.value, f = F.value;
+  var ymax = Math.max(p * 300, f + cc * 300) * 1.08;
+  ch.frame({ymax: ymax});
+  var rev = [], cost = [];
+  for (var q = 0; q <= 300; q += 3) { rev.push([q, p * q]); cost.push([q, f + cc * q]); }
+  // profit and loss regions
+  var prof = rev.filter(function (r, i) { return r[1] >= cost[i][1]; }), loss = rev.filter(function (r, i) { return r[1] < cost[i][1]; });
+  if (prof.length > 1) ch.area(prof, prof.map(function (r) { return [r[0], f + cc * r[0]]; }), {color: c.aqua, opacity: 0.18});
+  if (loss.length > 1) ch.area(loss, loss.map(function (r) { return [r[0], f + cc * r[0]]; }), {color: c.red, opacity: 0.12});
+  ch.line(rev, {color: c.blue}); ch.line(cost, {color: c.orange});
+  ch.legend([{label: 'revenue = pq', color: c.blue}, {label: 'total cost = F + cq', color: c.orange},
+    {label: 'profit', color: c.aqua, kind: 'box'}, {label: 'loss', color: c.red, kind: 'box'}]);
+  if (p > cc) {
+    var qs = f / (p - cc);
+    ch.title('q* = F / (p − c) = ' + f + ' / (' + p + ' − ' + cc + ') = ' + fmt(qs, 1));
+    if (qs <= 300) { ch.point(qs, p * qs, {color: c.ink}); ch.text(qs, p * qs, 'break-even: q* = ' + fmt(qs, 0), {dx: 10, dy: 22}); }
+    LK.out('Each sale contributes <b>' + money(p - cc) + '</b> towards the fixed cost of ' + money(f, 0) + ', so you need <b>' + fmt(qs, 1) +
+      '</b> sales to break even. Sell more and you make a <span class="good">profit</span>; sell fewer and you make a <span class="bad">loss</span>.');
+  } else {
+    ch.title('Price ≤ cost per unit: you can never break even');
+    LK.out('<span class="bad">Every sale loses money</span> (p − c ≤ 0), so the formula F / (p − c) has no sensible answer. Raise the price or cut the cost per unit.');
+  }
+});
+})();
+</script>
+</body>
+</html>

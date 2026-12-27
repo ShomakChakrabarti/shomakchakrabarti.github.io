@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean vs median · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c8-mean-vs-median">
+<main class="labpage">
+  <h1>Mean vs median</h1>
+  <p class="lead">Five people earning £20k, £25k, £30k, £35k and £40k are in a café. Change the income of the person who walks in.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var N = LK.slider({label: 'Newcomer\'s income (£ thousand)', min: 0, max: 2000, step: 10, value: 35});
+var ch = LK.chart('c1', {xmin: -0.5, xmax: 1.5, ymin: 0, ymax: 1, xcats: ['mean', 'median'], ylabel: '£ thousand a year'});
+LK.ready(function () {
+  var xs = [20, 25, 30, 35, 40, N.value].sort(function (a, b) { return a - b; });
+  var mean = xs.reduce(function (a, b) { return a + b; }) / 6, med = (xs[2] + xs[3]) / 2;
+  ch.frame({ymax: Math.max(mean, med) * 1.2});
+  ch.bar(0, 0.5, mean, {color: c.blue}); ch.bar(1, 0.5, med, {color: c.orange});
+  ch.text(0, mean, '£' + fmt(mean, 1) + 'k', {anchor: 'middle', dy: -8}); ch.text(1, med, '£' + fmt(med, 1) + 'k', {anchor: 'middle', dy: -8});
+  ch.title('Incomes: 20, 25, 30, 35, 40 and a newcomer on £' + fmt(N.value, 0) + 'k');
+  LK.out('The mean is pulled towards extreme values; the median (the middle) hardly moves. This is why governments report <b>median</b> income.');
+});
+})();
+</script>
+</body>
+</html>

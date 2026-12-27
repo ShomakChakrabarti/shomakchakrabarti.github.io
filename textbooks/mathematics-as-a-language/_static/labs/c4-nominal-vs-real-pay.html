@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nominal vs real pay · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c4-nominal-vs-real-pay">
+<main class="labpage">
+  <h1>Nominal vs real pay</h1>
+  <p class="lead">Set your pay growth and the inflation rate. Nominal pay is what is on your payslip; real pay is what it can buy.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var G = LK.slider({label: 'Pay growth per year (%)', min: 0, max: 10, step: 0.5, value: 4});
+var I = LK.slider({label: 'Inflation per year (%)', min: 0, max: 10, step: 0.5, value: 6});
+var ch = LK.chart('c1', {xmin: 0, xmax: 10, ymin: 0, ymax: 1, xlabel: 'years from now', ylabel: '£ per year',
+  yfmt: function (v) { return '£' + fmt(v, 0); }, margin: {l: 74}});
+LK.ready(function () {
+  var g = G.value / 100, i = I.value / 100, nom = [], real = [];
+  for (var t = 0; t <= 10; t++) { nom.push([t, 20000 * Math.pow(1 + g, t)]); real.push([t, 20000 * Math.pow((1 + g) / (1 + i), t)]); }
+  var all = nom.concat(real).map(function (p) { return p[1]; });
+  var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = Math.max((hi - lo) * 0.12, 800);
+  ch.frame({ymin: lo - pad, ymax: hi + pad});
+  ch.hline(20000);
+  ch.line(nom, {color: c.blue}); ch.line(real, {color: c.orange});
+  nom.forEach(function (p) { ch.point(p[0], p[1], {r: 3.5, color: c.blue}); }); real.forEach(function (p) { ch.point(p[0], p[1], {r: 3.5, color: c.orange}); });
+  ch.legend([{label: 'nominal pay (£ on the payslip)', color: c.blue}, {label: 'real pay (in today\'s prices)', color: c.orange}]);
+  var ex = ((1 + g) / (1 + i) - 1) * 100;
+  ch.title('Real pay growth: ' + (ex >= 0 ? '+' : '') + fmt(ex, 2) + '% a year (quick estimate ' + (G.value - I.value >= 0 ? '+' : '') + fmt(G.value - I.value, 1) + '%)');
+  LK.out('After 10 years your payslip says <b>' + money(nom[10][1], 0) + '</b>, but in today\'s prices that buys what <b>' + money(real[10][1], 0) +
+    '</b> buys now. ' + (ex < 0 ? '<span class="bad">You are worse off</span>: prices rose faster than pay.' : ex > 0 ? '<span class="good">You are better off</span>.' : 'You are exactly as well off.'));
+});
+})();
+</script>
+</body>
+</html>

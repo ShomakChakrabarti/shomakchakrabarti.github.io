@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Up then down · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c4-up-then-down">
+<main class="labpage">
+  <h1>Up then down</h1>
+  <p class="lead">A price goes up by one percentage, then down by another. Do you get back to where you started?</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+var S = LK.slider({label: 'Starting price (£)', min: 10, max: 200, step: 10, value: 100});
+var U = LK.slider({label: 'First: increase by (%)', min: 0, max: 100, step: 5, value: 50});
+var D = LK.slider({label: 'Then: decrease by (%)', min: 0, max: 100, step: 5, value: 50});
+var ch = LK.chart('c1', {xmin: -0.5, xmax: 2.5, ymin: 0, ymax: 1, xcats: ['start', 'after the rise', 'after the fall'], ylabel: '£', noGrid: false});
+LK.ready(function () {
+  var s = S.value, u = U.value, dd = D.value, a = s * (1 + u / 100), b = a * (1 - dd / 100);
+  ch.frame({ymax: Math.max(a, s) * 1.2});
+  [[0, s, c.grey], [1, a, c.blue], [2, b, c.orange]].forEach(function (k) {
+    ch.bar(k[0], 0.55, k[1], {color: k[2]}); ch.text(k[0], k[1], money(k[1]), {anchor: 'middle', dy: -8});
+  });
+  var tot = (b / s - 1) * 100;
+  ch.title('Multiplier ' + fmt(1 + u / 100, 2) + ' × ' + fmt(1 - dd / 100, 2) + ' = ' + fmt(b / s, 4));
+  LK.out('Overall change: <b>' + (tot > 0 ? '+' : '') + fmt(tot, 2) + '%</b>. ' + (Math.abs(tot) < 1e-9 ? 'Back where you started.' :
+    'The ' + dd + '% fall is taken from a ' + (a > s ? 'bigger' : 'different') + ' number than the ' + u + '% rise, so they do not cancel out.'));
+});
+})();
+</script>
+</body>
+</html>

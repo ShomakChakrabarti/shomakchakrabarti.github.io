@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slices and partial derivatives · Mathematics as a Language</title>
+<link rel="stylesheet" href="labkit.css">
+<script src="labkit.js"></script>
+</head>
+<body data-lab="c9-slices-and-partial-derivatives">
+<main class="labpage">
+  <h1>Slices and partial derivatives</h1>
+  <p class="lead">Choose the number of ovens (that fixes the slice) and the number of workers. The amber tangent's slope is ∂Q/∂L.</p>
+  <div class="controls" id="controls"></div>
+  <div class="charts"><div class="chart" id="c1"></div><div class="chart" id="c2"></div></div>
+  <p class="readout" id="out"></p>
+</main>
+<script>
+(function () {
+var c = LK.c, fmt = LK.fmt, money = LK.money;
+function Q(L, K) { return 10 * Math.sqrt(Math.max(K * L, 0)); }
+var TICKS = {x: [0, 5, 10], y: [0, 5, 10], z: [0, 50, 100]};
+
+var K = LK.slider({label: 'Ovens K (held fixed)', min: 1, max: 9, step: 1, value: 4});
+var L = LK.slider({label: 'Workers L', min: 1, max: 10, step: 0.5, value: 9});
+var s3 = LK.chart('c1', {w: 430, h: 380});
+var s2 = LK.chart('c2', {xmin: 0, xmax: 10, ymin: 0, ymax: 105, xlabel: 'workers, L', ylabel: 'output, Q', w: 430, h: 380});
+LK.ready(function () {
+  var k = K.value, l = L.value, q = Q(l, k), mpl = 5 * Math.sqrt(k) / Math.sqrt(l);
+  var proj = LK.surface3d(s3, {f: Q, x: [0, 10], y: [0, 10], z: [0, 100], az: -60, el: 25, labels: ['workers, L', 'ovens, K', 'output, Q'], ticks: TICKS, opacity: 0.55, n: 26});
+  var pts = []; for (var i = 0; i <= 50; i++) { var x = 10 * i / 50, p = proj(x, k, Q(x, k)); pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1)); }
+  LK.svgEl('polyline', {points: pts.join(' '), fill: 'none', stroke: c.violet, 'stroke-width': 3.2}, s3.top);
+  var pp = proj(l, k, q); LK.svgEl('circle', {cx: pp[0], cy: pp[1], r: 6, fill: c.orange, stroke: c.bg, 'stroke-width': 2}, s3.top);
+  s3.title('Slice the hill at K = ' + k);
+  s2.frame().title('Q = 10√' + k + ' √L.   ∂Q/∂L = 5√K/√L = ' + fmt(mpl, 2));
+  s2.fn(function (x) { return Q(x, k); }, {color: c.violet, from: 0, n: 300});
+  var a = Math.max(l - 3, 0), b = Math.min(l + 3, 10);
+  s2.line([[a, q + mpl * (a - l)], [b, q + mpl * (b - l)]], {color: c.orange});
+  s2.point(l, q, {color: c.ink});
+  LK.out('With ' + k + ' oven' + (k > 1 ? 's' : '') + ' and ' + fmt(l, 1) + ' workers, output is <b>' + fmt(q, 1) + '</b>. One more worker adds about <b>' + fmt(mpl, 2) +
+    '</b> loaves: that is the marginal product of labour, ∂Q/∂L. It falls as L rises, and rises when there are more ovens.');
+});
+})();
+</script>
+</body>
+</html>
