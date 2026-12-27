@@ -51,6 +51,12 @@ html{--pst-font-weight-heading:500}
 figcaption, .caption{font-size:.92em; color:var(--ie-muted)}
 .caption-number{font-family:var(--ie-sans); font-weight:500; color:var(--ie-ink)}
 
+/* justified text, with hyphenation so that the gaps between words stay small.
+   Tables, captions, headings and the lecture slides keep their own alignment. */
+.bd-article p, .bd-article li, .bd-article dd{text-align:justify; text-align-last:auto; -webkit-hyphens:auto; hyphens:auto}
+.bd-article table p, .bd-article table li, .bd-article figcaption p, .bd-article .admonition-title,
+.bd-article .ie-deck p, .bd-article .ie-deck li, .bd-article .toctree-wrapper li{text-align:inherit; -webkit-hyphens:manual; hyphens:manual}
+
 /* boxes: pale wash, no frame, thin coloured rule on the left, spaced-capitals label */
 .bd-article .admonition, .bd-article div.admonition, .bd-article .proof, .bd-article details.dropdown{
   border:0!important; border-left:2px solid var(--ie-accent)!important; border-radius:0!important;
