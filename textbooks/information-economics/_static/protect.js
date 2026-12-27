@@ -127,7 +127,7 @@
     var ang = -20 - Math.floor(Math.random() * 10);
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='560' height='240'>" +
       "<text x='10' y='140' transform='rotate(" + ang + " 280 120)' font-family='Georgia,serif' font-size='15' " +
-      "fill='#5A2A4A' fill-opacity='0.085'>" + svgEsc(line) + "</text></svg>";
+      "fill='#5A2A4A' fill-opacity='0.03'>" + svgEsc(line) + "</text></svg>";
     wm.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
     wm.style.backgroundPosition = Math.floor(Math.random() * 560) + 'px ' + Math.floor(Math.random() * 240) + 'px';
   }

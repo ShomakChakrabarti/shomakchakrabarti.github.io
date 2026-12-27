@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.8. The full mathematical treatment &#8212; Information Economics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=f9b83eea" />
+    <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
+    <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "ah": "\\bar a", "al": "\\underline a", "muh": "\\bar\\mu", "mul": "\\underline\\mu", "Dpi": "\\Delta_\\pi", "Dy": "\\Delta_y", "uo": "u_0", "hinv": "h", "PC": "\\text{(PC)}", "IC": "\\text{(IC)}", "FB": "\\text{FB}", "SB": "\\text{SB}", "Var": "\\operatorname{Var}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}", "mh": "\\bar\\mu", "ml": "\\underline\\mu", "Dp": "\\Delta_\\pi"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/math';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/slides.js?v=e6a28245"></script>
+    <script src="../_static/protect.js?v=fdd48d41"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.9. Generalisations" href="gen.html" />
+    <link rel="prev" title="3.7. The theory meets the data" href="cases.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Information Economics</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before you start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../before-you-start.html">Before you start: why an AI summary will not teach you this</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary of key terms</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 0 · Economic models</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part-models.html">Introduction to economic models</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch0/index.html">Economic models: what they are and how to judge them</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/what.html">What a model is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/build.html">How the models in this book are built</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/forces.html">Economic forces, and how a model isolates them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/tradeoff.html">Simplicity, realism and competing models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/crit.html">Testing and criticising a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/read.html">How to read the results of a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/approach.html">How to approach a new model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/ex.html">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/sources.html">Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part I · Choice over time</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part0-time.html">Introduction to choice over time</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Factor markets: saving, investment and the future</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model.html">1.2. The two-period model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/saving.html">1.3. The best plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rate.html">1.4. A change in the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/npv.html">1.5. From households to firms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/forces.html">1.6. The forces that shape saving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/unc.html">1.7. What the model assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/math.html">1.8. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/gen.html">1.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/approach.html">1.10. How to approach a new saving problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/errata.html">1.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1b/index.html">2. Firms and investment: net present value and the cost of capital</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/firm.html">2.2. What a firm should maximise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/npv.html">2.3. Present value and the net present value rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/capital.html">2.4. How much capital should a firm hold?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/invest.html">2.5. Investment over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/market.html">2.6. Investment, saving and the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/finance.html">2.7. How a firm is financed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/unc.html">2.8. What the chapter assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/cases.html">2.9. The theory and the evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/math.html">2.10. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/gen.html">2.11. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/approach.html">2.12. How to approach a new investment decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/ex.html">2.13. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/errata.html">2.14. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part II · Choice under uncertainty</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part1-uncertainty.html">Introduction to choice under uncertainty</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">3. Choice under uncertainty</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">3.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eu.html">3.3. Expected utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="risk.html">3.4. Attitudes towards risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ins.html">3.5. The demand for insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forces.html">3.6. The forces behind risk aversion and insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cases.html">3.7. The theory meets the data</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.8. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gen.html">3.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="approach.html">3.10. How to approach a new problem with risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">3.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errata.html">3.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part III · Asymmetric information</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part2-asymmetric.html">Introduction to asymmetric information</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">4. Hidden actions: moral hazard</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/model.html">4.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/fb.html">4.3. The first best: contractible actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/sb.html">4.4. The second best: hidden actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/welfare.html">4.5. Welfare and the cost of hidden action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/forces.html">4.6. The forces that shape the contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/cases.html">4.7. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/math.html">4.8. The Kuhn–Tucker conditions for the contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/gen.html">4.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/approach.html">4.10. How to approach a new contract problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">4.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/errata.html">4.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">5. Hidden information: adverse selection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/model.html">5.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/bench.html">5.3. Benchmarks: symmetric information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/asym.html">5.4. Asymmetric information: the market for lemons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/remedies.html">5.5. Remedies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/welfare.html">5.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/forces.html">5.7. The forces behind adverse selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/both.html">5.8. Hidden information and hidden action together</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cases.html">5.9. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/math.html">5.10. The full game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/gen.html">5.11. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/approach.html">5.12. How to approach a new market with hidden quality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">5.13. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/errata.html">5.14. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">6. Hidden information: signalling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/model.html">6.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/bench.html">6.3. Benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/sep.html">6.4. Separating equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/pool.html">6.5. Pooling equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/welfare.html">6.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/forces.html">6.7. The forces behind signalling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/cases.html">6.8. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/math.html">6.9. The full game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/gen.html">6.10. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/approach.html">6.11. How to approach a new signalling problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">6.12. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/errata.html">6.13. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-1-patience-and-putting-things-off">Tutorial 1: Patience and putting things off</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-2-risk-and-the-fear-of-refusal">Tutorial 2: Risk and the fear of refusal</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-3-paying-for-effort-you-cannot-see">Tutorial 3: Paying for effort you cannot see</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-4-when-quality-is-hidden">Tutorial 4: When quality is hidden</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-5-signals-certificates-and-stigma">Tutorial 5: Signals, certificates and stigma</a></li></ul></details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture slides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../slides-on-canvas.html">Lecture slides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul><li class="toctree-l2"><a class="reference internal" href="../course/slides/em.html">Week 1, part 1: economic models</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/w1.html">Week 1, part 2: saving and the interest rate</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/fi.html">Week 2, part 1: firms and investment</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/cu1.html">Week 2, part 2: lotteries and expected utility</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/cu2.html">Week 3: risk aversion and insurance; one case and an exercise</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha1.html">Week 4: hidden actions, the model and the first best</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha2.html">Week 5: hidden actions, the second best and welfare</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha3.html">Week 6: hidden actions, one case and an exercise</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/as1.html">Week 7: guest talk; adverse selection, the model and the benchmarks</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/as2.html">Week 8: the market for lemons; one case and an activity</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/sg1.html">Week 9: signalling, the model and separating equilibria</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/sg2.html">Week 10: pooling, welfare and credentials; one case and an activity</a></li></ul></details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>The full mathematical treatment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#insurance-as-a-choice-between-two-goods">3.8.1. Insurance as a choice between two goods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-richer-people-buy-more-insurance">3.8.2. Do richer people buy more insurance?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normal-risks-and-the-exact-risk-premium">3.8.3. Normal risks and the exact risk premium</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-risky-assets">3.8.4. Several risky assets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-and-risk-together">3.8.5. Time and risk together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-villages">3.8.6. Two villages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-mathematics-adds">3.8.7. What the mathematics adds</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-full-mathematical-treatment">
+<span id="sec-cu-math"></span><h1><span class="section-number">3.8. </span>The full mathematical treatment<a class="headerlink" href="#the-full-mathematical-treatment" title="Link to this heading">#</a></h1>
+<p>This section studies risk with the tools of your other courses. The calculus of ECON 10071 and the statistics of ECON 10072 each do part of the work, and in several places the problem turns out to be one that you solved in ECON 20501. We answer five questions.</p>
+<ol class="arabic simple">
+<li><p><em>Is insurance different from other goods?</em> We write it as the choice between two goods, and use the Kuhn–Tucker conditions to find when a person buys none, some or full cover.</p></li>
+<li><p><em>Do richer people buy more insurance?</em> We differentiate the first-order condition.</p></li>
+<li><p><em>When is <span class="math notranslate nohighlight">\(\frac12\lambda\sigma^2\)</span> exact?</em> We use the normal distribution.</p></li>
+<li><p><em>How should wealth be divided between several risky assets?</em> We solve a pair of linear equations.</p></li>
+<li><p><em>Can people insure one another, without an insurance company?</em> We find the equilibrium between two villages.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Course</p></th>
+<th class="head"><p>What you learned there</p></th>
+<th class="head"><p>Where it is used here</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ECON 10071</p></td>
+<td><p>Lagrange functions and the Kuhn–Tucker conditions</p></td>
+<td><p><a class="reference internal" href="#sec-cu-ktins"><span class="std std-ref">Insurance as a choice between two goods</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>ECON 10071</p></td>
+<td><p>Quadratic forms, determinants and systems of linear equations</p></td>
+<td><p><a class="reference internal" href="#sec-cu-port"><span class="std std-ref">Several risky assets</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>ECON 10072</p></td>
+<td><p>Expected values, variance and covariance</p></td>
+<td><p><a class="reference internal" href="#sec-cu-port"><span class="std std-ref">Several risky assets</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>ECON 10072</p></td>
+<td><p>The normal distribution</p></td>
+<td><p><a class="reference internal" href="#sec-cu-normal"><span class="std std-ref">Normal risks and the exact risk premium</span></a> and <a class="reference internal" href="#sec-cu-timerisk"><span class="std std-ref">Time and risk together</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>ECON 20501</p></td>
+<td><p>Consumer choice, and income effects</p></td>
+<td><p><a class="reference internal" href="#sec-cu-ktins"><span class="std std-ref">Insurance as a choice between two goods</span></a> and <a class="reference internal" href="#sec-cu-wealth"><span class="std std-ref">Do richer people buy more insurance?</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>ECON 20501</p></td>
+<td><p>Exchange economies and the first welfare theorem</p></td>
+<td><p><a class="reference internal" href="#sec-cu-villages"><span class="std std-ref">Two villages</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only the first problem has constraints that may or may not bind, so only there do we need all the cases of the Kuhn–Tucker method.</p>
+<section id="insurance-as-a-choice-between-two-goods">
+<span id="sec-cu-ktins"></span><h2><span class="section-number">3.8.1. </span>Insurance as a choice between two goods<a class="headerlink" href="#insurance-as-a-choice-between-two-goods" title="Link to this heading">#</a></h2>
+<p>In <a class="reference internal" href="ins.html#sec-cu-ins"><span class="std std-ref">The demand for insurance</span></a> the decision maker chose cover. We now let her choose her wealth in each state directly: <span class="math notranslate nohighlight">\(G\)</span> in the good state and <span class="math notranslate nohighlight">\(B\)</span> in the bad state. These are two goods. A pound in a bad year and a pound in a good year are as different to her as bread and cheese, and insurance lets her exchange one for the other.</p>
+<p><strong>The budget.</strong> With cover <span class="math notranslate nohighlight">\(c\)</span> she has <span class="math notranslate nohighlight">\(G=x-\gamma c\)</span> and <span class="math notranslate nohighlight">\(B=x-l+(1-\gamma)c\)</span>. Multiply the first by <span class="math notranslate nohighlight">\(1-\gamma\)</span> and the second by <span class="math notranslate nohighlight">\(\gamma\)</span>, and add. The terms in <span class="math notranslate nohighlight">\(c\)</span> cancel, and</p>
+<div class="math notranslate nohighlight">
+\[
+(1-\gamma)\,G+\gamma\,B=x-\gamma l .
+\]</div>
+<p>So a pound in the good state costs <span class="math notranslate nohighlight">\(1-\gamma\)</span> and a pound in the bad state costs <span class="math notranslate nohighlight">\(\gamma\)</span>. The right side is her wealth at these prices, and it equals her sure wealth if she buys full cover. We also need <span class="math notranslate nohighlight">\(c\ge0\)</span>, which means <span class="math notranslate nohighlight">\(G\le x\)</span>.</p>
+<p><strong>The problem.</strong> She chooses <span class="math notranslate nohighlight">\(G\)</span> and <span class="math notranslate nohighlight">\(B\)</span> to solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\max_{G,\,B}\quad&amp;\pi\,u(G)+(1-\pi)\,u(B)\\
+  \text{subject to}\quad&amp;g_1=(1-\gamma)G+\gamma B-(x-\gamma l)\le0,\qquad g_2=G-x\le0 .
+\end{align*}
+\end{split}\]</div>
+<div class="proof assumption admonition" id="as-cu-smooth">
+<p class="admonition-title"><span class="caption-number">Assumption 3.5 </span> (Smooth utility)</p>
+<section class="assumption-content" id="proof-content">
+<p>The function <span class="math notranslate nohighlight">\(u\)</span> is twice continuously differentiable, with <span class="math notranslate nohighlight">\(u'&gt;0\)</span> and <span class="math notranslate nohighlight">\(u''&lt;0\)</span>, and <span class="math notranslate nohighlight">\(u'(w)\to\infty\)</span> as <span class="math notranslate nohighlight">\(w\to0\)</span>. Cover is not cheaper than its expected payout: <span class="math notranslate nohighlight">\(1-\pi\le\gamma&lt;1\)</span>.</p>
+</section>
+</div><p><strong>What the assumption says.</strong> The decision maker is risk averse, and she would do almost anything to avoid having nothing. This last property means that <span class="math notranslate nohighlight">\(G\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are always positive, so we do not need separate constraints for them. An insurer who charged less than the expected payout would make losses, so we leave that case aside.</p>
+<div class="proof proposition admonition" id="prop-cu-ktins">
+<p class="admonition-title"><span class="caption-number">Proposition 3.9 </span> (The demand for insurance by Kuhn–Tucker)</p>
+<section class="proposition-content" id="proof-content">
+<p>Under <a class="reference internal" href="#as-cu-smooth">Assumption 3.5</a>, define</p>
+<div class="math notranslate nohighlight">
+\[
+\kappa=\frac{\gamma\,\pi}{(1-\gamma)(1-\pi)}\ \ge1 .
+\]</div>
+<p>The Kuhn–Tucker conditions have exactly one solution. The budget binds, and:</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> if <span class="math notranslate nohighlight">\(\kappa=1\)</span> (a fair price), then <span class="math notranslate nohighlight">\(G=B\)</span>: she insures fully;</p></li>
+<li><p><strong>(b)</strong> if <span class="math notranslate nohighlight">\(1&lt;\kappa&lt;u'(x-l)/u'(x)\)</span>, then <span class="math notranslate nohighlight">\(u'(B)=\kappa\,u'(G)\)</span> and <span class="math notranslate nohighlight">\(B&lt;G&lt;x\)</span>: she insures partly;</p></li>
+<li><p><strong>(c)</strong> if <span class="math notranslate nohighlight">\(\kappa\ge u'(x-l)/u'(x)\)</span>, then <span class="math notranslate nohighlight">\(G=x\)</span> and <span class="math notranslate nohighlight">\(B=x-l\)</span>: she buys no cover.</p></li>
+</ul>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-cu-ktins">Proposition 3.9</a>)</p>
+<p>With two constraints there are four cases. As in <a class="reference internal" href="../ch1/math.html#prop-fm-ktbc">Proposition 1.9</a>, the budget always binds, which leaves two. We solve each one, and the condition that we have not yet used tells us when it applies.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-ktins">Proposition 3.9</a></p>
+<p><strong>Step 1: the conditions.</strong> Let <span class="math notranslate nohighlight">\(\lambda\)</span> and <span class="math notranslate nohighlight">\(\nu\)</span> be the multipliers. The Lagrange function is</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal L=\pi u(G)+(1-\pi)u(B)-\lambda\big[(1-\gamma)G+\gamma B-(x-\gamma l)\big]-\nu\,(G-x),
+\]</div>
+<p>and stationarity requires</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\pi\,u'(G)&amp;=\lambda(1-\gamma)+\nu, \tag{FOC$_G$}\\
+  (1-\pi)\,u'(B)&amp;=\lambda\gamma. \tag{FOC$_B$}
+\end{align*}
+\end{split}\]</div>
+<p><strong>Step 2: the budget binds.</strong> If <span class="math notranslate nohighlight">\(\lambda=0\)</span>, then (FOC<span class="math notranslate nohighlight">\(_B\)</span>) gives <span class="math notranslate nohighlight">\(u'(B)=0\)</span>, which is impossible.</p>
+<p><strong>Step 3: some cover, <span class="math notranslate nohighlight">\(G&lt;x\)</span>.</strong> Then <span class="math notranslate nohighlight">\(\nu=0\)</span>. Dividing (FOC<span class="math notranslate nohighlight">\(_B\)</span>) by (FOC<span class="math notranslate nohighlight">\(_G\)</span>) gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{(1-\pi)\,u'(B)}{\pi\,u'(G)}=\frac{\gamma}{1-\gamma},
+  \qquad\text{that is,}\qquad u'(B)=\kappa\,u'(G).
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(\kappa=1\)</span>, then <span class="math notranslate nohighlight">\(B=G\)</span>. If <span class="math notranslate nohighlight">\(\kappa&gt;1\)</span>, then <span class="math notranslate nohighlight">\(u'(B)&gt;u'(G)\)</span>, and so <span class="math notranslate nohighlight">\(B&lt;G\)</span>. Along the budget line, a lower <span class="math notranslate nohighlight">\(G\)</span> means a higher <span class="math notranslate nohighlight">\(B\)</span>, so <span class="math notranslate nohighlight">\(u'(B)/u'(G)\)</span> falls as <span class="math notranslate nohighlight">\(G\)</span> falls. At <span class="math notranslate nohighlight">\(G=x\)</span> it equals <span class="math notranslate nohighlight">\(u'(x-l)/u'(x)\)</span>. So the equation has a solution with <span class="math notranslate nohighlight">\(G&lt;x\)</span> exactly when <span class="math notranslate nohighlight">\(\kappa\)</span> is below this value, and it has only one.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The left side of the first equation is the marginal rate of substitution between the two goods, and the right side is their price ratio. This is the tangency condition of ECON 20501.</p>
+</div>
+<p><strong>Step 4: no cover, <span class="math notranslate nohighlight">\(G=x\)</span>.</strong> The budget gives <span class="math notranslate nohighlight">\(B=x-l\)</span>. From (FOC<span class="math notranslate nohighlight">\(_B\)</span>), <span class="math notranslate nohighlight">\(\lambda=(1-\pi)u'(x-l)/\gamma\)</span>, and (FOC<span class="math notranslate nohighlight">\(_G\)</span>) then gives</p>
+<div class="math notranslate nohighlight">
+\[
+\nu=\pi\,u'(x)-\frac{(1-\gamma)(1-\pi)}{\gamma}\,u'(x-l) .
+\]</div>
+<p>This is non-negative if and only if <span class="math notranslate nohighlight">\(\kappa\ge u'(x-l)/u'(x)\)</span>, which is case (c).</p>
+<p><strong>Step 5: it is a maximum.</strong> The objective is concave and the constraints are linear, so <a class="reference internal" href="../ch3/math.html#thm-ha-kt">Theorem 4.3</a> applies.</p>
+</div>
+<p><strong>Interpretation.</strong> The number <span class="math notranslate nohighlight">\(\kappa\)</span> compares the price of cover with the odds of a loss. It equals one when the price is fair, and it rises with the loading. The rule <span class="math notranslate nohighlight">\(u'(B)=\kappa\,u'(G)\)</span> says that she accepts a worse outcome in the bad state only because it is expensive to improve it. The case (c) agrees with the condition of <a class="reference internal" href="ins.html#prop-cu-mossin">Proposition 3.6</a>, and now it has a meaning: <span class="math notranslate nohighlight">\(\nu\)</span> is what she would gain if she could <em>sell</em> insurance at the same price, instead of buying it.</p>
+<div class="proof example admonition" id="ex-cu-kt">
+<p class="admonition-title"><span class="caption-number">Example 3.6 </span> (The farmer again)</p>
+<section class="example-content" id="proof-content">
+<p>With <span class="math notranslate nohighlight">\(u=\ln x\)</span> the first-order conditions are <span class="math notranslate nohighlight">\(\pi/G=\lambda(1-\gamma)\)</span> and <span class="math notranslate nohighlight">\((1-\pi)/B=\lambda\gamma\)</span>. Substitute them in the budget to find <span class="math notranslate nohighlight">\(\lambda=1/(x-\gamma l)\)</span>, and so</p>
+<div class="math notranslate nohighlight">
+\[
+G=\frac{\pi\,(x-\gamma l)}{1-\gamma},\qquad B=\frac{(1-\pi)(x-\gamma l)}{\gamma}.
+\]</div>
+<p>She spends the share <span class="math notranslate nohighlight">\(\pi\)</span> of her wealth on the good state and the share <span class="math notranslate nohighlight">\(1-\pi\)</span> on the bad state, whatever the prices. This is the Cobb–Douglas demand of ECON 20501, with the probabilities as the exponents. At <span class="math notranslate nohighlight">\(\gamma=0.4\)</span> her wealth is <span class="math notranslate nohighlight">\(81-0.4\times57=58.2\)</span>, so <span class="math notranslate nohighlight">\(G=64.67\)</span> and <span class="math notranslate nohighlight">\(B=48.5\)</span>, as in <a class="reference internal" href="ins.html#ex-cu-load">Example 3.5</a>.</p>
+</section>
+</div></section>
+<section id="do-richer-people-buy-more-insurance">
+<span id="sec-cu-wealth"></span><h2><span class="section-number">3.8.2. </span>Do richer people buy more insurance?<a class="headerlink" href="#do-richer-people-buy-more-insurance" title="Link to this heading">#</a></h2>
+<p>One might expect that a richer person buys more of everything. To see what happens here, we ask how cover changes when wealth <span class="math notranslate nohighlight">\(x\)</span> rises and the possible loss <span class="math notranslate nohighlight">\(l\)</span> stays the same.</p>
+<div class="proof proposition admonition" id="prop-cu-wealth">
+<p class="admonition-title"><span class="caption-number">Proposition 3.10 </span> (Wealth and cover; Mossin 1968)</p>
+<section class="proposition-content" id="proof-content">
+<p>Under <a class="reference internal" href="#as-cu-smooth">Assumption 3.5</a>, let <span class="math notranslate nohighlight">\(1-\pi&lt;\gamma\)</span> and let the optimal cover <span class="math notranslate nohighlight">\(c^*\)</span> be positive. If absolute risk aversion <span class="math notranslate nohighlight">\(\lambda(x)\)</span> decreases with wealth, then <span class="math notranslate nohighlight">\(c^*\)</span> falls when wealth rises. If <span class="math notranslate nohighlight">\(\lambda\)</span> is constant, <span class="math notranslate nohighlight">\(c^*\)</span> does not change.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-cu-wealth">Proposition 3.10</a>)</p>
+<p>We cannot solve for <span class="math notranslate nohighlight">\(c^*\)</span> in general, but the first-order condition holds at every level of wealth. We differentiate it, as in <a class="reference internal" href="../ch1/math.html#prop-fm-implicit">Proposition 1.8</a>. We then use the first-order condition once more, to write the answer in terms of risk aversion in the two states.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-wealth">Proposition 3.10</a></p>
+<p><strong>Step 1: the first-order condition.</strong> With <span class="math notranslate nohighlight">\(G=x-\gamma c\)</span> and <span class="math notranslate nohighlight">\(B=x-l+(1-\gamma)c\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi(c,x)=-\gamma\pi\,u'(G)+(1-\gamma)(1-\pi)\,u'(B)=0 .
+\]</div>
+<p><strong>Step 2: differentiate.</strong> Along the solution, <span class="math notranslate nohighlight">\(dc^*/dx=-\Phi'_x/\Phi'_c\)</span>. Since <span class="math notranslate nohighlight">\(u''&lt;0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi'_c=\gamma^2\pi\,u''(G)+(1-\gamma)^2(1-\pi)\,u''(B)&lt;0 .
+\]</div>
+<p>So <span class="math notranslate nohighlight">\(dc^*/dx\)</span> has the same sign as <span class="math notranslate nohighlight">\(\Phi'_x=-\gamma\pi\,u''(G)+(1-\gamma)(1-\pi)\,u''(B)\)</span>.</p>
+<p><strong>Step 3: bring in risk aversion.</strong> Write <span class="math notranslate nohighlight">\(u''(w)=-\lambda(w)\,u'(w)\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\Phi'_x&amp;=\gamma\pi\,u'(G)\,\lambda(G)-(1-\gamma)(1-\pi)\,u'(B)\,\lambda(B)\\
+  &amp;=\gamma\pi\,u'(G)\,\big[\lambda(G)-\lambda(B)\big],
+\end{align*}
+\end{split}\]</div>
+<p>where the second line uses the first-order condition.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The condition says that <span class="math notranslate nohighlight">\(\gamma\pi u'(G)\)</span> and <span class="math notranslate nohighlight">\((1-\gamma)(1-\pi)u'(B)\)</span> are the same number, so it can be taken out of both terms. What remains is a comparison of risk aversion in the two states.</p>
+</div>
+<p><strong>Step 4: sign it.</strong> The price is loaded, so <span class="math notranslate nohighlight">\(B&lt;G\)</span>. If <span class="math notranslate nohighlight">\(\lambda\)</span> is decreasing, <span class="math notranslate nohighlight">\(\lambda(G)&lt;\lambda(B)\)</span> and cover falls. If <span class="math notranslate nohighlight">\(\lambda\)</span> is constant, the bracket is zero.</p>
+</div>
+<p><strong>Interpretation.</strong> A richer person is hurt less by the same loss, and so needs less protection. In the language of ECON 20501, insurance is an <em>inferior good</em> for people whose absolute risk aversion falls with wealth. For our farmer,</p>
+<div class="math notranslate nohighlight">
+\[
+c^*=\frac{x-G}{\gamma}=\frac1\gamma\Big(1-\frac{\pi}{1-\gamma}\Big)x+\frac{\pi l}{1-\gamma},
+\]</div>
+<p>and at <span class="math notranslate nohighlight">\(\gamma=0.4\)</span> each extra unit of wealth reduces cover by <span class="math notranslate nohighlight">\(0.28\)</span>. If her wealth in a good year were <span class="math notranslate nohighlight">\(100\)</span> and not <span class="math notranslate nohighlight">\(81\)</span>, she would buy <span class="math notranslate nohighlight">\(35.6\)</span> units of cover and not <span class="math notranslate nohighlight">\(40.8\)</span>. This prediction can be tested, and <a class="reference internal" href="cases.html#sec-cu-cases"><span class="std std-ref">The theory meets the data</span></a> showed that it does not always hold: poorer farmers often buy less, because they have no cash at the time when the premium must be paid.</p>
+</section>
+<section id="normal-risks-and-the-exact-risk-premium">
+<span id="sec-cu-normal"></span><h2><span class="section-number">3.8.3. </span>Normal risks and the exact risk premium<a class="headerlink" href="#normal-risks-and-the-exact-risk-premium" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="gen.html#prop-cu-approx">Proposition 3.15</a> says that the risk premium is about <span class="math notranslate nohighlight">\(\frac12\lambda\sigma^2\)</span> when the risk is small. There is one important case in which this is not an approximation.</p>
+<div class="proof assumption admonition" id="as-cu-cn">
+<p class="admonition-title"><span class="caption-number">Assumption 3.6 </span> (Constant risk aversion and normal wealth)</p>
+<section class="assumption-content" id="proof-content">
+<p>Utility is <span class="math notranslate nohighlight">\(u(w)=-e^{-\theta w}\)</span> with <span class="math notranslate nohighlight">\(\theta&gt;0\)</span>, and final wealth <span class="math notranslate nohighlight">\(\tilde w\)</span> is normally distributed with mean <span class="math notranslate nohighlight">\(m\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>.</p>
+</section>
+</div><p><strong>What the assumption says.</strong> The decision maker’s attitude to risk does not depend on how rich she is. The normal distribution is a good description of a total that is made up of many small, independent parts, by the central limit theorem of ECON 10072. Its weakness is that it allows wealth to be negative, though the probability may be very small.</p>
+<div class="proof proposition admonition" id="prop-cu-cn">
+<p class="admonition-title"><span class="caption-number">Proposition 3.11 </span> (The risk premium is exact)</p>
+<section class="proposition-content" id="proof-content">
+<p>Under <a class="reference internal" href="#as-cu-cn">Assumption 3.6</a>, the certainty equivalent is <span class="math notranslate nohighlight">\(m-\tfrac12\theta\sigma^2\)</span>.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a>)</p>
+<p>Expected utility is an integral of an exponential function against the normal density, which is also an exponential function. We combine the two exponents, complete the square, and recognise another normal density. The integral of a density is one, so nothing is left to calculate.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a></p>
+<p><strong>Step 1: the integral.</strong> We need</p>
+<div class="math notranslate nohighlight">
+\[
+\E\big[e^{-\theta\tilde w}\big]=\int_{-\infty}^{\infty}\frac1{\sigma\sqrt{2\pi}}\,
+  \exp\Big(-\theta w-\frac{(w-m)^2}{2\sigma^2}\Big)\,dw ,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\pi\)</span> is here the number <span class="math notranslate nohighlight">\(3.14\ldots\)</span></p>
+<p><strong>Step 2: complete the square.</strong> The exponent can be written as</p>
+<div class="math notranslate nohighlight">
+\[
+-\theta w-\frac{(w-m)^2}{2\sigma^2}
+  =-\frac{\big(w-(m-\theta\sigma^2)\big)^2}{2\sigma^2}-\theta m+\tfrac12\theta^2\sigma^2 .
+\]</div>
+<p>To check this, expand the square on the right. The terms in <span class="math notranslate nohighlight">\(w^2\)</span> and <span class="math notranslate nohighlight">\(w\)</span> agree with those on the left, and the terms without <span class="math notranslate nohighlight">\(w\)</span> add up to <span class="math notranslate nohighlight">\(-m^2/(2\sigma^2)\)</span> on both sides.</p>
+<p><strong>Step 3: integrate.</strong> The last two terms do not depend on <span class="math notranslate nohighlight">\(w\)</span> and can be taken outside the integral. What remains inside is the density of a normal variable with mean <span class="math notranslate nohighlight">\(m-\theta\sigma^2\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>, and it integrates to one. So <span class="math notranslate nohighlight">\(\E[e^{-\theta\tilde w}]=e^{-\theta m+\theta^2\sigma^2/2}\)</span>.</p>
+<p><strong>Step 4: the certainty equivalent.</strong> It solves <span class="math notranslate nohighlight">\(-e^{-\theta c}=-e^{-\theta m+\theta^2\sigma^2/2}\)</span>. Taking logarithms, <span class="math notranslate nohighlight">\(c=m-\frac12\theta\sigma^2\)</span>.</p>
+</div>
+<p><strong>Interpretation.</strong> Under these assumptions a person needs to know only two things about a risk, its mean and its variance. Each unit of variance costs <span class="math notranslate nohighlight">\(\theta/2\)</span> pounds. This is why the formula is used so often in finance, and in the study of pay and incentives. It is also a warning. Without <a class="reference internal" href="#as-cu-cn">Assumption 3.6</a>, the variance alone does not describe a risk, as Exercise <a class="reference internal" href="ex.html#ex-cu-mpsq"><span class="std std-numref">Exercise 3.24</span></a> shows.</p>
+</section>
+<section id="several-risky-assets">
+<span id="sec-cu-port"></span><h2><span class="section-number">3.8.4. </span>Several risky assets<a class="headerlink" href="#several-risky-assets" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="gen.html#prop-cu-arrow">Proposition 3.18</a> showed that a risk-averse person holds some of an asset with a good expected return. We now find how much, and what happens when there are two such assets.</p>
+<p><strong>The setting.</strong> A person with wealth <span class="math notranslate nohighlight">\(w\)</span> and constant risk aversion <span class="math notranslate nohighlight">\(\theta\)</span> places <span class="math notranslate nohighlight">\(a_1\)</span> and <span class="math notranslate nohighlight">\(a_2\)</span> pounds in two risky assets and the rest in a safe asset with return <span class="math notranslate nohighlight">\(r\)</span>. The risky returns are jointly normal, with means <span class="math notranslate nohighlight">\(m_1\)</span> and <span class="math notranslate nohighlight">\(m_2\)</span>, variances <span class="math notranslate nohighlight">\(\sigma_1^2\)</span> and <span class="math notranslate nohighlight">\(\sigma_2^2\)</span>, and covariance <span class="math notranslate nohighlight">\(\sigma_{12}=\rho\,\sigma_1\sigma_2\)</span>, where the correlation satisfies <span class="math notranslate nohighlight">\(-1&lt;\rho&lt;1\)</span>. Final wealth has</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\text{mean}&amp;=w(1+r)+a_1(m_1-r)+a_2(m_2-r),\\
+  \text{variance}&amp;=a_1^2\sigma_1^2+2a_1a_2\sigma_{12}+a_2^2\sigma_2^2 ,
+\end{align*}
+\end{split}\]</div>
+<p>by the rules of ECON 10072 for sums of random variables.</p>
+<div class="proof proposition admonition" id="prop-cu-port">
+<p class="admonition-title"><span class="caption-number">Proposition 3.12 </span> (The best portfolio)</p>
+<section class="proposition-content" id="proof-content">
+<p>The best amounts are the unique solution of the two linear equations</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\sigma_1^2\,a_1+\sigma_{12}\,a_2&amp;=(m_1-r)/\theta,\\
+  \sigma_{12}\,a_1+\sigma_2^2\,a_2&amp;=(m_2-r)/\theta .
+\end{align*}
+\end{split}\]</div>
+<p>In particular, if the returns are uncorrelated, <span class="math notranslate nohighlight">\(a_i=\dfrac{m_i-r}{\theta\,\sigma_i^2}\)</span> for each asset.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-port">Proposition 3.12</a></p>
+<p><strong>Step 1: the objective.</strong> By <a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a> she maximises the certainty equivalent, which is the mean minus <span class="math notranslate nohighlight">\(\frac\theta2\)</span> times the variance. This is a quadratic function of <span class="math notranslate nohighlight">\((a_1,a_2)\)</span>, and there are no constraints.</p>
+<p><strong>Step 2: the first-order conditions.</strong> Differentiating with respect to <span class="math notranslate nohighlight">\(a_1\)</span>, <span class="math notranslate nohighlight">\((m_1-r)-\theta(\sigma_1^2a_1+\sigma_{12}a_2)=0\)</span>, and in the same way for <span class="math notranslate nohighlight">\(a_2\)</span>. These are the two equations.</p>
+<p><strong>Step 3: the second-order conditions.</strong> The Hessian matrix is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+H=-\theta\begin{pmatrix}\sigma_1^2&amp;\sigma_{12}\\\sigma_{12}&amp;\sigma_2^2\end{pmatrix},\qquad
+  \det H=\theta^2\sigma_1^2\sigma_2^2(1-\rho^2)&gt;0 .
+\end{split}\]</div>
+<p>The first leading minor is negative and the determinant is positive, so <span class="math notranslate nohighlight">\(H\)</span> is negative definite and the solution is a maximum. The same determinant shows that the two equations have exactly one solution.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>If <span class="math notranslate nohighlight">\(\rho=1\)</span> or <span class="math notranslate nohighlight">\(\rho=-1\)</span> the determinant is zero. The two assets then move exactly together, or exactly opposite, and a mixture of them has no risk at all. We have assumed this away.</p>
+</div>
+</div>
+<p><strong>Interpretation.</strong> Three things follow.</p>
+<ol class="arabic simple">
+<li><p><em>Demand has a simple form.</em> For uncorrelated assets she buys more of an asset when its extra return is higher, and less when it is riskier or when she is more risk averse. She does not choose the one best asset. She holds some of every asset that pays more than <span class="math notranslate nohighlight">\(r\)</span>.</p></li>
+<li><p><em>Similar assets replace each other.</em> Suppose that the two assets become positively correlated. Each one now adds to the risk of the other, and usually she holds less of both.</p></li>
+<li><p><em>An asset can be worth holding with no extra return.</em> Let <span class="math notranslate nohighlight">\(m_2=r\)</span>. The second equation gives <span class="math notranslate nohighlight">\(a_2=-(\sigma_{12}/\sigma_2^2)\,a_1\)</span>. If <span class="math notranslate nohighlight">\(\sigma_{12}&lt;0\)</span> she holds a positive amount, because the second asset does well when the first does badly. Insurance is exactly such an asset. For the farmer, it is worth most in the years when the harvest fails.</p></li>
+</ol>
+</section>
+<section id="time-and-risk-together">
+<span id="sec-cu-timerisk"></span><h2><span class="section-number">3.8.5. </span>Time and risk together<a class="headerlink" href="#time-and-risk-together" title="Link to this heading">#</a></h2>
+<p>We can now solve the problem that <a class="reference internal" href="../ch1/index.html#ch-fm"><span class="std std-ref">Factor markets: saving, investment and the future</span></a> could only describe: how much to save when tomorrow’s income is uncertain. The consumer has <span class="math notranslate nohighlight">\(x_0\)</span> today and a normal income tomorrow with mean <span class="math notranslate nohighlight">\(\bar x_1\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>. She saves <span class="math notranslate nohighlight">\(s\)</span> at the gross rate <span class="math notranslate nohighlight">\(R=1+r\)</span>, and her utility is <span class="math notranslate nohighlight">\(u(c_0)+\delta\,\E[u(c_1)]\)</span> with <span class="math notranslate nohighlight">\(u(c)=-e^{-\theta c}\)</span>.</p>
+<div class="proof proposition admonition" id="prop-cu-timerisk">
+<p class="admonition-title"><span class="caption-number">Proposition 3.13 </span> (Precautionary saving, solved)</p>
+<section class="proposition-content" id="proof-content">
+<p>Optimal saving is</p>
+<div class="math notranslate nohighlight">
+\[
+s^*=\frac{1}{1+R}\Big[x_0-\bar x_1+\frac{\ln(\delta R)}{\theta}+\frac{\theta\sigma^2}{2}\Big].
+\]</div>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-timerisk">Proposition 3.13</a></p>
+<p><strong>Step 1: the Euler equation.</strong> Differentiate <span class="math notranslate nohighlight">\(u(x_0-s)+\delta\,\E[u(\tilde x_1+Rs)]\)</span> with respect to <span class="math notranslate nohighlight">\(s\)</span>. The first-order condition is <span class="math notranslate nohighlight">\(u'(c_0)=\delta R\,\E[u'(c_1)]\)</span>, and the objective is strictly concave.</p>
+<p><strong>Step 2: use the normal distribution.</strong> Here <span class="math notranslate nohighlight">\(u'(c)=\theta e^{-\theta c}\)</span>, and <span class="math notranslate nohighlight">\(c_1\)</span> is normal with mean <span class="math notranslate nohighlight">\(\bar x_1+Rs\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>. Step 3 of the proof of <a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a> gives</p>
+<div class="math notranslate nohighlight">
+\[
+e^{-\theta(x_0-s)}=\delta R\,e^{-\theta(\bar x_1+Rs)+\theta^2\sigma^2/2} .
+\]</div>
+<p><strong>Step 3: take logarithms.</strong> <span class="math notranslate nohighlight">\(-\theta(x_0-s)=\ln(\delta R)-\theta(\bar x_1+Rs)+\frac12\theta^2\sigma^2\)</span>. This is linear in <span class="math notranslate nohighlight">\(s\)</span>, and solving it gives the formula.</p>
+</div>
+<p><strong>Interpretation.</strong> The formula has one term for each reason to save. The first, <span class="math notranslate nohighlight">\(x_0-\bar x_1\)</span>, is the wish to move income from a rich period to a poor one. The second is the reward for waiting, less impatience. The third is new: it is caution, and it rises with the variance of income and with risk aversion. It is <span class="math notranslate nohighlight">\(\theta\sigma^2/2\)</span>, which is exactly the risk premium of tomorrow’s income, divided by <span class="math notranslate nohighlight">\(1+R\)</span>. The consumer sets aside part of what the risk costs her.</p>
+</section>
+<section id="two-villages">
+<span id="sec-cu-villages"></span><h2><span class="section-number">3.8.6. </span>Two villages<a class="headerlink" href="#two-villages" title="Link to this heading">#</a></h2>
+<p>Insurance companies are not the only way to deal with risk. People have long helped their neighbours in bad years, and received help in return. We use the exchange economy of ECON 20501 to see how much can be achieved in this way.</p>
+<p><strong>The setting.</strong> There are two states, <span class="math notranslate nohighlight">\(s=1,2\)</span>, with probabilities <span class="math notranslate nohighlight">\(\pi_1\)</span> and <span class="math notranslate nohighlight">\(\pi_2\)</span>, and people <span class="math notranslate nohighlight">\(i=1,\dots,n\)</span>. Person <span class="math notranslate nohighlight">\(i\)</span> has income <span class="math notranslate nohighlight">\(x_{is}\)</span> in state <span class="math notranslate nohighlight">\(s\)</span>. Before the state is known, they trade promises: a promise costs <span class="math notranslate nohighlight">\(q_s\)</span> and pays one pound in state <span class="math notranslate nohighlight">\(s\)</span> only. So person <span class="math notranslate nohighlight">\(i\)</span> chooses <span class="math notranslate nohighlight">\(c_{i1}\)</span> and <span class="math notranslate nohighlight">\(c_{i2}\)</span> to maximise <span class="math notranslate nohighlight">\(\pi_1u_i(c_{i1})+\pi_2u_i(c_{i2})\)</span> subject to</p>
+<div class="math notranslate nohighlight">
+\[
+q_1c_{i1}+q_2c_{i2}\le q_1x_{i1}+q_2x_{i2}.
+\]</div>
+<p>In equilibrium total consumption equals total income <span class="math notranslate nohighlight">\(X_s\)</span> in each state. Everyone is strictly risk averse, and their utility functions may differ.</p>
+<div class="proof proposition admonition" id="prop-cu-share">
+<p class="admonition-title"><span class="caption-number">Proposition 3.14 </span> (Risk sharing in equilibrium)</p>
+<section class="proposition-content" id="proof-content">
+<ul class="simple">
+<li><p><strong>(a)</strong> If total income is the same in both states, then <span class="math notranslate nohighlight">\(q_1/q_2=\pi_1/\pi_2\)</span>, and every person consumes the same amount in both states: the expected value of their own income.</p></li>
+<li><p><strong>(b)</strong> If total income is lower in state 1, then <span class="math notranslate nohighlight">\(q_1/\pi_1&gt;q_2/\pi_2\)</span>, and every person consumes less in state 1.</p></li>
+</ul>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-cu-share">Proposition 3.14</a>)</p>
+<p>Each person’s first-order conditions tell us in which state they consume more, and the answer depends only on prices. So everyone moves in the same direction. We then compare this with total income.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-share">Proposition 3.14</a></p>
+<p><strong>Step 1: each person’s choice.</strong> The multiplier is <span class="math notranslate nohighlight">\(\lambda_i&gt;0\)</span>, and for each state <span class="math notranslate nohighlight">\(\pi_su_i'(c_{is})=\lambda_iq_s\)</span>. So</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{u_i'(c_{i1})}{u_i'(c_{i2})}=\frac{q_1/\pi_1}{q_2/\pi_2}\qquad\text{for every }i .
+\]</div>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>The right side is the same for everybody. If it is above one, then <span class="math notranslate nohighlight">\(u_i'\)</span> is higher in state 1, and every person consumes less in state 1, however risk averse they are.</p>
+</div>
+<p><strong>Step 2: part (a).</strong> Suppose that <span class="math notranslate nohighlight">\(q_1/\pi_1&gt;q_2/\pi_2\)</span>. By Step 1 everyone consumes less in state 1, so total consumption is lower in state 1. This contradicts <span class="math notranslate nohighlight">\(X_1=X_2\)</span>. The opposite inequality fails in the same way. So the two ratios are equal, and <span class="math notranslate nohighlight">\(c_{i1}=c_{i2}\)</span> for everyone. We may choose <span class="math notranslate nohighlight">\(q_s=\pi_s\)</span>, and then the budget gives <span class="math notranslate nohighlight">\(c_i=\pi_1x_{i1}+\pi_2x_{i2}\)</span>.</p>
+<p><strong>Step 3: part (b).</strong> Now <span class="math notranslate nohighlight">\(X_1&lt;X_2\)</span>. If <span class="math notranslate nohighlight">\(q_1/\pi_1\le q_2/\pi_2\)</span>, everyone would consume at least as much in state 1 as in state 2, and so would the total. This is impossible.</p>
+</div>
+<div class="proof example admonition" id="ex-cu-villages">
+<p class="admonition-title"><span class="caption-number">Example 3.7 </span> (Rain in one village or the other)</p>
+<section class="example-content" id="proof-content">
+<p>Two villages have the same number of farmers. In half of all years the rains fail in the first village, and in the other half they fail in the second. A farmer harvests <span class="math notranslate nohighlight">\(81\)</span> with rain and <span class="math notranslate nohighlight">\(24\)</span> without. Alone, a farmer with <span class="math notranslate nohighlight">\(u=\ln x\)</span> values this as <span class="math notranslate nohighlight">\(\sqrt{81\times24}=44.1\)</span> for sure. Together, the two villages always have the same total. By <a class="reference internal" href="#prop-cu-share">Proposition 3.14</a>(a) every farmer can consume <span class="math notranslate nohighlight">\(\frac12\times81+\frac12\times24=52.5\)</span> in every year, if those with rain support those without.</p>
+</section>
+</div><p><strong>Interpretation.</strong> A risk that strikes different people at different times can be shared until nothing is left of it. A drought that strikes everyone cannot be shared among them, and part (b) says that then all of them suffer. The price of a promise for the bad state is then above its probability, as if insurance were loaded, even though nobody makes a profit. The equilibrium is also efficient. The proof is that of <a class="reference internal" href="../ch1/math.html#prop-fm-fwt">Proposition 1.14</a>, with two states in place of two periods, and the condition in Step 1 is Borch’s rule (<a class="reference internal" href="gen.html#prop-cu-borch">Proposition 3.17</a>).</p>
+<p><strong>The evidence.</strong> <a class="reference external" href="https://doi.org/10.2307/2951659">Townsend (1994)</a> studied three poor villages in southern India, where farming depends on uncertain rain. He found that a household’s consumption moves with the average of its village, and is not much affected by its own income. This is close to the prediction of <a class="reference internal" href="#prop-cu-share">Proposition 3.14</a>, although insurance in these villages is not complete, and in one of them families without land were less well protected. It also explains what a rainfall insurance policy can add. Neighbours can help when one family has a bad year. When the whole district has a drought, help must come from outside.</p>
+</section>
+<section id="what-the-mathematics-adds">
+<h2><span class="section-number">3.8.7. </span>What the mathematics adds<a class="headerlink" href="#what-the-mathematics-adds" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>What it adds to the earlier sections</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kuhn–Tucker</p></td>
+<td><p><a class="reference internal" href="#prop-cu-ktins">Proposition 3.9</a></p></td>
+<td><p>One statement for no cover, partial cover and full cover, and demand in closed form</p></td>
+</tr>
+<tr class="row-odd"><td><p>Implicit differentiation</p></td>
+<td><p><a class="reference internal" href="#prop-cu-wealth">Proposition 3.10</a></p></td>
+<td><p>Richer people may buy less insurance</p></td>
+</tr>
+<tr class="row-even"><td><p>The normal distribution</p></td>
+<td><p><a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a> and <a class="reference internal" href="#prop-cu-timerisk">Proposition 3.13</a></p></td>
+<td><p>An exact price of risk, and a formula for precautionary saving</p></td>
+</tr>
+<tr class="row-odd"><td><p>Linear equations and the Hessian</p></td>
+<td><p><a class="reference internal" href="#prop-cu-port">Proposition 3.12</a></p></td>
+<td><p>How to divide wealth between risky assets</p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange economy</p></td>
+<td><p><a class="reference internal" href="#prop-cu-share">Proposition 3.14</a></p></td>
+<td><p>Which risks people can share, and which they cannot</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cases.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">3.7. </span>The theory meets the data</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gen.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">3.9. </span>Generalisations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#insurance-as-a-choice-between-two-goods">3.8.1. Insurance as a choice between two goods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-richer-people-buy-more-insurance">3.8.2. Do richer people buy more insurance?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normal-risks-and-the-exact-risk-premium">3.8.3. Normal risks and the exact risk premium</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-risky-assets">3.8.4. Several risky assets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-and-risk-together">3.8.5. Time and risk together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-villages">3.8.6. Two villages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-mathematics-adds">3.8.7. What the mathematics adds</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

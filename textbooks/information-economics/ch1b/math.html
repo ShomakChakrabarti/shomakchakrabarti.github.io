@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2.10. The full mathematical treatment &#8212; Information Economics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=f9b83eea" />
+    <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
+    <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "ah": "\\bar a", "al": "\\underline a", "muh": "\\bar\\mu", "mul": "\\underline\\mu", "Dpi": "\\Delta_\\pi", "Dy": "\\Delta_y", "uo": "u_0", "hinv": "h", "PC": "\\text{(PC)}", "IC": "\\text{(IC)}", "FB": "\\text{FB}", "SB": "\\text{SB}", "Var": "\\operatorname{Var}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}", "mh": "\\bar\\mu", "ml": "\\underline\\mu", "Dp": "\\Delta_\\pi"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch1b/math';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/slides.js?v=e6a28245"></script>
+    <script src="../_static/protect.js?v=fdd48d41"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2.11. Generalisations" href="gen.html" />
+    <link rel="prev" title="2.9. The theory and the evidence" href="cases.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Information Economics</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before you start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../before-you-start.html">Before you start: why an AI summary will not teach you this</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary of key terms</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 0 · Economic models</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part-models.html">Introduction to economic models</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch0/index.html">Economic models: what they are and how to judge them</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/what.html">What a model is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/build.html">How the models in this book are built</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/forces.html">Economic forces, and how a model isolates them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/tradeoff.html">Simplicity, realism and competing models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/crit.html">Testing and criticising a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/read.html">How to read the results of a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/approach.html">How to approach a new model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/ex.html">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/sources.html">Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part I · Choice over time</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part0-time.html">Introduction to choice over time</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Factor markets: saving, investment and the future</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model.html">1.2. The two-period model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/saving.html">1.3. The best plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rate.html">1.4. A change in the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/npv.html">1.5. From households to firms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/forces.html">1.6. The forces that shape saving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/unc.html">1.7. What the model assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/math.html">1.8. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/gen.html">1.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/approach.html">1.10. How to approach a new saving problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/errata.html">1.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">2. Firms and investment: net present value and the cost of capital</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="firm.html">2.2. What a firm should maximise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="npv.html">2.3. Present value and the net present value rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capital.html">2.4. How much capital should a firm hold?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="invest.html">2.5. Investment over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="market.html">2.6. Investment, saving and the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="finance.html">2.7. How a firm is financed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unc.html">2.8. What the chapter assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cases.html">2.9. The theory and the evidence</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.10. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gen.html">2.11. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="approach.html">2.12. How to approach a new investment decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">2.13. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errata.html">2.14. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part II · Choice under uncertainty</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part1-uncertainty.html">Introduction to choice under uncertainty</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">3. Choice under uncertainty</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/model.html">3.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eu.html">3.3. Expected utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/risk.html">3.4. Attitudes towards risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ins.html">3.5. The demand for insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/forces.html">3.6. The forces behind risk aversion and insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/cases.html">3.7. The theory meets the data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/math.html">3.8. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/gen.html">3.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/approach.html">3.10. How to approach a new problem with risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">3.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/errata.html">3.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part III · Asymmetric information</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part2-asymmetric.html">Introduction to asymmetric information</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">4. Hidden actions: moral hazard</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/model.html">4.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/fb.html">4.3. The first best: contractible actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/sb.html">4.4. The second best: hidden actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/welfare.html">4.5. Welfare and the cost of hidden action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/forces.html">4.6. The forces that shape the contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/cases.html">4.7. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/math.html">4.8. The Kuhn–Tucker conditions for the contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/gen.html">4.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/approach.html">4.10. How to approach a new contract problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">4.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/errata.html">4.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">5. Hidden information: adverse selection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/model.html">5.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/bench.html">5.3. Benchmarks: symmetric information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/asym.html">5.4. Asymmetric information: the market for lemons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/remedies.html">5.5. Remedies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/welfare.html">5.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/forces.html">5.7. The forces behind adverse selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/both.html">5.8. Hidden information and hidden action together</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/cases.html">5.9. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/math.html">5.10. The full game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/gen.html">5.11. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/approach.html">5.12. How to approach a new market with hidden quality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/ex.html">5.13. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/errata.html">5.14. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">6. Hidden information: signalling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/model.html">6.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/bench.html">6.3. Benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/sep.html">6.4. Separating equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/pool.html">6.5. Pooling equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/welfare.html">6.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/forces.html">6.7. The forces behind signalling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/cases.html">6.8. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/math.html">6.9. The full game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/gen.html">6.10. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/approach.html">6.11. How to approach a new signalling problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">6.12. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/errata.html">6.13. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-1-patience-and-putting-things-off">Tutorial 1: Patience and putting things off</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-2-risk-and-the-fear-of-refusal">Tutorial 2: Risk and the fear of refusal</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-3-paying-for-effort-you-cannot-see">Tutorial 3: Paying for effort you cannot see</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-4-when-quality-is-hidden">Tutorial 4: When quality is hidden</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-5-signals-certificates-and-stigma">Tutorial 5: Signals, certificates and stigma</a></li></ul></details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture slides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../slides-on-canvas.html">Lecture slides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul><li class="toctree-l2"><a class="reference internal" href="../course/slides/em.html">Week 1, part 1: economic models</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/w1.html">Week 1, part 2: saving and the interest rate</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/fi.html">Week 2, part 1: firms and investment</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/cu1.html">Week 2, part 2: lotteries and expected utility</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/cu2.html">Week 3: risk aversion and insurance; one case and an exercise</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha1.html">Week 4: hidden actions, the model and the first best</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha2.html">Week 5: hidden actions, the second best and welfare</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha3.html">Week 6: hidden actions, one case and an exercise</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/as1.html">Week 7: guest talk; adverse selection, the model and the benchmarks</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/as2.html">Week 8: the market for lemons; one case and an activity</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/sg1.html">Week 9: signalling, the model and separating equilibria</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/sg2.html">Week 10: pooling, welfare and credentials; one case and an activity</a></li></ul></details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>The full mathematical treatment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capital-over-many-years">2.10.1. Capital over many years</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-a-firm-cannot-borrow-enough">2.10.2. When a firm cannot borrow enough</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capital-and-labour-together">2.10.3. Capital and labour together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-long-does-adjustment-take">2.10.4. How long does adjustment take?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-projects-are-most-sensitive-to-the-interest-rate">2.10.5. Which projects are most sensitive to the interest rate?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-mathematics-adds">2.10.6. What the mathematics adds</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-full-mathematical-treatment">
+<span id="sec-fi-math"></span><h1><span class="section-number">2.10. </span>The full mathematical treatment<a class="headerlink" href="#the-full-mathematical-treatment" title="Link to this heading">#</a></h1>
+<p>This section solves the firm’s problem with the methods of ECON 10071, and connects it to the theory of production in ECON 20501. We answer five questions.</p>
+<ol class="arabic simple">
+<li><p><em>Is it right to think of a firm as renting its own capital each year?</em> We write the whole problem, over many years, with a Lagrange function.</p></li>
+<li><p><em>What if a firm cannot borrow enough?</em> We use the Kuhn–Tucker conditions.</p></li>
+<li><p><em>What happens to employment when capital becomes more expensive?</em> We use the Hessian matrix.</p></li>
+<li><p><em>How long does it take a firm to adjust?</em> We solve a difference equation.</p></li>
+<li><p><em>Which projects are most sensitive to the interest rate?</em> We differentiate present value.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Course</p></th>
+<th class="head"><p>What you learned there</p></th>
+<th class="head"><p>Where it is used here</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ECON 10071</p></td>
+<td><p>Lagrange functions and the Kuhn–Tucker conditions</p></td>
+<td><p><a class="reference internal" href="#sec-fi-lagr"><span class="std std-ref">Capital over many years</span></a> and <a class="reference internal" href="#sec-fi-ration"><span class="std std-ref">When a firm cannot borrow enough</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>ECON 10071</p></td>
+<td><p>Partial derivatives and the Hessian matrix</p></td>
+<td><p><a class="reference internal" href="#sec-fi-two"><span class="std std-ref">Capital and labour together</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>ECON 10071</p></td>
+<td><p>Geometric series and linear difference equations</p></td>
+<td><p><a class="reference internal" href="#sec-fi-path"><span class="std std-ref">How long does adjustment take?</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>ECON 10071</p></td>
+<td><p>Derivatives and elasticities</p></td>
+<td><p><a class="reference internal" href="#sec-fi-duration"><span class="std std-ref">Which projects are most sensitive to the interest rate?</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>ECON 20501</p></td>
+<td><p>Production with two inputs</p></td>
+<td><p><a class="reference internal" href="#sec-fi-two"><span class="std std-ref">Capital and labour together</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Macroeconomics</p></td>
+<td><p>Investment and the accumulation of capital</p></td>
+<td><p><a class="reference internal" href="#sec-fi-lagr"><span class="std std-ref">Capital over many years</span></a> and <a class="reference internal" href="#sec-fi-path"><span class="std std-ref">How long does adjustment take?</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only the second problem has a constraint that may or may not bind, so only there do we need all the cases of the Kuhn–Tucker method.</p>
+<section id="capital-over-many-years">
+<span id="sec-fi-lagr"></span><h2><span class="section-number">2.10.1. </span>Capital over many years<a class="headerlink" href="#capital-over-many-years" title="Link to this heading">#</a></h2>
+<p>The proof of <a class="reference internal" href="capital.html#thm-fi-kstar">Theorem 2.2</a> treated the firm as if it rented its capital each year. That was convenient, but a firm that owns its machines must plan ahead: what it buys today is still there next year. We now write the full problem, and show that the shortcut is correct.</p>
+<p><strong>The problem.</strong> The firm starts with capital <span class="math notranslate nohighlight">\(K_0\)</span>. In each year <span class="math notranslate nohighlight">\(t=0,\dots,T-1\)</span> it buys <span class="math notranslate nohighlight">\(I_t\)</span> units at price <span class="math notranslate nohighlight">\(p_t\)</span>, or sells if <span class="math notranslate nohighlight">\(I_t&lt;0\)</span>. In year <span class="math notranslate nohighlight">\(T\)</span> it closes, and sells what remains. It chooses investment and capital to maximise</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+V={}&amp;\sum_{t=0}^{T-1}\frac{R(K_t)-p_tI_t}{(1+r)^t}+\frac{R(K_T)+p_T(1-d)K_T}{(1+r)^T}\\
+  \text{subject to}\quad&amp;K_{t+1}-(1-d)K_t-I_t\le0,\qquad t=0,\dots,T-1 .
+\end{align*}
+\end{split}\]</div>
+<div class="proof proposition admonition" id="prop-fi-lagr">
+<p class="admonition-title"><span class="caption-number">Proposition 2.8 </span> (The user cost from the full problem)</p>
+<section class="proposition-content" id="proof-content">
+<p>Under <a class="reference internal" href="capital.html#as-fi-prod">Assumption 2.2</a>, but with prices <span class="math notranslate nohighlight">\(p_0,\dots,p_T\)</span> that may change, the best capital stock in every year <span class="math notranslate nohighlight">\(t=1,\dots,T\)</span> satisfies</p>
+<div class="math notranslate nohighlight">
+\[
+R'(K_t)=(1+r)\,p_{t-1}-(1-d)\,p_t ,
+\]</div>
+<p>when such a positive <span class="math notranslate nohighlight">\(K_t\)</span> exists. With a constant price this is <span class="math notranslate nohighlight">\(R'(K_t)=p\,(r+d)\)</span>, and the value of the firm is</p>
+<div class="math notranslate nohighlight">
+\[
+V=R(K_0)+p(1-d)K_0+\sum_{t=1}^{T}\frac{R(K_t)-p(r+d)K_t}{(1+r)^t}.
+\]</div>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-fi-lagr">Proposition 2.8</a>)</p>
+<p>There is one constraint for each year, and so one multiplier for each year. The multiplier tells us what one more unit of capital is worth to the firm. If the firm can buy and sell freely, this must be the market price. We put that into the condition for <span class="math notranslate nohighlight">\(K_t\)</span>. For the second part we use the constraint to remove <span class="math notranslate nohighlight">\(I_t\)</span>, and collect the terms that contain <span class="math notranslate nohighlight">\(K_t\)</span>.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-lagr">Proposition 2.8</a></p>
+<p><strong>Step 1: the multipliers.</strong> Write the multiplier of the constraint for year <span class="math notranslate nohighlight">\(t\)</span> as <span class="math notranslate nohighlight">\(\mu_t/(1+r)^t\)</span>, so that <span class="math notranslate nohighlight">\(\mu_t\)</span> is measured in pounds of year <span class="math notranslate nohighlight">\(t\)</span>. Stationarity in <span class="math notranslate nohighlight">\(I_t\)</span> requires <span class="math notranslate nohighlight">\(-p_t+\mu_t=0\)</span>, so <span class="math notranslate nohighlight">\(\mu_t=p_t\)</span>. The multipliers are positive and every constraint binds.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>One more unit of capital saves the firm the price of buying it. If it were worth more than this to the firm, the firm would buy more.</p>
+</div>
+<p><strong>Step 2: the condition for capital.</strong> For <span class="math notranslate nohighlight">\(1\le t\le T-1\)</span> the variable <span class="math notranslate nohighlight">\(K_t\)</span> appears in the revenue of year <span class="math notranslate nohighlight">\(t\)</span>, in the constraint for year <span class="math notranslate nohighlight">\(t\)</span> and in the constraint for year <span class="math notranslate nohighlight">\(t-1\)</span>. Stationarity requires</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{R'(K_t)+(1-d)\mu_t}{(1+r)^t}-\frac{\mu_{t-1}}{(1+r)^{t-1}}=0 ,
+\]</div>
+<p>that is, <span class="math notranslate nohighlight">\(R'(K_t)=(1+r)\mu_{t-1}-(1-d)\mu_t\)</span>. Now use <span class="math notranslate nohighlight">\(\mu_t=p_t\)</span>. For <span class="math notranslate nohighlight">\(t=T\)</span> the term <span class="math notranslate nohighlight">\((1-d)p_T\)</span> comes from the final sale, and the condition is the same.</p>
+<p><strong>Step 3: it is a maximum.</strong> The objective is concave, because <span class="math notranslate nohighlight">\(R\)</span> is, and the constraints are linear. So <a class="reference internal" href="../ch3/math.html#thm-ha-kt">Theorem 4.3</a> applies.</p>
+<p><strong>Step 4: the value of the firm.</strong> Let the price be constant, and substitute <span class="math notranslate nohighlight">\(I_t=K_{t+1}-(1-d)K_t\)</span> in <span class="math notranslate nohighlight">\(V\)</span>. For <span class="math notranslate nohighlight">\(1\le t\le T\)</span> the terms with <span class="math notranslate nohighlight">\(K_t\)</span> are</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{R(K_t)+p(1-d)K_t}{(1+r)^t}-\frac{pK_t}{(1+r)^{t-1}}
+  =\frac{R(K_t)-p(r+d)K_t}{(1+r)^t} .
+\]</div>
+<p>The terms with <span class="math notranslate nohighlight">\(K_0\)</span> are <span class="math notranslate nohighlight">\(R(K_0)+p(1-d)K_0\)</span>.</p>
+</div>
+<p><strong>Interpretation.</strong> The second part is what we wanted to know. The value of a firm that owns its capital is what it has now, plus the profits of a firm that rents capital at its user cost. The capital of one year appears in one term only, so the firm can choose each year separately. This is why a one-year argument was enough in <a class="reference internal" href="capital.html#thm-fi-kstar">Theorem 2.2</a>. The first part gives the condition of <a class="reference internal" href="capital.html#prop-fi-usercost">Proposition 2.4</a> again, now without assuming it.</p>
+<p><strong>Capital that cannot be sold.</strong> Many investments have no second-hand market. A delivery firm can sell its vans, but not the software that plans its routes. Then <span class="math notranslate nohighlight">\(I_t\ge0\)</span>, and the firm can reduce its capital only by not replacing what wears out.</p>
+<div class="proof corollary admonition" id="cor-fi-irrev">
+<p class="admonition-title"><span class="caption-number">Corollary 2.1 </span> (Irreversible investment)</p>
+<section class="corollary-content" id="proof-content">
+<p>Let the price be constant and let <span class="math notranslate nohighlight">\(K^*\)</span> be the desired stock of <a class="reference internal" href="capital.html#thm-fi-kstar">Theorem 2.2</a>. If <span class="math notranslate nohighlight">\(I_t\ge0\)</span> in every year, the best capital stock is</p>
+<div class="math notranslate nohighlight">
+\[
+K_t=\max\big\{K^*,\ (1-d)^tK_0\big\} .
+\]</div>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#cor-fi-irrev">Corollary 2.1</a></p>
+<p><strong>Step 1: a lower limit.</strong> With <span class="math notranslate nohighlight">\(I_t\ge0\)</span>, capital falls by at most the fraction <span class="math notranslate nohighlight">\(d\)</span> each year, so <span class="math notranslate nohighlight">\(K_t\ge(1-d)^tK_0\)</span> for every plan.</p>
+<p><strong>Step 2: the best stock in each year.</strong> By <a class="reference internal" href="#prop-fi-lagr">Proposition 2.8</a>, each year adds <span class="math notranslate nohighlight">\(\Pi(K_t)=R(K_t)-p(r+d)K_t\)</span> to value, discounted. This rises up to <span class="math notranslate nohighlight">\(K^*\)</span> and falls after it. So the best <span class="math notranslate nohighlight">\(K_t\)</span> above the lower limit is <span class="math notranslate nohighlight">\(K^*\)</span> if it is allowed, and otherwise the limit itself.</p>
+<p><strong>Step 3: the plan is possible.</strong> We must check that it never needs a sale, that is, <span class="math notranslate nohighlight">\(K_{t+1}\ge(1-d)K_t\)</span>. If <span class="math notranslate nohighlight">\(K_t=(1-d)^tK_0\)</span> this holds by Step 1, and if <span class="math notranslate nohighlight">\(K_t=K^*\)</span> it holds because <span class="math notranslate nohighlight">\(K_{t+1}\ge K^*\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>We solved an easier problem, with weaker constraints, and then showed that its solution is allowed in the harder one. So it is the best there too. This needs no multipliers.</p>
+</div>
+</div>
+<div class="proof example admonition" id="ex-fi-irrev">
+<p class="admonition-title"><span class="caption-number">Example 2.5 </span> (The delivery firm after a rise in the interest rate)</p>
+<section class="example-content" id="proof-content">
+<p>In <a class="reference internal" href="capital.html#ex-fi-vans">Example 2.4</a> the firm holds <span class="math notranslate nohighlight">\(1600\)</span> units, and a rise in the interest rate lowers the desired stock to <span class="math notranslate nohighlight">\(900\)</span>. Suppose that it cannot sell. Its stock falls by <span class="math notranslate nohighlight">\(10\%\)</span> a year: <span class="math notranslate nohighlight">\(1440\)</span>, <span class="math notranslate nohighlight">\(1296\)</span>, <span class="math notranslate nohighlight">\(1166\)</span>, <span class="math notranslate nohighlight">\(1050\)</span>, <span class="math notranslate nohighlight">\(945\)</span>. In the sixth year it would be <span class="math notranslate nohighlight">\(850\)</span>, so the firm buys <span class="math notranslate nohighlight">\(50\)</span> units and stays at <span class="math notranslate nohighlight">\(900\)</span>. For five years it buys nothing at all.</p>
+</section>
+</div><p><strong>Interpretation.</strong> A small change in the interest rate can stop investment for years, in firms that already have more capital than they want. This is one reason why investment changes much more than consumption during a recession.</p>
+</section>
+<section id="when-a-firm-cannot-borrow-enough">
+<span id="sec-fi-ration"></span><h2><span class="section-number">2.10.2. </span>When a firm cannot borrow enough<a class="headerlink" href="#when-a-firm-cannot-borrow-enough" title="Link to this heading">#</a></h2>
+<p>The evidence of <a class="reference internal" href="cases.html#sec-fi-cases"><span class="std std-ref">The theory and the evidence</span></a> suggested that some firms cannot borrow as much as they want. We now ask how such a firm should divide the money that it has.</p>
+<div class="proof assumption admonition" id="as-fi-ration">
+<p class="admonition-title"><span class="caption-number">Assumption 2.4 </span> (Several projects and a limited budget)</p>
+<section class="assumption-content" id="proof-content">
+<p>A firm has <span class="math notranslate nohighlight">\(n\)</span> projects. Investing <span class="math notranslate nohighlight">\(k_i\ge0\)</span> in project <span class="math notranslate nohighlight">\(i\)</span> today returns <span class="math notranslate nohighlight">\(f_i(k_i)\)</span> next year, where <span class="math notranslate nohighlight">\(f_i(0)=0\)</span>, <span class="math notranslate nohighlight">\(f_i'&gt;0\)</span>, <span class="math notranslate nohighlight">\(f_i''&lt;0\)</span>, and <span class="math notranslate nohighlight">\(f_i'(k)\)</span> falls to zero as <span class="math notranslate nohighlight">\(k\)</span> grows. It has <span class="math notranslate nohighlight">\(B\)</span> pounds and cannot borrow. Money that it does not invest earns the rate <span class="math notranslate nohighlight">\(r\)</span>.</p>
+</section>
+</div><p><strong>What the assumption says.</strong> Each project has diminishing returns. The firm is not poor in every sense. Its projects may be excellent, but a lender may not be able to see this. <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> explains why.</p>
+<p><strong>The problem.</strong> The firm maximises the total net present value of its projects:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\max_{k_1,\dots,k_n}\quad&amp;\sum_{i}\Big(\frac{f_i(k_i)}{1+r}-k_i\Big)\\
+  \text{subject to}\quad&amp;\sum_ik_i-B\le0,\qquad-k_i\le0\ \text{ for each }i .
+\end{align*}
+\end{split}\]</div>
+<div class="proof proposition admonition" id="prop-fi-ration">
+<p class="admonition-title"><span class="caption-number">Proposition 2.9 </span> (Investment with a limited budget)</p>
+<section class="proposition-content" id="proof-content">
+<p>There is a number <span class="math notranslate nohighlight">\(\lambda\ge0\)</span> such that the best plan satisfies</p>
+<div class="math notranslate nohighlight">
+\[
+f_i'(k_i)=(1+r)(1+\lambda)\ \text{ if }k_i&gt;0,\qquad f_i'(0)\le(1+r)(1+\lambda)\ \text{ if }k_i=0 .
+\]</div>
+<ul class="simple">
+<li><p><strong>(a)</strong> If the plan with <span class="math notranslate nohighlight">\(\lambda=0\)</span> costs no more than <span class="math notranslate nohighlight">\(B\)</span>, it is the best plan, and the budget does not matter.</p></li>
+<li><p><strong>(b)</strong> If it costs more than <span class="math notranslate nohighlight">\(B\)</span>, then <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span>, the whole budget is used, and no funded project is larger than it would be without the limit.</p></li>
+</ul>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-fi-ration">Proposition 2.9</a>)</p>
+<p>All the projects use the same budget, so one multiplier appears in the condition of every project. We first find each project’s size for a given <span class="math notranslate nohighlight">\(\lambda\)</span>, and then find the <span class="math notranslate nohighlight">\(\lambda\)</span> at which the sizes add up to <span class="math notranslate nohighlight">\(B\)</span>.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-ration">Proposition 2.9</a></p>
+<p><strong>Step 1: the conditions.</strong> Let <span class="math notranslate nohighlight">\(\lambda\)</span> be the multiplier of the budget and <span class="math notranslate nohighlight">\(\nu_i\)</span> that of <span class="math notranslate nohighlight">\(k_i\ge0\)</span>. Stationarity in <span class="math notranslate nohighlight">\(k_i\)</span> requires</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{f_i'(k_i)}{1+r}-1-\lambda+\nu_i=0 .
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(k_i&gt;0\)</span>, then <span class="math notranslate nohighlight">\(\nu_i=0\)</span>, and this is the first condition. If <span class="math notranslate nohighlight">\(k_i=0\)</span>, then <span class="math notranslate nohighlight">\(\nu_i\ge0\)</span> gives the second.</p>
+<p><strong>Step 2: each project’s size.</strong> Write <span class="math notranslate nohighlight">\(\rho=(1+r)(1+\lambda)\)</span>. Since <span class="math notranslate nohighlight">\(f_i'\)</span> is strictly decreasing, each <span class="math notranslate nohighlight">\(\rho\)</span> gives exactly one size <span class="math notranslate nohighlight">\(k_i(\rho)\)</span>. It is continuous, it falls as <span class="math notranslate nohighlight">\(\rho\)</span> rises, and it is zero when <span class="math notranslate nohighlight">\(\rho\ge f_i'(0)\)</span>.</p>
+<p><strong>Step 3: the budget.</strong> Let <span class="math notranslate nohighlight">\(\lambda=0\)</span>. If the sizes add up to at most <span class="math notranslate nohighlight">\(B\)</span>, all the conditions hold, which is case (a). If they add up to more than <span class="math notranslate nohighlight">\(B\)</span>, raise <span class="math notranslate nohighlight">\(\lambda\)</span>. The total falls continuously towards zero, so at some <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> it equals <span class="math notranslate nohighlight">\(B\)</span>. Complementary slackness then holds, which is case (b). Since <span class="math notranslate nohighlight">\(\rho\)</span> is higher than <span class="math notranslate nohighlight">\(1+r\)</span>, no <span class="math notranslate nohighlight">\(k_i\)</span> is larger than before.</p>
+<p><strong>Step 4: it is a maximum.</strong> The objective is concave and the constraints are linear, so <a class="reference internal" href="../ch3/math.html#thm-ha-kt">Theorem 4.3</a> applies.</p>
+</div>
+<div class="proof example admonition" id="ex-fi-ration">
+<p class="admonition-title"><span class="caption-number">Example 2.6 </span> (Two projects)</p>
+<section class="example-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(r=10\%\)</span>, <span class="math notranslate nohighlight">\(f_1(k)=22\sqrt k\)</span> and <span class="math notranslate nohighlight">\(f_2(k)=44\sqrt k\)</span>. Then <span class="math notranslate nohighlight">\(f_1'=11/\sqrt k\)</span> and <span class="math notranslate nohighlight">\(f_2'=22/\sqrt k\)</span>, so <span class="math notranslate nohighlight">\(k_1=(11/\rho)^2\)</span> and <span class="math notranslate nohighlight">\(k_2=(22/\rho)^2\)</span>. Without a limit <span class="math notranslate nohighlight">\(\rho=1.1\)</span>, and the firm invests <span class="math notranslate nohighlight">\(100\)</span> and <span class="math notranslate nohighlight">\(400\)</span>. Suppose that it has only <span class="math notranslate nohighlight">\(320\)</span>. The two sizes add up to <span class="math notranslate nohighlight">\(605/\rho^2\)</span>, which equals <span class="math notranslate nohighlight">\(320\)</span> at <span class="math notranslate nohighlight">\(\rho=1.375\)</span>. So <span class="math notranslate nohighlight">\(k_1=64\)</span> and <span class="math notranslate nohighlight">\(k_2=256\)</span>, and <span class="math notranslate nohighlight">\(\lambda=1.375/1.1-1=0.25\)</span>.</p>
+</section>
+</div><p><strong>Interpretation.</strong> The firm behaves as if the interest rate were <span class="math notranslate nohighlight">\(37.5\%\)</span> and not <span class="math notranslate nohighlight">\(10\%\)</span>. This is the <em>shadow rate</em>, and it is the same for every project. If one project earned more on its last pound than another, the firm could move a pound to it and gain. The multiplier says that one more pound today would raise net present value by 25p. Three conclusions follow.</p>
+<ol class="arabic simple">
+<li><p>A firm like this turns down projects with a positive net present value, and it is right to do so.</p></li>
+<li><p>It responds to cash. A tax saving that arrives today is worth <span class="math notranslate nohighlight">\(1+\lambda\)</span> for each pound, and one that arrives in several years is not. This is what Zwick and Mahon found, especially among small firms.</p></li>
+<li><p>Fisher separation fails (<a class="reference internal" href="../ch1/gen.html#thm-fm-fisher">Theorem 1.3</a>). The value of the firm’s projects depends on how much money its owners happen to have.</p></li>
+</ol>
+</section>
+<section id="capital-and-labour-together">
+<span id="sec-fi-two"></span><h2><span class="section-number">2.10.3. </span>Capital and labour together<a class="headerlink" href="#capital-and-labour-together" title="Link to this heading">#</a></h2>
+<p>So far <span class="math notranslate nohighlight">\(R(K)\)</span> has hidden the firm’s other choices. We now add labour, as in ECON 20501, and ask what happens to employment when capital becomes more expensive.</p>
+<div class="proof assumption admonition" id="as-fi-two">
+<p class="admonition-title"><span class="caption-number">Assumption 2.5 </span> (Two inputs)</p>
+<section class="assumption-content" id="proof-content">
+<p>Revenue is <span class="math notranslate nohighlight">\(F(K,L)\)</span>, with positive first partial derivatives. The second partial derivatives satisfy <span class="math notranslate nohighlight">\(F_{KK}&lt;0\)</span>, <span class="math notranslate nohighlight">\(F_{LL}&lt;0\)</span> and <span class="math notranslate nohighlight">\(D=F_{KK}F_{LL}-F_{KL}^2&gt;0\)</span> everywhere. The user cost is <span class="math notranslate nohighlight">\(c=p(r+d)\)</span> and the wage is <span class="math notranslate nohighlight">\(w\)</span>. The firm takes both as given.</p>
+</section>
+</div><p><strong>What the assumption says.</strong> Each input has diminishing returns, and so do the two together. The three conditions say that the Hessian matrix of <span class="math notranslate nohighlight">\(F\)</span> is negative definite.</p>
+<div class="proof proposition admonition" id="prop-fi-two">
+<p class="admonition-title"><span class="caption-number">Proposition 2.10 </span> (The demand for capital and labour)</p>
+<section class="proposition-content" id="proof-content">
+<p>If the firm uses positive amounts of both inputs, its choice satisfies <span class="math notranslate nohighlight">\(F_K=c\)</span> and <span class="math notranslate nohighlight">\(F_L=w\)</span>. When the user cost rises,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial K^*}{\partial c}=\frac{F_{LL}}{D}&lt;0,\qquad\frac{\partial L^*}{\partial c}=-\frac{F_{KL}}{D} .
+\]</div>
+<p>Capital falls by at least as much as it would if labour were fixed.</p>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-fi-two">Proposition 2.10</a>)</p>
+<p>This is <a class="reference internal" href="../ch0/forces.html#prop-em-cs">Proposition 2</a> with two choices. We differentiate both first-order conditions with respect to <span class="math notranslate nohighlight">\(c\)</span>. This gives two linear equations, and we solve them.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-two">Proposition 2.10</a></p>
+<p><strong>Step 1: the first-order conditions.</strong> The firm maximises <span class="math notranslate nohighlight">\(F(K,L)-cK-wL\)</span>. The Hessian matrix is that of <span class="math notranslate nohighlight">\(F\)</span>, which is negative definite, so the solution of <span class="math notranslate nohighlight">\(F_K=c\)</span> and <span class="math notranslate nohighlight">\(F_L=w\)</span> is the unique maximum.</p>
+<p><strong>Step 2: differentiate both.</strong> When <span class="math notranslate nohighlight">\(c\)</span> changes and <span class="math notranslate nohighlight">\(w\)</span> does not,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+F_{KK}\,\frac{\partial K^*}{\partial c}+F_{KL}\,\frac{\partial L^*}{\partial c}&amp;=1,\\
+  F_{KL}\,\frac{\partial K^*}{\partial c}+F_{LL}\,\frac{\partial L^*}{\partial c}&amp;=0 .
+\end{align*}
+\end{split}\]</div>
+<p><strong>Step 3: solve.</strong> The determinant of this system is <span class="math notranslate nohighlight">\(D&gt;0\)</span>. Cramer’s rule gives the two formulas.</p>
+<p><strong>Step 4: compare with fixed labour.</strong> If <span class="math notranslate nohighlight">\(L\)</span> cannot change, the first equation alone gives <span class="math notranslate nohighlight">\(\partial K/\partial c=1/F_{KK}\)</span>. Since <span class="math notranslate nohighlight">\(F_{KK}F_{LL}\ge D\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\left|\frac{F_{LL}}{D}\right|\ \ge\ \frac1{|F_{KK}|} .
+\]</div>
+</div>
+<p><strong>Interpretation.</strong> The sign of the effect on employment is the sign of <span class="math notranslate nohighlight">\(-F_{KL}\)</span>. If more capital makes workers more productive, then <span class="math notranslate nohighlight">\(F_{KL}&gt;0\)</span>, and a higher user cost reduces employment as well. Vans and drivers are an example. If machines do the work that people did, then <span class="math notranslate nohighlight">\(F_{KL}\)</span> may be negative, and employment rises when capital becomes more expensive. So economic theory does not tell us whether cheap capital is good for workers. It tells us what to measure. The last part of the proposition says that a firm responds more when it has time to adjust everything.</p>
+<div class="proof example admonition" id="ex-fi-two">
+<p class="admonition-title"><span class="caption-number">Example 2.7 </span> (Cobb–Douglas)</p>
+<section class="example-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(F=AK^{1/4}L^{1/2}\)</span>. The first-order conditions give <span class="math notranslate nohighlight">\(cK=\frac14F\)</span> and <span class="math notranslate nohighlight">\(wL=\frac12F\)</span>: each input receives a fixed share of revenue. Solving the two equations, <span class="math notranslate nohighlight">\(K^*\)</span> is proportional to <span class="math notranslate nohighlight">\(c^{-2}\)</span> and <span class="math notranslate nohighlight">\(L^*\)</span> to <span class="math notranslate nohighlight">\(c^{-1}\)</span>. A user cost that is <span class="math notranslate nohighlight">\(10\%\)</span> higher lowers capital by about <span class="math notranslate nohighlight">\(17\%\)</span> and employment by about <span class="math notranslate nohighlight">\(9\%\)</span>.</p>
+</section>
+</div></section>
+<section id="how-long-does-adjustment-take">
+<span id="sec-fi-path"></span><h2><span class="section-number">2.10.4. </span>How long does adjustment take?<a class="headerlink" href="#how-long-does-adjustment-take" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="invest.html#prop-fi-q">Proposition 2.5</a> gave the investment of one year. We now follow the firm through time.</p>
+<div class="proof proposition admonition" id="prop-fi-path">
+<p class="admonition-title"><span class="caption-number">Proposition 2.11 </span> (The path of capital)</p>
+<section class="proposition-content" id="proof-content">
+<p>Suppose that every unit of capital earns <span class="math notranslate nohighlight">\(m\)</span> a year for ever, so that <span class="math notranslate nohighlight">\(q=m/\big(p(r+d)\big)\)</span> does not change, and let <span class="math notranslate nohighlight">\(q&gt;1\)</span> and <span class="math notranslate nohighlight">\(0&lt;d&lt;1\)</span>. Then investment is <span class="math notranslate nohighlight">\(I=p(q-1)/\phi\)</span> in every year, and</p>
+<div class="math notranslate nohighlight">
+\[
+K_t=\bar K+(1-d)^t\,(K_0-\bar K),\qquad\bar K=\frac Id .
+\]</div>
+<p>Capital moves towards <span class="math notranslate nohighlight">\(\bar K\)</span>, and the distance falls by the fraction <span class="math notranslate nohighlight">\(d\)</span> each year.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-path">Proposition 2.11</a></p>
+<p><strong>Step 1: the difference equation.</strong> By <a class="reference internal" href="invest.html#prop-fi-q">Proposition 2.5</a>, <span class="math notranslate nohighlight">\(I\)</span> is the same in every year, so <span class="math notranslate nohighlight">\(K_{t+1}=(1-d)K_t+I\)</span>. This is a linear first-order difference equation with constant coefficients.</p>
+<p><strong>Step 2: the steady state.</strong> The stock stays the same when <span class="math notranslate nohighlight">\(\bar K=(1-d)\bar K+I\)</span>, that is, <span class="math notranslate nohighlight">\(\bar K=I/d\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Why this step?</p>
+<p>At <span class="math notranslate nohighlight">\(\bar K\)</span> the firm buys exactly what wears out.</p>
+</div>
+<p><strong>Step 3: the distance.</strong> Subtract the equation for <span class="math notranslate nohighlight">\(\bar K\)</span> from the equation for <span class="math notranslate nohighlight">\(K_{t+1}\)</span>. This gives <span class="math notranslate nohighlight">\(K_{t+1}-\bar K=(1-d)(K_t-\bar K)\)</span>. Repeating it <span class="math notranslate nohighlight">\(t\)</span> times gives the formula. Since <span class="math notranslate nohighlight">\(0&lt;1-d&lt;1\)</span>, the distance goes to zero.</p>
+</div>
+<div class="proof example admonition" id="ex-fi-path">
+<p class="admonition-title"><span class="caption-number">Example 2.8 </span> (A slow adjustment)</p>
+<section class="example-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(p=1\)</span>, <span class="math notranslate nohighlight">\(d=0.1\)</span>, <span class="math notranslate nohighlight">\(m=0.18\)</span> and <span class="math notranslate nohighlight">\(\phi=0.002\)</span>. At <span class="math notranslate nohighlight">\(r=5\%\)</span>, <span class="math notranslate nohighlight">\(q=0.18/0.15=1.2\)</span>, so <span class="math notranslate nohighlight">\(I=100\)</span> and <span class="math notranslate nohighlight">\(\bar K=1000\)</span>. Let the interest rate rise to <span class="math notranslate nohighlight">\(6\%\)</span>. Then <span class="math notranslate nohighlight">\(q=0.18/0.16=1.125\)</span>, so <span class="math notranslate nohighlight">\(I=62.5\)</span> and <span class="math notranslate nohighlight">\(\bar K=625\)</span>. Investment falls by more than a third at once. The stock of capital falls slowly: half of the distance is covered after <span class="math notranslate nohighlight">\(\ln0.5/\ln0.9\approx6.6\)</span> years.</p>
+</section>
+</div><p><strong>Interpretation.</strong> Investment is a flow and capital is a stock. A change in the interest rate moves the flow immediately, but the stock only over many years. So the full effect of a change in interest rates on what an economy can produce is seen long after the change itself. In your macroeconomics course the same equation describes the growth of a whole economy.</p>
+</section>
+<section id="which-projects-are-most-sensitive-to-the-interest-rate">
+<span id="sec-fi-duration"></span><h2><span class="section-number">2.10.5. </span>Which projects are most sensitive to the interest rate?<a class="headerlink" href="#which-projects-are-most-sensitive-to-the-interest-rate" title="Link to this heading">#</a></h2>
+<div class="proof proposition admonition" id="prop-fi-duration">
+<p class="admonition-title"><span class="caption-number">Proposition 2.12 </span> (Sensitivity to the interest rate)</p>
+<section class="proposition-content" id="proof-content">
+<p>Let a project pay <span class="math notranslate nohighlight">\(\pi_t\ge0\)</span> in years <span class="math notranslate nohighlight">\(t=1,\dots,T\)</span>, not all zero, and let <span class="math notranslate nohighlight">\(P(r)=\sum_t\pi_t/(1+r)^t\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+-\frac{dP}{dr}\cdot\frac{1+r}{P}=\sum_{t=1}^{T}t\,\omega_t,\qquad\omega_t=\frac{\pi_t/(1+r)^t}{P}.
+\]</div>
+<p>The right side is the average time until the money arrives, where each year counts according to its share of present value. It is called the <em>duration</em> of the project.</p>
+</section>
+</div><div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-duration">Proposition 2.12</a></p>
+<p>Differentiate each term: <span class="math notranslate nohighlight">\(\dfrac{d}{dr}\,\pi_t(1+r)^{-t}=-t\,\pi_t(1+r)^{-t-1}\)</span>. Add over <span class="math notranslate nohighlight">\(t\)</span>, and multiply by <span class="math notranslate nohighlight">\(-(1+r)/P\)</span>. The shares <span class="math notranslate nohighlight">\(\omega_t\)</span> are non-negative and add up to one, so the result is an average of <span class="math notranslate nohighlight">\(t\)</span>.</p>
+</div>
+<p><strong>Interpretation.</strong> The left side is an elasticity: the percentage fall in present value when <span class="math notranslate nohighlight">\(1+r\)</span> rises by one per cent. For a single payment in one year it is <span class="math notranslate nohighlight">\(1\)</span>, and in thirty years it is <span class="math notranslate nohighlight">\(30\)</span>. For a perpetuity, <span class="math notranslate nohighlight">\(P=C/r\)</span>, and the duration is <span class="math notranslate nohighlight">\((1+r)/r\)</span>, which is <span class="math notranslate nohighlight">\(21\)</span> years at <span class="math notranslate nohighlight">\(r=5\%\)</span>. So a rise in interest rates does most harm to projects whose income is far away, such as bridges and railways. This is also why the prices of long-term government bonds move so much when interest rates change.</p>
+</section>
+<section id="what-the-mathematics-adds">
+<h2><span class="section-number">2.10.6. </span>What the mathematics adds<a class="headerlink" href="#what-the-mathematics-adds" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>What it adds to the earlier sections</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lagrange function</p></td>
+<td><p><a class="reference internal" href="#prop-fi-lagr">Proposition 2.8</a></p></td>
+<td><p>Why a firm that owns its capital can plan as if it rented it</p></td>
+</tr>
+<tr class="row-odd"><td><p>A relaxed problem</p></td>
+<td><p><a class="reference internal" href="#cor-fi-irrev">Corollary 2.1</a></p></td>
+<td><p>Why investment can stop for years</p></td>
+</tr>
+<tr class="row-even"><td><p>Kuhn–Tucker</p></td>
+<td><p><a class="reference internal" href="#prop-fi-ration">Proposition 2.9</a></p></td>
+<td><p>How to divide a limited budget, and why cash matters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hessian matrix</p></td>
+<td><p><a class="reference internal" href="#prop-fi-two">Proposition 2.10</a></p></td>
+<td><p>What the cost of capital does to employment</p></td>
+</tr>
+<tr class="row-even"><td><p>Difference equation</p></td>
+<td><p><a class="reference internal" href="#prop-fi-path">Proposition 2.11</a></p></td>
+<td><p>How long adjustment takes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Elasticity</p></td>
+<td><p><a class="reference internal" href="#prop-fi-duration">Proposition 2.12</a></p></td>
+<td><p>Which projects suffer most when rates rise</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch1b"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cases.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">2.9. </span>The theory and the evidence</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gen.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">2.11. </span>Generalisations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capital-over-many-years">2.10.1. Capital over many years</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-a-firm-cannot-borrow-enough">2.10.2. When a firm cannot borrow enough</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capital-and-labour-together">2.10.3. Capital and labour together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-long-does-adjustment-take">2.10.4. How long does adjustment take?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-projects-are-most-sensitive-to-the-interest-rate">2.10.5. Which projects are most sensitive to the interest rate?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-mathematics-adds">2.10.6. What the mathematics adds</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5.8. Hidden information and hidden action together &#8212; Information Economics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=f9b83eea" />
+    <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
+    <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"E": "\\mathbb{E}", "R": "\\mathbb{R}", "ah": "\\bar a", "al": "\\underline a", "muh": "\\bar\\mu", "mul": "\\underline\\mu", "Dpi": "\\Delta_\\pi", "Dy": "\\Delta_y", "uo": "u_0", "hinv": "h", "PC": "\\text{(PC)}", "IC": "\\text{(IC)}", "FB": "\\text{FB}", "SB": "\\text{SB}", "Var": "\\operatorname{Var}", "argmax": "\\operatorname*{arg\\,max}", "argmin": "\\operatorname*{arg\\,min}", "coloneqq": "\\mathrel{\\vcenter{:}}=", "eqqcolon": "=\\mathrel{\\vcenter{:}}", "mh": "\\bar\\mu", "ml": "\\underline\\mu", "Dp": "\\Delta_\\pi"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/../mathjax/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch4/both';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/labs-embed.js?v=ba1653ce"></script>
+    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/slides.js?v=e6a28245"></script>
+    <script src="../_static/protect.js?v=fdd48d41"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5.9. Comparing the model with evidence" href="cases.html" />
+    <link rel="prev" title="5.7. The forces behind adverse selection" href="forces.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Information Economics</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before you start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../before-you-start.html">Before you start: why an AI summary will not teach you this</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary of key terms</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 0 · Economic models</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part-models.html">Introduction to economic models</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch0/index.html">Economic models: what they are and how to judge them</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/what.html">What a model is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/build.html">How the models in this book are built</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/forces.html">Economic forces, and how a model isolates them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/tradeoff.html">Simplicity, realism and competing models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/crit.html">Testing and criticising a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/read.html">How to read the results of a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/approach.html">How to approach a new model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/ex.html">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch0/sources.html">Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part I · Choice over time</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part0-time.html">Introduction to choice over time</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Factor markets: saving, investment and the future</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model.html">1.2. The two-period model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/saving.html">1.3. The best plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/rate.html">1.4. A change in the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/npv.html">1.5. From households to firms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/forces.html">1.6. The forces that shape saving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/unc.html">1.7. What the model assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/math.html">1.8. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/gen.html">1.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/approach.html">1.10. How to approach a new saving problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/ex.html">1.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/errata.html">1.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1b/index.html">2. Firms and investment: net present value and the cost of capital</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/intro.html">2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/firm.html">2.2. What a firm should maximise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/npv.html">2.3. Present value and the net present value rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/capital.html">2.4. How much capital should a firm hold?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/invest.html">2.5. Investment over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/market.html">2.6. Investment, saving and the interest rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/finance.html">2.7. How a firm is financed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/unc.html">2.8. What the chapter assumes about the future</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/cases.html">2.9. The theory and the evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/math.html">2.10. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/gen.html">2.11. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/approach.html">2.12. How to approach a new investment decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/ex.html">2.13. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1b/errata.html">2.14. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part II · Choice under uncertainty</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part1-uncertainty.html">Introduction to choice under uncertainty</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">3. Choice under uncertainty</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/intro.html">3.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/model.html">3.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/eu.html">3.3. Expected utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/risk.html">3.4. Attitudes towards risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ins.html">3.5. The demand for insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/forces.html">3.6. The forces behind risk aversion and insurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/cases.html">3.7. The theory meets the data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/math.html">3.8. The full mathematical treatment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/gen.html">3.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/approach.html">3.10. How to approach a new problem with risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ex.html">3.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/errata.html">3.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part III · Asymmetric information</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../parts/part2-asymmetric.html">Introduction to asymmetric information</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">4. Hidden actions: moral hazard</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/intro.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/model.html">4.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/fb.html">4.3. The first best: contractible actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/sb.html">4.4. The second best: hidden actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/welfare.html">4.5. Welfare and the cost of hidden action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/forces.html">4.6. The forces that shape the contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/cases.html">4.7. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/math.html">4.8. The Kuhn–Tucker conditions for the contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/gen.html">4.9. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/approach.html">4.10. How to approach a new contract problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/ex.html">4.11. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch3/errata.html">4.12. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">5. Hidden information: adverse selection</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">5.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bench.html">5.3. Benchmarks: symmetric information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="asym.html">5.4. Asymmetric information: the market for lemons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remedies.html">5.5. Remedies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="welfare.html">5.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forces.html">5.7. The forces behind adverse selection</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.8. Hidden information and hidden action together</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cases.html">5.9. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math.html">5.10. The full game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gen.html">5.11. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="approach.html">5.12. How to approach a new market with hidden quality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ex.html">5.13. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errata.html">5.14. Sources and further reading</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">6. Hidden information: signalling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/intro.html">6.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/model.html">6.2. The model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/bench.html">6.3. Benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/sep.html">6.4. Separating equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/pool.html">6.5. Pooling equilibria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/welfare.html">6.6. Welfare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/forces.html">6.7. The forces behind signalling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/cases.html">6.8. Comparing the model with evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/math.html">6.9. The full game</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/gen.html">6.10. Generalisations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/approach.html">6.11. How to approach a new signalling problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/ex.html">6.12. Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/errata.html">6.13. Sources and further reading</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-1-patience-and-putting-things-off">Tutorial 1: Patience and putting things off</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-2-risk-and-the-fear-of-refusal">Tutorial 2: Risk and the fear of refusal</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-3-paying-for-effort-you-cannot-see">Tutorial 3: Paying for effort you cannot see</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-4-when-quality-is-hidden">Tutorial 4: When quality is hidden</a></li><li class="toctree-l2"><a class="reference internal" href="../course/tutorials.html#tutorial-5-signals-certificates-and-stigma">Tutorial 5: Signals, certificates and stigma</a></li></ul></details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture slides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../slides-on-canvas.html">Lecture slides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul><li class="toctree-l2"><a class="reference internal" href="../course/slides/em.html">Week 1, part 1: economic models</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/w1.html">Week 1, part 2: saving and the interest rate</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/fi.html">Week 2, part 1: firms and investment</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/cu1.html">Week 2, part 2: lotteries and expected utility</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/cu2.html">Week 3: risk aversion and insurance; one case and an exercise</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha1.html">Week 4: hidden actions, the model and the first best</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha2.html">Week 5: hidden actions, the second best and welfare</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/ha3.html">Week 6: hidden actions, one case and an exercise</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/as1.html">Week 7: guest talk; adverse selection, the model and the benchmarks</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/as2.html">Week 8: the market for lemons; one case and an activity</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/sg1.html">Week 9: signalling, the model and separating equilibria</a></li><li class="toctree-l2"><a class="reference internal" href="../course/slides/sg2.html">Week 10: pooling, welfare and credentials; one case and an activity</a></li></ul></details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Hidden information and hidden action together</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-simple-comparison-is-not-enough">5.8.1. Why a simple comparison is not enough</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-studies-find">5.8.2. What the studies find</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-moral-hazard-changes-the-market">5.8.3. How moral hazard changes the market</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-each-theory-leads-us-to-expect">5.8.4. What each theory leads us to expect</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="hidden-information-and-hidden-action-together">
+<span id="sec-ad-both"></span><h1><span class="section-number">5.8. </span>Hidden information and hidden action together<a class="headerlink" href="#hidden-information-and-hidden-action-together" title="Link to this heading">#</a></h1>
+<p>In this section we turn to private health insurance, which is the example in the lecture. Here hidden information and hidden action are both likely, and there are good data on both. In the model, a high <span class="math notranslate nohighlight">\(\theta\)</span> now means that a person expects to use <em>little</em> care.</p>
+<p>Insured people use more care than people who are not insured. We can now give two reasons for this. The first is <em>adverse selection</em>: people who expect to use more care are more likely to buy insurance. The second is <em>moral hazard</em>, the subject of <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a>: when care is paid for, or is quicker to obtain, people use more of it. The first difference exists before the insurance is bought, and the second arises after it. Both can be present in the same market, and a policy that helps with one may do nothing for the other. So we need to know how to tell them apart.</p>
+<section id="why-a-simple-comparison-is-not-enough">
+<h2><span class="section-number">5.8.1. </span>Why a simple comparison is not enough<a class="headerlink" href="#why-a-simple-comparison-is-not-enough" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(n_i\)</span> be the care that person <span class="math notranslate nohighlight">\(i\)</span> would use without insurance, and suppose that insurance adds the same amount <span class="math notranslate nohighlight">\(m\ge0\)</span> to everybody’s use. Then person <span class="math notranslate nohighlight">\(i\)</span> uses <span class="math notranslate nohighlight">\(n_i+m\)</span> if insured and <span class="math notranslate nohighlight">\(n_i\)</span> if not. Adverse selection concerns who has a high <span class="math notranslate nohighlight">\(n_i\)</span>, and moral hazard is <span class="math notranslate nohighlight">\(m\)</span>.</p>
+<div class="proof proposition admonition" id="prop-ad-decomp">
+<p class="admonition-title"><span class="caption-number">Proposition 5.9 </span> (Two comparisons)</p>
+<section class="proposition-content" id="proof-content">
+<ul>
+<li><p><strong>(a)</strong> Compare people who bought insurance with people who have none. The difference in average use is</p>
+<div class="math notranslate nohighlight">
+\[
+  \underbrace{m}_{\text{moral hazard}}
+            +\underbrace{\E[n_i\mid\text{bought}]-\E[n_i\mid\text{none}]}_{\text{adverse selection}} .
+  \]</div>
+</li>
+<li><p><strong>(b)</strong> Compare people who bought insurance with people who were given the same insurance. The difference is <span class="math notranslate nohighlight">\(\E[n_i\mid\text{bought}]-\E[n_i\mid\text{given}]\)</span>, and <span class="math notranslate nohighlight">\(m\)</span> does not appear in it.</p></li>
+<li><p><strong>(c)</strong> Suppose that insurance is given out by chance. Then the difference between those who receive it and those who do not is <span class="math notranslate nohighlight">\(m\)</span>, and selection does not appear in it.</p></li>
+</ul>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-ad-decomp">Proposition 5.9</a>)</p>
+<p>Write the average use of each group as the average of <span class="math notranslate nohighlight">\(n_i\)</span>, plus <span class="math notranslate nohighlight">\(m\)</span> if the group is insured. Then subtract. Each comparison is designed so that one of the two terms is the same in both groups and cancels.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ad-decomp">Proposition 5.9</a></p>
+<p>(a) Those who bought insurance use <span class="math notranslate nohighlight">\(\E[n_i\mid\text{bought}]+m\)</span> on average, and those without it use <span class="math notranslate nohighlight">\(\E[n_i\mid\text{none}]\)</span>. Subtract. (b) Both groups are insured, so <span class="math notranslate nohighlight">\(m\)</span> is added to both averages and cancels. (c) If insurance is given out by chance, whether a person receives it is unrelated to <span class="math notranslate nohighlight">\(n_i\)</span>. So the average of <span class="math notranslate nohighlight">\(n_i\)</span> is the same in both groups, and it cancels.</p>
+</div>
+<p><strong>Interpretation.</strong> Part (a) says that the fact we started from cannot tell us which explanation is right, because it adds the two together. Parts (b) and (c) each hold one thing fixed. In (b) we keep the insurance the same and change who holds it. In (c) we keep the people the same and change the insurance. This idea is due to a large literature that began with <a class="reference external" href="https://doi.org/10.1086/262111">Chiappori and Salanié (2000)</a>, and <a class="reference external" href="https://doi.org/10.1257/jep.25.1.115">Einav and Finkelstein (2011)</a> explain it with diagrams.</p>
+</section>
+<section id="what-the-studies-find">
+<h2><span class="section-number">5.8.2. </span>What the studies find<a class="headerlink" href="#what-the-studies-find" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Whom to compare</p></th>
+<th class="head"><p>What a difference shows</p></th>
+<th class="head"><p>What the study finds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The same insurance, chosen by some and given to others</p></td>
+<td><p>Adverse selection (part (b))</p></td>
+<td><p>UK: those who bought it were 2.9 points more likely to have been in hospital than those given it by an employer (<a class="reference external" href="https://doi.org/10.1111/j.1468-0297.2012.02520.x">Olivella and Vera-Hernández 2013</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Similar people, some insured by chance</p></td>
+<td><p>Moral hazard (part (c))</p></td>
+<td><p>Oregon, US: a lottery offered public insurance, and those who gained it were 2.1 points (30%) more likely to be admitted to hospital (<a class="reference external" href="https://doi.org/10.1093/qje/qjs020">Finkelstein et al. 2012</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p>People in different plans, with each part estimated</p></td>
+<td><p>Both</p></td>
+<td><p>One US firm: people in the most generous plan spent $3,969 a year more than those in the least generous one, of which $2,117 was moral hazard and $1,852 was adverse selection (<a class="reference external" href="https://doi.org/10.1016/j.jeconom.2020.07.030">Powell and Goldman 2021</a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The UK study adds one more comparison. People who had bought insurance were 2.4 points more likely to have been in hospital than people with the NHS alone. So people who had been given insurance went to hospital about as often as people with none. For hospital stays in the UK, insurance itself seems to change little, and selection explains the difference. In Oregon the people in the lottery had no insurance before, and gaining it changed what they did. The two problems can therefore have very different sizes in different places.</p>
+<p>A caution is needed. More care is not always wasted care. In Oregon, those who gained insurance also reported better health. Economists call the extra use <em>moral hazard</em> whether or not it is good for the patient. It is a loss only to the extent that the care is worth less than it costs.</p>
+</section>
+<section id="how-moral-hazard-changes-the-market">
+<h2><span class="section-number">5.8.3. </span>How moral hazard changes the market<a class="headerlink" href="#how-moral-hazard-changes-the-market" title="Link to this heading">#</a></h2>
+<p>We add hidden action to the model of this chapter in the simplest way. Suppose that an insured person uses extra care which costs the insurer <span class="math notranslate nohighlight">\(m\)</span> and which is worth only <span class="math notranslate nohighlight">\(\beta m\)</span> to the person, where <span class="math notranslate nohighlight">\(0\le\beta&lt;1\)</span>. Then</p>
+<ul class="simple">
+<li><p>covering person <span class="math notranslate nohighlight">\(\theta\)</span> costs <span class="math notranslate nohighlight">\(A-k\theta+m\)</span>;</p></li>
+<li><p>being insured is worth <span class="math notranslate nohighlight">\(A-\theta+\beta m\)</span> to person <span class="math notranslate nohighlight">\(\theta\)</span>.</p></li>
+</ul>
+<p>The waste per insured person is <span class="math notranslate nohighlight">\((1-\beta)m\)</span>.</p>
+<div class="proof proposition admonition" id="prop-ad-mh">
+<p class="admonition-title"><span class="caption-number">Proposition 5.10 </span> (Moral hazard makes unravelling more likely)</p>
+<section class="proposition-content" id="proof-content">
+<p>Suppose that quality is private and <span class="math notranslate nohighlight">\((1-\beta)m&gt;0\)</span>.</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> If <span class="math notranslate nohighlight">\(k&lt;2+2(1-\beta)m\)</span>, nobody is insured.</p></li>
+<li><p><strong>(b)</strong> If <span class="math notranslate nohighlight">\(k\ge2+2(1-\beta)m\)</span>, everybody is insured.</p></li>
+<li><p><strong>(c)</strong> If everybody must be insured, there is no adverse selection, and total surplus is <span class="math notranslate nohighlight">\((k-1)/2-(1-\beta)m\)</span> per person.</p></li>
+</ul>
+</section>
+</div><div class="dropdown tip admonition">
+<p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-ad-mh">Proposition 5.10</a>)</p>
+<p>We follow the proof of <a class="reference internal" href="asym.html#thm-ad-akerlof">Theorem 5.1</a>. It is convenient to describe a premium by the person who is just willing to pay it, because the average cost of those who buy depends only on who that person is.</p>
+</div>
+<div class="dropdown proof-box admonition">
+<p class="admonition-title">Proof of <a class="reference internal" href="#prop-ad-mh">Proposition 5.10</a></p>
+<p><strong>Step 1: who buys.</strong> At premium <span class="math notranslate nohighlight">\(P\)</span>, person <span class="math notranslate nohighlight">\(\theta\)</span> buys if and only if <span class="math notranslate nohighlight">\(\theta\le c\)</span>, where <span class="math notranslate nohighlight">\(c=A+\beta m-P\)</span>.</p>
+<p><strong>Step 2: what those who buy cost.</strong> If <span class="math notranslate nohighlight">\(0&lt;c\le1\)</span>, the average quality of those who buy is <span class="math notranslate nohighlight">\(c/2\)</span>, and their average cost is <span class="math notranslate nohighlight">\(A-kc/2+m\)</span>. The insurer does not lose money if <span class="math notranslate nohighlight">\(P\ge A-kc/2+m\)</span>. Substituting <span class="math notranslate nohighlight">\(P=A+\beta m-c\)</span> and cancelling <span class="math notranslate nohighlight">\(A\)</span>, this becomes</p>
+<div class="math notranslate nohighlight">
+\[
+\Big(\frac k2-1\Big)c\;\ge\;(1-\beta)m .
+\]</div>
+<p><strong>Step 3: when it is possible.</strong> The right side is positive. If <span class="math notranslate nohighlight">\(k\le2\)</span> the left side is not positive, so no <span class="math notranslate nohighlight">\(c&gt;0\)</span> works. If <span class="math notranslate nohighlight">\(k&gt;2\)</span> the left side is largest at <span class="math notranslate nohighlight">\(c=1\)</span>, so some <span class="math notranslate nohighlight">\(c\)</span> in <span class="math notranslate nohighlight">\((0,1]\)</span> works if and only if <span class="math notranslate nohighlight">\(k/2-1\ge(1-\beta)m\)</span>. If the premium is so low that <span class="math notranslate nohighlight">\(c&gt;1\)</span>, everyone buys and the cost no longer changes, so the insurer would only receive less than at <span class="math notranslate nohighlight">\(c=1\)</span>. This proves (a).</p>
+<p><strong>Step 4: full cover.</strong> If the condition holds, a premium at which everyone buys is acceptable to insurers. Competition lowers the premium to the average cost of everybody. A lower premium would make a loss, so everybody is insured. This proves (b).</p>
+<p><strong>Step 5: a mandate.</strong> If everybody is insured, the average gain is <span class="math notranslate nohighlight">\(\E[(A-\theta+\beta m)-(A-k\theta+m)]=(k-1)/2-(1-\beta)m\)</span>. This proves (c).</p>
+</div>
+<p><strong>Why we prove it in this way.</strong> Moral hazard changes both what insurance costs and what it is worth, so it seems to complicate every step. Writing the problem in terms of <span class="math notranslate nohighlight">\(c\)</span> shows that only the difference, <span class="math notranslate nohighlight">\((1-\beta)m\)</span>, matters. It acts like a tax of that size on each contract.</p>
+<p><strong>Interpretation.</strong> Without moral hazard, trade survives when <span class="math notranslate nohighlight">\(k\ge2\)</span>. The condition is now stricter. Extra use raises the premium for everyone, and the people who leave first are again those who expect to use little care. So the two problems add to each other. Part (c) explains the limits of a mandate. It stops people from leaving, and this removes adverse selection, but insured people still use the extra care. A mandate is worth having only if the average gain from insurance is larger than the waste.</p>
+</section>
+<section id="what-each-theory-leads-us-to-expect">
+<h2><span class="section-number">5.8.4. </span>What each theory leads us to expect<a class="headerlink" href="#what-each-theory-leads-us-to-expect" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Adverse selection</p></th>
+<th class="head"><p>Moral hazard</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The premium rises because</p></td>
+<td><p>People who expect to use little care leave</p></td>
+<td><p>Insured people use more care</p></td>
+</tr>
+<tr class="row-odd"><td><p>The loss to society</p></td>
+<td><p>Some people who would gain from insurance have none</p></td>
+<td><p>Some care is used that is worth less than it costs</p></td>
+</tr>
+<tr class="row-even"><td><p>In our models</p></td>
+<td><p>Too little trade, and perhaps none (<a class="reference internal" href="asym.html#thm-ad-akerlof">Theorem 5.1</a>)</p></td>
+<td><p>Partial insurance, and too little effort (<a class="reference internal" href="../ch3/sb.html#thm-ha-sb">Theorem 4.2</a> and <a class="reference internal" href="../ch3/welfare.html#prop-ha-under">Proposition 4.2</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>What helps</p></td>
+<td><p>Covering everyone</p></td>
+<td><p>The patient pays a part of the cost, or a doctor decides who needs treatment</p></td>
+</tr>
+<tr class="row-even"><td><p>Does covering everyone help?</p></td>
+<td><p>Yes, because nobody can leave</p></td>
+<td><p>No, because insured people still use more care</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A remedy for one problem can make the other worse. If patients pay the first £250 of any treatment, they think more carefully before they use care, but people who expect to need a lot of care look for another insurer. If everyone must have full insurance, nobody leaves the market, but nobody has a reason to use less care either. The NHS covers everyone, so there is no adverse selection. Extra use may remain, and waiting lists and referrals by GPs limit it.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch4"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="forces.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">5.7. </span>The forces behind adverse selection</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cases.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">5.9. </span>Comparing the model with evidence</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-simple-comparison-is-not-enough">5.8.1. Why a simple comparison is not enough</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-studies-find">5.8.2. What the studies find</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-moral-hazard-changes-the-market">5.8.3. How moral hazard changes the market</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-each-theory-leads-us-to-expect">5.8.4. What each theory leads us to expect</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Shomak Chakrabarti, University of Manchester
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
