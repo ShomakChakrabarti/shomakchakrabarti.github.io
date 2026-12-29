@@ -419,8 +419,8 @@ main.wrap .chart .pt{fill:var(--accent)}
 .fold-cap small{font-size:13px;color:var(--on-bg-muted);font-variant-numeric:tabular-nums}
 .fold-cap em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--on-bg-muted)}
 @media (max-width:560px){ .folders{grid-template-columns:1fr 1fr;gap:30px 14px} .fold-cap b{font-size:18px} }
-.fold-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.fold-nav .seg{max-width:100%;overflow-x:auto}
+.fold-nav{min-width:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fold-nav .seg{min-width:0;max-width:100%;overflow-x:auto}
 .pfeed{display:grid;gap:clamp(40px,7vw,72px);margin-top:8px}
 .pitem{display:grid;gap:14px}
 .pframe{display:block;width:min(100%, calc(80vh * var(--ar,1.5)));aspect-ratio:var(--ar,1.5);margin-inline:auto;padding:0;border-radius:2px;overflow:hidden;
@@ -624,12 +624,17 @@ const SITE = {
     copyright:"© Shomak Chakrabarti. All rights reserved. These photographs may not be downloaded, copied or reused without written permission."
   },
 
-  /* PHOTO FOLDERS. The Photos page shows one folder per topic, in this order.
-       name:   the folder's name. Each photo goes in the folder whose name matches its `album`
+  /* PHOTO FOLDERS. Folders can hold subfolders, to any depth. Write the path with a slash:
+       "Wales"   "Wales/Eryri"   "Wales/Eryri/Winter"
+     A photo's `album` is the path of the folder it goes in, and that alone creates the folder and any
+     folders above it. This list is only for setting the order and the optional extras:
+       name:   the folder's path, spelled as in `album`
        blurb:  optional, one line shown under the name
-       cover:  optional, an image file for the front of the folder (otherwise the folder's first photo is used)
-     To add a topic, copy a line, change the name, and use that same name as `album` on its photos. */
+       cover:  optional, an image file for the front of the folder (otherwise its first photo is used)
+     Folders not listed here appear after the listed ones. */
   folders:[
+    { name:"Wales",     blurb:"" },
+    { name:"Wales/Eryri and Betws-y-Coed", blurb:"" },
     { name:"Cities",    blurb:"" },
     { name:"Campus",    blurb:"" },
     { name:"Football",  blurb:"" },
@@ -637,7 +642,7 @@ const SITE = {
   ],
 
   /* PHOTOGRAPHS. For each photo:
-       album:   the folder it belongs in, spelled exactly as in `folders` above
+       album:   the folder it belongs in, e.g. "Wales" or, for a subfolder, "Wales/Eryri"
        src:     the image file, e.g. "images/photos/cities/01.jpg" (upload web-sized copies, about 1600 px on the long edge)
        story:   optional, a few sentences shown beside the photo
        forSale: false to show the photo without print options
@@ -646,6 +651,12 @@ const SITE = {
                 or one link for all sizes: buy:"https://your-shop.com/this-photo"
      Until a photo has a src, a coloured placeholder shows instead. */
   photos:[
+    { title:"River gorge in autumn", album:"Wales/Eryri and Betws-y-Coed", place:"Wales", cam:"45mm · f/25 · 2.5s", src:"images/photos/Wales/Eryri and Betws-y-Coed/01.jpg" },
+    { title:"Station under mist", album:"Wales/Eryri and Betws-y-Coed", place:"Wales", cam:"36mm · f/7.1 · 1/50", src:"images/photos/Wales/Eryri and Betws-y-Coed/02.jpg" },
+    { title:"Through the station arch", album:"Wales/Eryri and Betws-y-Coed", place:"Wales", cam:"20mm · f/7.1 · 1/20", src:"images/photos/Wales/Eryri and Betws-y-Coed/03.jpg" },
+    { title:"Waterfall in autumn", album:"Wales/Eryri and Betws-y-Coed", place:"Wales", cam:"28mm · f/22 · 1/2", src:"images/photos/Wales/Eryri and Betws-y-Coed/04.jpg" },
+    { title:"Light across the valley", album:"Wales/Eryri and Betws-y-Coed", place:"Wales", cam:"16mm · f/4.5 · 1/640", src:"images/photos/Wales/Eryri and Betws-y-Coed/05.jpg" },
+    { title:"Lake below the mountains", album:"Wales/Eryri and Betws-y-Coed", place:"Wales", cam:"20mm · f/4.5 · 1/640", src:"images/photos/Wales/Eryri and Betws-y-Coed/06.jpg" },
     { title:"Morning on the river", album:"Cities", place:"City", cam:"35mm · f/2 · 1/500", story:"Placeholder story: where you were, what drew you to the scene, and the light that morning.", tone:["#d8b07a","#a6534b","#34344f"] },
     { title:"Library stacks", album:"Campus", place:"University library", cam:"35mm · f/1.4 · 1/60", tone:["#3c4a3e","#a99a72","#1e2420"] },
     { title:"Matchday, Old Trafford", album:"Football", place:"Manchester", cam:"50mm · f/4 · 1/250", tone:["#8f1f19","#e6d2b2","#1f1f2a"] },
@@ -667,7 +678,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;"
 const ext = h => (h && h!=="#") ? ` href="${esc(h)}" target="_blank" rel="noopener"` : ` href="#" data-placeholder="1"`;
 const isLinkish = h => !h || h==="#" || /^(https?:|mailto:|\/|\.|#)/i.test(h) || /\.[a-z0-9]{2,5}([?#].*)?$/i.test(h);
 const linkOrNote = (l,h) => isLinkish(h) ? `<a${ext(h)}>${esc(l)} ↗</a>` : `<span class="soon">${esc(l)} · ${esc(h)}</span>`;
-const tone = p => p.src ? `url("${esc(p.src)}") center/cover` : `radial-gradient(circle at 70% 30%, ${p.tone[1]} 0 16%, transparent 42%), linear-gradient(160deg, ${p.tone[0]}, ${p.tone[2]})`;
+const cssUrl = u => "url('"+String(u).replace(/["'()\\\s<>]/g,c=>"%"+c.charCodeAt(0).toString(16).padStart(2,"0"))+"')";
+const tone = p => p.src ? `${cssUrl(p.src)} center/cover` : `radial-gradient(circle at 70% 30%, ${p.tone[1]} 0 16%, transparent 42%), linear-gradient(160deg, ${p.tone[0]}, ${p.tone[2]})`;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const NAV_DEFAULT = {home:"Home",about:"About",research:"Research",teaching:"Teaching",textbooks:"Textbooks",writing:"Other Writing",united:"Football Stories",photos:"Photos"};
@@ -841,15 +853,17 @@ const P = {
   },
 
   photos(){
-    const sh=SITE.shop||{}, fs=folders(), f=fs.find(x=>x.slug===folder);
+    const sh=SITE.shop||{}, fs=folders(), f=fs.find(x=>x.slug===folder), kids=fs.filter(x=>x.parent===(f||null));
     const bar=sh.note?`<div class="shopbar"><span><b>Prints available.</b> ${esc(sh.note)}</span><a href="#prints" data-scroll="prints">About the prints ↓</a></div>`:"";
+    const cards=kids.length?`<section class="folders" aria-label="${f?"Subfolders":"Photo folders"}">${kids.map(folderCard).join("")}</section>`:"";
+    const sibs=f?fs.filter(x=>x.parent===f.parent):[];
     const body = f
-      ? head(L("photos")+" / "+f.name, f.name) + (f.blurb?`<p style="color:var(--on-bg-muted);max-width:68ch">${esc(f.blurb)}</p>`:"") + `${bar}
-      <div class="fold-nav"><button class="btn" data-folder="">← All folders</button>
-        <div class="seg" role="group" aria-label="Folder">${fs.map(x=>`<button data-folder="${esc(x.slug)}" aria-pressed="${x===f}">${esc(x.name)}</button>`).join("")}</div></div>
-      <section class="pfeed" id="gallery">${gallery(f)}</section>`
+      ? head([L("photos"),...trail(f).map(x=>x.name)].join(" / "), f.name) + (f.blurb?`<p style="color:var(--on-bg-muted);max-width:68ch">${esc(f.blurb)}</p>`:"") + `${bar}
+      <div class="fold-nav"><button class="btn" data-folder="${f.parent?esc(f.parent.slug):""}">← ${f.parent?esc(f.parent.name):"All folders"}</button>
+        ${sibs.length>1?`<div class="seg" role="group" aria-label="Folder">${sibs.map(x=>`<button data-folder="${esc(x.slug)}" aria-pressed="${x===f}">${esc(x.name)}</button>`).join("")}</div>`:""}</div>
+      ${cards}${f.items.length||!kids.length?`<section class="pfeed" id="gallery">${gallery(f)}</section>`:""}`
       : head(L("photos"), "Photographs & prints") + `${bar}
-      <section class="folders" aria-label="Photo folders">${fs.map(folderCard).join("")}</section>`;
+      ${cards}`;
     return body + `
       ${(sh.sizes||[]).length?`<section class="tile card prints" id="prints">
         <div class="lab"><span>Prints</span></div>
@@ -871,16 +885,26 @@ function matchList(comp){
 function money(v){ const c=(SITE.shop&&SITE.shop.currency)||"£"; return c+Number(v).toLocaleString(undefined,{maximumFractionDigits:2}); }
 function forSale(p){ return p.forSale!==false && ((SITE.shop&&SITE.shop.sizes)||[]).length>0; }
 function fromPrice(){ const z=((SITE.shop&&SITE.shop.sizes)||[]).map(z=>+z.price).filter(v=>!isNaN(v)); return z.length?Math.min(...z):null; }
-/* folders: those listed in SITE.folders first, then any other album name used on a photo */
+/* folders: a tree built from paths such as "Wales/Eryri". Those listed in SITE.folders come first,
+   then any others used as an `album`. Missing parent folders are filled in. */
 const slugOf = n => String(n).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"") || "folder";
+let foldCache=null;
 function folders(){
-  const out=(SITE.folders||[]).map(f=>({...f,name:String(f.name).trim(),slug:slugOf(f.name),items:[]}));
-  SITE.photos.forEach((p,i)=>{ const n=String(p.album||"Other").trim(), sl=slugOf(n); let f=out.find(x=>x.slug===sl); if(!f){ f={name:n,slug:sl,items:[]}; out.push(f); } f.items.push(i); });
-  return out;
+  if(foldCache) return foldCache;
+  const out=[];
+  const at=path=>{ let par=null; const parts=String(path||"").split("/").map(x=>x.trim()).filter(Boolean);
+    for(const name of parts.length?parts:["Other"]){ const slug=(par?par.slug+"/":"")+slugOf(name); let f=out.find(x=>x.slug===slug); if(!f){ f={name,slug,parent:par,items:[]}; out.push(f); } par=f; }
+    return par; };
+  (SITE.folders||[]).forEach(x=>{ const f=at(x.name); f.blurb=x.blurb; f.cover=x.cover; });
+  SITE.photos.forEach((p,i)=>at(p.album).items.push(i));
+  return foldCache=out;
 }
+const trail = f => f ? [...trail(f.parent),f] : [];
+/* every photo in a folder, subfolders included */
+const allIn = f => [...f.items, ...folders().filter(x=>x.parent===f).flatMap(allIn)];
 const folderOf = i => folders().find(f=>f.items.includes(i));
 function folderCard(f){
-  const first=SITE.photos[f.items[0]], bg=f.cover?tone({src:f.cover}):first?tone(first):"rgba(0,0,0,.35)", n=f.items.length;
+  const all=allIn(f), first=SITE.photos[all[0]], bg=f.cover?tone({src:f.cover}):first?tone(first):"rgba(0,0,0,.35)", n=all.length;
   return `<button class="folder" data-folder="${esc(f.slug)}"><span class="fold-img protect" data-wm=""><span class="pimg" style="background:${esc(bg)}"></span></span>
     <span class="fold-cap"><b>${esc(f.name)}</b><small aria-label="${n} ${n===1?"photo":"photos"}">${n}</small>${f.blurb?`<em>${esc(f.blurb)}</em>`:""}</span></button>`;
 }
@@ -889,7 +913,7 @@ function gallery(f){
   if(!f.items.length) return `<p style="color:var(--on-bg-muted)">Photographs coming soon.</p>`;
   return f.items.map(i=>({p:SITE.photos[i],i})).map(({p,i})=>`<article class="pitem" ${p.src?`data-src="${esc(p.src)}"`:""}>
     <button class="pframe protect" data-photo="${i}" data-wm="${wm}" aria-label="View ${esc(p.title)}"><div class="pimg" style="background:${tone(p)}"></div></button>
-    <div class="pcap"><div><h3>${esc(p.title)}</h3><span>${esc(p.place)} · ${esc(p.album)}</span></div>
+    <div class="pcap"><div><h3>${esc(p.title)}</h3><span>${[p.place,f.name].filter((v,k,a)=>v&&a.indexOf(v)===k).map(esc).join(" · ")}</span></div>
       <button class="btn" data-photo="${i}">${forSale(p)&&fp!==null?`Prints from ${money(fp)}`:"View"}</button></div>
   </article>`).join("");
 }
@@ -1022,7 +1046,7 @@ function openPhoto(i){
   box.setAttribute("aria-label",p.title);
   box.innerHTML=`<div class="pd-media protect ${p.src?"":"ph"}" data-wm="${esc(sh.watermark||"")}"><div class="pd-img" role="img" aria-label="${esc(p.title)}" style="background:${tone(p)}"></div></div>
     <aside class="pd-panel">
-      <div class="pd-top"><span class="pd-kick">${esc(p.album)} · ${at+1} of ${set.length}</span><button class="pd-x" data-nav="x" aria-label="Close">✕</button></div>
+      <div class="pd-top"><span class="pd-kick">${esc(folderOf(lb).name)} · ${at+1} of ${set.length}</span><button class="pd-x" data-nav="x" aria-label="Close">✕</button></div>
       <h3>${esc(p.title)}</h3>
       <p class="pd-meta">${[p.place,p.cam].filter(Boolean).map(esc).join(" · ")}</p>
       ${p.story?`<p class="pd-story">${esc(p.story)}</p>`:""}
@@ -1052,7 +1076,7 @@ function index(){
   SITE.textbooks.forEach(b=>out.push({t:b.title,s:"Textbook",go:"textbooks"}));
   SITE.substack.posts.forEach(p=>out.push({t:p.title,s:L("writing"),go:"writing"}));
   SITE.united.posts.forEach(p=>out.push({t:p.title,s:L("united"),go:"united"}));
-  folders().forEach(f=>out.push({t:f.name,s:"Photo folder",go:"photos/"+f.slug}));
+  folders().forEach(f=>out.push({t:trail(f).map(x=>x.name).join(" / "),s:"Photo folder",go:"photos/"+f.slug}));
   SITE.photos.forEach((p,i)=>out.push({t:p.title,s:"Photo",photo:i}));
   out.push({t:"Copy email address",s:"Action",act:"email"},{t:"Switch light / dark",s:"Action",act:"theme"});
   WIDTHS.forEach(w=>out.push({t:"Page width: "+w.l,s:"Action",width:w.k}));
