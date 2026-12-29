@@ -616,6 +616,7 @@ const SITE = {
       { name:"Framed A3", detail:"Black oak frame, ready to hang",        price:160 }
     ],
     checkout:"",
+    email:"shomak.c@gmail.com",  /* where print enquiries go; leave "" to use your main email */
     about:[
       "Every print is made to order on archival paper and checked by hand before it is posted.",
       "UK delivery usually takes 7–10 working days. For overseas orders, other sizes or licensing, please get in touch."
@@ -1001,7 +1002,7 @@ document.addEventListener("click",e=>{
   const ph=e.target.closest("a[data-placeholder]"); if(ph){ e.preventDefault(); toast("Placeholder link. Add the real address in SITE."); return; }
   const sc=e.target.closest("[data-scroll]"); if(sc){ e.preventDefault(); document.getElementById(sc.dataset.scroll)?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); return; }
-  const cp=e.target.closest("[data-copy]"); if(cp){ copy(SITE.email,"Email address copied"); return; }
+  const cp=e.target.closest("[data-copy]"); if(cp){ copy(cp.dataset.copy==="prints"?printEmail():SITE.email,"Email address copied"); return; }
   const k=e.target.closest("[data-kind]"); if(k){ resKind=k.dataset.kind; $$("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",b===k)); drawResearch(); return; }
   const a=e.target.closest("[data-abs]"); if(a){ const box=$("#abs"+a.dataset.abs); box.hidden=!box.hidden; a.setAttribute("aria-expanded",!box.hidden); a.textContent=box.hidden?"Abstract":"Hide abstract"; return; }
   const c=e.target.closest("[data-cite]"); if(c){ const r=SITE.research[c.dataset.cite]; copy(`${r.authors} (${r.year}). ${r.title}. ${r.venue}.`,"Citation copied"); return; }
@@ -1015,6 +1016,7 @@ document.addEventListener("keydown",e=>{
 
 /* ---------- photo detail & print purchase ---------- */
 let lb=null, lbSize=0;
+const printEmail = () => (SITE.shop&&SITE.shop.email)||SITE.email;
 function buyLink(p,k){
   const z=((SITE.shop&&SITE.shop.sizes)||[])[k];
   if(p.buy && typeof p.buy==="object" && z && p.buy[z.name]) return p.buy[z.name];
@@ -1026,8 +1028,8 @@ function buyBlock(p){
   if(h && h!=="#") return `<a class="btn pd-cta" href="${esc(h)}" target="_blank" rel="noopener">Buy ${esc(z.name)} · ${money(z.price)}</a><p class="pd-note">Checkout opens in a new tab.</p>`;
   const subj=encodeURIComponent(`Print enquiry: ${p.title} (${z.name})`);
   return `<button class="btn pd-cta" data-enquire>Enquire to buy · ${money(z.price)}</button>
-    <div class="pd-enq" hidden><span>Email me with the photo title and size, and I'll reply with payment and delivery details.</span><code>${esc(SITE.email)}</code>
-      <div class="row"><button data-copy="email">Copy address</button><a href="mailto:${esc(SITE.email)}?subject=${subj}">Open email</a></div></div>`;
+    <div class="pd-enq" hidden><span>Email me with the photo title and size, and I'll reply with payment and delivery details.</span><code>${esc(printEmail())}</code>
+      <div class="row"><button data-copy="prints">Copy address</button><a href="mailto:${esc(printEmail())}?subject=${subj}">Open email</a></div></div>`;
 }
 function openPhoto(i){
   const n=SITE.photos.length; if(!n) return; lb=(i+n)%n; const set=folderOf(lb).items, at=set.indexOf(lb), p=SITE.photos[lb], sh=SITE.shop||{}, sizes=sh.sizes||[];
