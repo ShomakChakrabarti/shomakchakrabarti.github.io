@@ -397,6 +397,87 @@ main.wrap .chart .pt{fill:var(--accent)}
 .wpanel button[aria-checked="true"]{background:rgba(102,0,153,.7);box-shadow:inset 0 -2px 0 var(--gold)}
 @media (max-width:760px){#widthBtn{display:none}}
 @media (prefers-reduced-motion: reduce){.wrap{transition:none}}
+
+/* ---------- photographs & print shop ---------- */
+.protect{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative}
+.protect::after{content:attr(data-wm);position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px 14px;
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.6);text-shadow:0 1px 3px rgba(0,0,0,.6);background:transparent}
+@media print{ .protect,.backdrop-photo,.pdetail{visibility:hidden!important} }
+.shopbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r);
+  background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.shopbar b{font-weight:600}
+.shopbar a{font-size:13px;font-weight:500;color:var(--accent);text-decoration:none}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:44px 22px;margin:18px 0 34px}
+.folder{display:grid;gap:16px;text-align:left;padding:0;color:var(--on-bg);align-content:start}
+.fold-img{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#120c1c}
+.fold-img .pimg{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.folder:hover .pimg{transform:scale(1.035)}
+.folder:focus-visible{outline:1px solid var(--gold);outline-offset:8px}
+.fold-cap{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);transition:border-color .4s ease}
+.folder:hover .fold-cap{border-color:var(--gold)}
+.fold-cap b{font-family:var(--f-display);font-size:21px;font-weight:400;line-height:1.15}
+.fold-cap small{font-size:13px;color:var(--on-bg-muted);font-variant-numeric:tabular-nums}
+.fold-cap em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--on-bg-muted)}
+@media (max-width:560px){ .folders{grid-template-columns:1fr 1fr;gap:30px 14px} .fold-cap b{font-size:18px} }
+.fold-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fold-nav .seg{max-width:100%;overflow-x:auto}
+.pfeed{display:grid;gap:clamp(40px,7vw,72px);margin-top:8px}
+.pitem{display:grid;gap:14px}
+.pframe{display:block;width:min(100%, calc(80vh * var(--ar,1.5)));aspect-ratio:var(--ar,1.5);margin-inline:auto;padding:0;border-radius:2px;overflow:hidden;
+  box-shadow:0 26px 60px -30px rgba(0,0,0,.85);cursor:zoom-in;background:#120c1c}
+.pimg{position:absolute;inset:0;background-size:cover!important;background-position:center!important;transition:transform .7s ease}
+.pframe:hover .pimg{transform:scale(1.015)}
+.pcap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:flex-end;width:min(100%, calc(80vh * var(--ar,1.5)));margin-inline:auto}
+.pcap h3{font-family:var(--f-display);font-size:clamp(22px,2.6vw,28px);font-weight:500;line-height:1.1;color:var(--on-bg)}
+.pcap span{display:block;margin-top:4px;font-family:var(--f-mono);font-size:11.5px;color:var(--on-bg-muted)}
+.prints{display:grid;gap:14px;padding:24px 26px}
+.prints h3{font-family:var(--f-display);font-size:28px;font-weight:500}
+.prints p{max-width:68ch;font-size:15px}
+.ptable{width:100%;border-collapse:collapse;font-size:14px}
+.ptable td{padding:9px 0;border-bottom:1px solid var(--rule)}
+.ptable td:last-child{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.ptable small{display:block;color:var(--muted);font-size:12.5px}
+.legal{font-size:12.5px;color:var(--muted)}
+.acts .soon{color:var(--muted);font-weight:400}
+
+.pdetail{--ink:#f3effa; --muted:rgba(243,239,250,.68); --rule:rgba(255,255,255,.16);
+  position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) 390px;color:var(--ink);
+  background:rgba(10,6,18,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pd-media{display:grid;place-items:center;min-height:0;padding:max(28px, env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 28px max(16px, env(safe-area-inset-left,0px))}
+.pd-media .pd-img{width:100%;height:100%;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+.pd-media.ph .pd-img{width:min(100%,1000px);height:auto;aspect-ratio:3/2;background-size:cover!important}
+.pd-panel{overflow:auto;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--rule);background:rgba(255,255,255,.04);
+  padding:max(24px, env(safe-area-inset-top,0px)) max(24px, env(safe-area-inset-right,0px)) max(24px, env(safe-area-inset-bottom,0px)) 24px}
+.pd-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pd-kick{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pd-x{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:var(--ink);border:1px solid var(--rule)}
+.pd-x:hover{background:rgba(255,255,255,.1)}
+.pd-panel h3{font-family:var(--f-display);font-size:32px;font-weight:500;line-height:1.05}
+.pd-meta{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.pd-story{font-size:15px;line-height:1.6}
+.pd-sizes{display:grid;gap:8px}
+.pd-sizes button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:11px 14px;border-radius:8px;border:1px solid var(--rule);color:var(--ink)}
+.pd-sizes button:hover{background:rgba(255,255,255,.06)}
+.pd-sizes button[aria-checked="true"]{border-color:var(--gold);background:rgba(102,0,153,.45)}
+.pd-sizes b{display:block;font-weight:600;font-size:14.5px}
+.pd-sizes small{display:block;font-size:12.5px;color:var(--muted)}
+.pd-sizes .pr{font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pd-cta{justify-content:center;width:100%;padding:12px 16px;font-size:14.5px;background:#660099;border-color:#660099;color:#fff}
+.pd-cta:hover{background:#7a22b8;border-color:var(--gold)}
+.pd-note{font-size:12.5px;color:var(--muted)}
+.pd-enq{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;font-size:14px}
+.pd-enq code{font-family:var(--f-mono);font-size:13px;user-select:all;word-break:break-all}
+.pd-enq .row a,.pd-enq .row button{font-size:13px;font-weight:500;color:#dcbcff;text-decoration:none}
+.pd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+.pd-nav button{font-size:13.5px;color:var(--ink);padding:6px 2px}
+.pd-nav button:hover{color:var(--gold)}
+.pdetail .legal{color:var(--muted)}
+@media (max-width:860px){
+  .pdetail{grid-template-columns:1fr;grid-template-rows:auto auto;overflow:auto}
+  .pd-media{height:58vh;padding:max(16px, env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) 12px max(16px, env(safe-area-inset-left,0px))}
+  .pd-panel{overflow:visible;border-left:0;border-top:1px solid var(--rule);padding-left:max(16px, env(safe-area-inset-left,0px))}
+}
+@media (prefers-reduced-motion: reduce){ .pimg,.fold-img .pimg,.fold-cap{transition:none} .folder:hover .pimg{transform:none} }
 </style>
 </head>
 <body>
@@ -521,9 +602,51 @@ const SITE = {
     ]
   },
 
-  /* Replace `tone` with `src` (an image URL or data URI) once you have photos. */
+  /* PRINT SHOP. Sizes and prices offered for every photo (sample prices: change them to yours).
+     checkout: your shop's link, used for any photo without its own `buy` links
+     (for example a PhotoDeck, SmugMug, Etsy or Shopify page). Leave it "" and the
+     Buy button becomes "Enquire to buy", which shows your email address. */
+  shop:{
+    currency:"£",
+    note:"Fine-art prints from £45 · mount included · free UK delivery",
+    sizes:[
+      { name:"A4 print",  detail:"21 × 30 cm · archival paper, mounted", price:45 },
+      { name:"A3 print",  detail:"30 × 42 cm · archival paper, mounted", price:75 },
+      { name:"A2 print",  detail:"42 × 59 cm · archival paper",          price:120 },
+      { name:"Framed A3", detail:"Black oak frame, ready to hang",        price:160 }
+    ],
+    checkout:"",
+    about:[
+      "Every print is made to order on archival paper and checked by hand before it is posted.",
+      "UK delivery usually takes 7–10 working days. For overseas orders, other sizes or licensing, please get in touch."
+    ],
+    watermark:"© Shomak Chakrabarti",
+    copyright:"© Shomak Chakrabarti. All rights reserved. These photographs may not be downloaded, copied or reused without written permission."
+  },
+
+  /* PHOTO FOLDERS. The Photos page shows one folder per topic, in this order.
+       name:   the folder's name. Each photo goes in the folder whose name matches its `album`
+       blurb:  optional, one line shown under the name
+       cover:  optional, an image file for the front of the folder (otherwise the folder's first photo is used)
+     To add a topic, copy a line, change the name, and use that same name as `album` on its photos. */
+  folders:[
+    { name:"Cities",    blurb:"" },
+    { name:"Campus",    blurb:"" },
+    { name:"Football",  blurb:"" },
+    { name:"Landscape", blurb:"" }
+  ],
+
+  /* PHOTOGRAPHS. For each photo:
+       album:   the folder it belongs in, spelled exactly as in `folders` above
+       src:     the image file, e.g. "images/photos/cities/01.jpg" (upload web-sized copies, about 1600 px on the long edge)
+       story:   optional, a few sentences shown beside the photo
+       forSale: false to show the photo without print options
+       buy:     optional, this photo's own checkout links, one per size name, e.g.
+                buy:{ "A4 print":"https://buy.stripe.com/...", "A3 print":"https://buy.stripe.com/..." }
+                or one link for all sizes: buy:"https://your-shop.com/this-photo"
+     Until a photo has a src, a coloured placeholder shows instead. */
   photos:[
-    { title:"Morning on the river", album:"Cities", place:"City", cam:"35mm · f/2 · 1/500", tone:["#d8b07a","#a6534b","#34344f"] },
+    { title:"Morning on the river", album:"Cities", place:"City", cam:"35mm · f/2 · 1/500", story:"Placeholder story: where you were, what drew you to the scene, and the light that morning.", tone:["#d8b07a","#a6534b","#34344f"] },
     { title:"Library stacks", album:"Campus", place:"University library", cam:"35mm · f/1.4 · 1/60", tone:["#3c4a3e","#a99a72","#1e2420"] },
     { title:"Matchday, Old Trafford", album:"Football", place:"Manchester", cam:"50mm · f/4 · 1/250", tone:["#8f1f19","#e6d2b2","#1f1f2a"] },
     { title:"Fog over the hills", album:"Landscape", place:"Countryside", cam:"50mm · f/5.6 · 1/125", tone:["#c4cdd1","#8394a0","#48565f"] },
@@ -542,6 +665,8 @@ const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ext = h => (h && h!=="#") ? ` href="${esc(h)}" target="_blank" rel="noopener"` : ` href="#" data-placeholder="1"`;
+const isLinkish = h => !h || h==="#" || /^(https?:|mailto:|\/|\.|#)/i.test(h) || /\.[a-z0-9]{2,5}([?#].*)?$/i.test(h);
+const linkOrNote = (l,h) => isLinkish(h) ? `<a${ext(h)}>${esc(l)} ↗</a>` : `<span class="soon">${esc(l)} · ${esc(h)}</span>`;
 const tone = p => p.src ? `url("${esc(p.src)}") center/cover` : `radial-gradient(circle at 70% 30%, ${p.tone[1]} 0 16%, transparent 42%), linear-gradient(160deg, ${p.tone[0]}, ${p.tone[2]})`;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -698,7 +823,7 @@ const P = {
         <form class="subscribe" id="subForm" style="margin-top:auto"><input id="subEmail" type="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Subscribe</button></form></div>
       <div class="tile card s2"><div class="lab"><span>Archive</span></div><div class="num" style="font-size:40px;line-height:1;margin-top:auto">${s.posts.length}</div><span class="muted" style="font-size:13px">recent posts shown</span><a class="btn" style="align-self:start"${ext(s.url)}>Open Substack ↗</a></div>
     </section>
-    <div class="list">${s.posts.map(p=>`<a class="post"${ext(p.href)}><span class="d">${esc(p.date)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p></div><span class="chip">${p.mins} min</span></a>`).join("")}</div>`;
+    <div class="list">${s.posts.map(p=>`<a class="post"${ext(p.href)}><span class="d">${esc(p.date)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p></div>${p.mins?`<span class="chip">${p.mins} min</span>`:"<span></span>"}</a>`).join("")}</div>`;
   },
 
   united(){
@@ -716,10 +841,23 @@ const P = {
   },
 
   photos(){
-    const albums=["All",...new Set(SITE.photos.map(p=>p.album))];
-    return head(L("photos"), "Selected photographs") + `
-      <div class="seg" role="group" aria-label="Album" style="justify-self:start">${albums.map(a=>`<button data-album="${esc(a)}" aria-pressed="${a===album}">${esc(a)}</button>`).join("")}</div>
-      <section class="gallery" id="gallery">${gallery()}</section>`;
+    const sh=SITE.shop||{}, fs=folders(), f=fs.find(x=>x.slug===folder);
+    const bar=sh.note?`<div class="shopbar"><span><b>Prints available.</b> ${esc(sh.note)}</span><a href="#prints" data-scroll="prints">About the prints ↓</a></div>`:"";
+    const body = f
+      ? head(L("photos")+" / "+f.name, f.name) + (f.blurb?`<p style="color:var(--on-bg-muted);max-width:68ch">${esc(f.blurb)}</p>`:"") + `${bar}
+      <div class="fold-nav"><button class="btn" data-folder="">← All folders</button>
+        <div class="seg" role="group" aria-label="Folder">${fs.map(x=>`<button data-folder="${esc(x.slug)}" aria-pressed="${x===f}">${esc(x.name)}</button>`).join("")}</div></div>
+      <section class="pfeed" id="gallery">${gallery(f)}</section>`
+      : head(L("photos"), "Photographs & prints") + `${bar}
+      <section class="folders" aria-label="Photo folders">${fs.map(folderCard).join("")}</section>`;
+    return body + `
+      ${(sh.sizes||[]).length?`<section class="tile card prints" id="prints">
+        <div class="lab"><span>Prints</span></div>
+        <h3>About the prints</h3>
+        ${(sh.about||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
+        <table class="ptable"><tbody>${sh.sizes.map(z=>`<tr><td><b>${esc(z.name)}</b><small>${esc(z.detail||"")}</small></td><td>${money(z.price)}</td></tr>`).join("")}</tbody></table>
+        ${sh.copyright?`<p class="legal">${esc(sh.copyright)}</p>`:""}
+      </section>`:""}`;
   }
 };
 function head(crumb, title){ return `<div class="pagehead"><div style="display:grid;gap:6px"><span class="crumb">~/ ${esc(crumb.toLowerCase())}</span><h2>${esc(title)}</h2></div></div>`; }
@@ -730,19 +868,44 @@ function matchList(comp){
     <div class="pips" title="Performance ${p.rating} of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=p.rating?"on":""}"></i>`).join("")}</div>
   </article>`).join("");
 }
-function gallery(){
-  const shape=["w","h","","","w","","h","",""];
-  return SITE.photos.map((p,i)=>({p,i})).filter(({p})=>album==="All"||p.album===album).map(({p,i},j)=>`<button class="ph ${album==="All"?shape[j%shape.length]:""}" data-photo="${i}">
-    <div class="img" style="background:${tone(p)}"></div><div class="cap">${esc(p.title)}<small>${esc(p.place)} · ${esc(p.album)}</small></div></button>`).join("");
+function money(v){ const c=(SITE.shop&&SITE.shop.currency)||"£"; return c+Number(v).toLocaleString(undefined,{maximumFractionDigits:2}); }
+function forSale(p){ return p.forSale!==false && ((SITE.shop&&SITE.shop.sizes)||[]).length>0; }
+function fromPrice(){ const z=((SITE.shop&&SITE.shop.sizes)||[]).map(z=>+z.price).filter(v=>!isNaN(v)); return z.length?Math.min(...z):null; }
+/* folders: those listed in SITE.folders first, then any other album name used on a photo */
+const slugOf = n => String(n).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"") || "folder";
+function folders(){
+  const out=(SITE.folders||[]).map(f=>({...f,name:String(f.name).trim(),slug:slugOf(f.name),items:[]}));
+  SITE.photos.forEach((p,i)=>{ const n=String(p.album||"Other").trim(), sl=slugOf(n); let f=out.find(x=>x.slug===sl); if(!f){ f={name:n,slug:sl,items:[]}; out.push(f); } f.items.push(i); });
+  return out;
 }
-let resKind="all", resQ="", album="All";
+const folderOf = i => folders().find(f=>f.items.includes(i));
+function folderCard(f){
+  const first=SITE.photos[f.items[0]], bg=f.cover?tone({src:f.cover}):first?tone(first):"rgba(0,0,0,.35)", n=f.items.length;
+  return `<button class="folder" data-folder="${esc(f.slug)}"><span class="fold-img protect" data-wm=""><span class="pimg" style="background:${esc(bg)}"></span></span>
+    <span class="fold-cap"><b>${esc(f.name)}</b><small aria-label="${n} ${n===1?"photo":"photos"}">${n}</small>${f.blurb?`<em>${esc(f.blurb)}</em>`:""}</span></button>`;
+}
+function gallery(f){
+  const wm=esc((SITE.shop&&SITE.shop.watermark)||""), fp=fromPrice();
+  if(!f.items.length) return `<p style="color:var(--on-bg-muted)">Photographs coming soon.</p>`;
+  return f.items.map(i=>({p:SITE.photos[i],i})).map(({p,i})=>`<article class="pitem" ${p.src?`data-src="${esc(p.src)}"`:""}>
+    <button class="pframe protect" data-photo="${i}" data-wm="${wm}" aria-label="View ${esc(p.title)}"><div class="pimg" style="background:${tone(p)}"></div></button>
+    <div class="pcap"><div><h3>${esc(p.title)}</h3><span>${esc(p.place)} · ${esc(p.album)}</span></div>
+      <button class="btn" data-photo="${i}">${forSale(p)&&fp!==null?`Prints from ${money(fp)}`:"View"}</button></div>
+  </article>`).join("");
+}
+function fitRatios(root){
+  (root||document).querySelectorAll(".pitem[data-src]").forEach(el=>{
+    const im=new Image(); im.onload=()=>{ if(im.naturalWidth&&im.naturalHeight) el.style.setProperty("--ar", (im.naturalWidth/im.naturalHeight).toFixed(4)); }; im.src=el.dataset.src;
+  });
+}
+let resKind="all", resQ="", folder="";
 function drawResearch(){
   const q=resQ.toLowerCase();
   const items=SITE.research.filter(r=>(resKind==="all"||r.kind===resKind)&&(!q||[r.title,r.venue,r.authors].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.year-a.year);
   $("#resList").innerHTML = items.length ? items.map(r=>{ const i=SITE.research.indexOf(r); return `<article class="item">
     <span class="yr">${r.year}</span>
     <div><h3>${esc(r.title)}</h3><p class="by">${r.authors?esc(r.authors)+" · ":""}<i>${esc(r.venue)}</i></p>
-      <div class="acts">${r.abstract?`<button data-abs="${i}" aria-expanded="false">Abstract</button>`:""}${r.kind!=="talk"?`<button data-cite="${i}">Copy citation</button>`:""}${Object.entries(r.links).map(([l,h])=>`<a${ext(h)}>${esc(l)} ↗</a>`).join("")}</div>
+      <div class="acts">${r.abstract?`<button data-abs="${i}" aria-expanded="false">Abstract</button>`:""}${r.kind!=="talk"?`<button data-cite="${i}">Copy citation</button>`:""}${Object.entries(r.links).map(([l,h])=>linkOrNote(l,h)).join("")}</div>
       <div class="abstract" id="abs${i}" hidden>${esc(r.abstract)}</div></div>
     <span class="kind ${r.kind}">${KINDS[r.kind]}</span></article>`; }).join("") : `<p class="empty">No entries match “${esc(resQ)}”.</p>`;
 }
@@ -750,15 +913,20 @@ function drawResearch(){
 /* ---------- navigation ---------- */
 const main=$("#main");
 let current="overview";
-function go(id){
+function go(id, push){
+  try{ id=decodeURIComponent(id||""); }catch(e){}
+  const ph=/^photo-(\d+)$/.exec(id||""); if(ph){ const n=+ph[1]-1; if(!SITE.photos[n]){ go("photos"); return; } go("photos/"+folderOf(n).slug); openPhoto(n); return; }
+  if(lb!==null) closePhoto();
+  folder=""; if(id.startsWith("photos/")){ folder=id.slice(7); id="photos"; if(!folders().some(f=>f.slug===folder)) folder=""; }
   if(!P[id]) id="overview";
-  current=id; stopLive();
+  current=id+(folder?"/"+folder:""); stopLive();
   main.className = id==="overview" ? "" : "wrap";
   main.innerHTML=`<div class="page">${P[id]()}</div>`;
   $$("#tabs button").forEach(b=>{ if(b.dataset.go===id) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  if(id==="photos") fitRatios(main);
   if(id==="research"){ drawResearch(); $("#resSearch").addEventListener("input",e=>{resQ=e.target.value;drawResearch();}); }
   if(id==="writing") $("#subForm").addEventListener("submit",e=>{e.preventDefault();toast("Add your Substack address in SITE.substack.url to turn on sign-ups.");});
-  try{ history.replaceState(null,"","#"+id); }catch(e){}
+  try{ history[push?"pushState":"replaceState"](null,"","#"+current); }catch(e){}
   moveInd(); startLive(); tickClock(); window.scrollTo({top:0});
 }
 $("#tabs").innerHTML = `<span class="ind" id="ind" aria-hidden="true"></span>` + PAGES.map(p=>`<button data-go="${p.id}">${p.label}</button>`).join("");
@@ -807,33 +975,74 @@ document.addEventListener("pointermove",e=>{
 document.addEventListener("click",e=>{
   if(e.target.closest(".pal")) return;
   const ph=e.target.closest("a[data-placeholder]"); if(ph){ e.preventDefault(); toast("Placeholder link. Add the real address in SITE."); return; }
+  const sc=e.target.closest("[data-scroll]"); if(sc){ e.preventDefault(); document.getElementById(sc.dataset.scroll)?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); return; }
   const cp=e.target.closest("[data-copy]"); if(cp){ copy(SITE.email,"Email address copied"); return; }
   const k=e.target.closest("[data-kind]"); if(k){ resKind=k.dataset.kind; $$("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",b===k)); drawResearch(); return; }
   const a=e.target.closest("[data-abs]"); if(a){ const box=$("#abs"+a.dataset.abs); box.hidden=!box.hidden; a.setAttribute("aria-expanded",!box.hidden); a.textContent=box.hidden?"Abstract":"Hide abstract"; return; }
   const c=e.target.closest("[data-cite]"); if(c){ const r=SITE.research[c.dataset.cite]; copy(`${r.authors} (${r.year}). ${r.title}. ${r.venue}.`,"Citation copied"); return; }
   const cm=e.target.closest("[data-comp]"); if(cm){ $$("[data-comp]").forEach(b=>b.setAttribute("aria-pressed",b===cm)); $("#matchList").innerHTML=matchList(cm.dataset.comp); return; }
-  const al=e.target.closest("[data-album]"); if(al){ album=al.dataset.album; $$("[data-album]").forEach(b=>b.setAttribute("aria-pressed",b===al)); $("#gallery").innerHTML=gallery(); return; }
+  const fo=e.target.closest("[data-folder]"); if(fo){ go("photos"+(fo.dataset.folder?"/"+fo.dataset.folder:""), true); return; }
   const p=e.target.closest("[data-photo]"); if(p){ openPhoto(+p.dataset.photo); return; }
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Enter" && e.target.matches?.("[data-live][data-go]")) go(e.target.dataset.go);
 });
 
-/* ---------- lightbox ---------- */
-let lb=null;
-function openPhoto(i){
-  const n=SITE.photos.length; lb=(i+n)%n; const p=SITE.photos[lb];
-  let box=$(".lightbox");
-  if(!box){ box=document.createElement("div"); box.className="lightbox"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true"); document.body.appendChild(box);
-    box.addEventListener("click",e=>{ const nv=e.target.closest("[data-nav]")?.dataset.nav; if(nv==="x"||e.target===box) closePhoto(); else if(nv) openPhoto(lb + +nv); }); }
-  box.setAttribute("aria-label",p.title);
-  box.innerHTML=`<div class="stage"><div class="bigimg" role="img" aria-label="${esc(p.title)}" style="background:${tone(p)}"></div></div>
-    <div class="lb-bar"><div><h3>${esc(p.title)}</h3><div class="m">${esc(p.place)} · ${esc(p.cam)} · ${lb+1}/${n}</div></div>
-    <div class="row"><button class="btn" data-nav="-1" aria-label="Previous">←</button><button class="btn" data-nav="1" aria-label="Next">→</button><button class="btn" data-nav="x">Close <kbd style="background:transparent;color:inherit;border-color:rgba(236,238,243,.4)">esc</kbd></button></div></div>`;
-  box.querySelector('[data-nav="x"]').focus({preventScroll:true});
+/* ---------- photo detail & print purchase ---------- */
+let lb=null, lbSize=0;
+function buyLink(p,k){
+  const z=((SITE.shop&&SITE.shop.sizes)||[])[k];
+  if(p.buy && typeof p.buy==="object" && z && p.buy[z.name]) return p.buy[z.name];
+  if(typeof p.buy==="string" && p.buy) return p.buy;
+  return (SITE.shop&&SITE.shop.checkout)||"";
 }
-function closePhoto(){ $(".lightbox")?.remove(); lb=null; }
+function buyBlock(p){
+  const z=(SITE.shop.sizes||[])[lbSize], h=buyLink(p,lbSize);
+  if(h && h!=="#") return `<a class="btn pd-cta" href="${esc(h)}" target="_blank" rel="noopener">Buy ${esc(z.name)} · ${money(z.price)}</a><p class="pd-note">Checkout opens in a new tab.</p>`;
+  const subj=encodeURIComponent(`Print enquiry: ${p.title} (${z.name})`);
+  return `<button class="btn pd-cta" data-enquire>Enquire to buy · ${money(z.price)}</button>
+    <div class="pd-enq" hidden><span>Email me with the photo title and size, and I'll reply with payment and delivery details.</span><code>${esc(SITE.email)}</code>
+      <div class="row"><button data-copy="email">Copy address</button><a href="mailto:${esc(SITE.email)}?subject=${subj}">Open email</a></div></div>`;
+}
+function openPhoto(i){
+  const n=SITE.photos.length; if(!n) return; lb=(i+n)%n; const set=folderOf(lb).items, at=set.indexOf(lb), p=SITE.photos[lb], sh=SITE.shop||{}, sizes=sh.sizes||[];
+  if(lbSize>=sizes.length) lbSize=0;
+  let box=$(".pdetail");
+  if(!box){
+    box=document.createElement("div"); box.className="pdetail"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true"); document.body.appendChild(box);
+    document.documentElement.style.overflow="hidden";
+    box.addEventListener("click",e=>{
+      const nv=e.target.closest("[data-nav]")?.dataset.nav; if(nv==="x"){ closePhoto(); return; } if(nv){ stepPhoto(+nv); return; }
+      const sz=e.target.closest("[data-size]"); if(sz){ lbSize=+sz.dataset.size; box.querySelectorAll("[data-size]").forEach(b=>b.setAttribute("aria-checked", b===sz)); box.querySelector(".pd-buy").innerHTML=buyBlock(SITE.photos[lb]); return; }
+      if(e.target.closest("[data-enquire]")){ const q=box.querySelector(".pd-enq"); if(q) q.hidden=!q.hidden; return; }
+      if(e.target.closest(".pd-media") && !e.target.closest(".pd-img")) closePhoto();
+    });
+  }
+  box.setAttribute("aria-label",p.title);
+  box.innerHTML=`<div class="pd-media protect ${p.src?"":"ph"}" data-wm="${esc(sh.watermark||"")}"><div class="pd-img" role="img" aria-label="${esc(p.title)}" style="background:${tone(p)}"></div></div>
+    <aside class="pd-panel">
+      <div class="pd-top"><span class="pd-kick">${esc(p.album)} · ${at+1} of ${set.length}</span><button class="pd-x" data-nav="x" aria-label="Close">✕</button></div>
+      <h3>${esc(p.title)}</h3>
+      <p class="pd-meta">${[p.place,p.cam].filter(Boolean).map(esc).join(" · ")}</p>
+      ${p.story?`<p class="pd-story">${esc(p.story)}</p>`:""}
+      ${forSale(p)?`<div class="pd-kick" style="margin-top:6px">Choose a print</div>
+        <div class="pd-sizes" role="radiogroup" aria-label="Print size">${sizes.map((z,k)=>`<button role="radio" aria-checked="${k===lbSize}" data-size="${k}"><span><b>${esc(z.name)}</b><small>${esc(z.detail||"")}</small></span><span class="pr">${money(z.price)}</span></button>`).join("")}</div>
+        <div class="pd-buy" style="display:grid;gap:8px">${buyBlock(p)}</div>`:`<p class="pd-note">This photograph is not available as a print.</p>`}
+      ${sh.copyright?`<p class="legal">${esc(sh.copyright)}</p>`:""}
+      <div class="pd-nav"><button data-nav="-1">← Previous</button><button data-nav="1">Next →</button></div>
+    </aside>`;
+  try{ history.replaceState(null,"","#photo-"+(lb+1)); }catch(e){}
+  box.querySelector(".pd-x").focus({preventScroll:true});
+}
+function stepPhoto(d){ const s=folderOf(lb).items; openPhoto(s[(s.indexOf(lb)+d+s.length)%s.length]); }
+function closePhoto(){
+  if(!$(".pdetail")) { lb=null; return; }
+  $(".pdetail").remove(); lb=null; document.documentElement.style.overflow="";
+  try{ history.replaceState(null,"","#"+current); }catch(e){}
+}
+document.addEventListener("contextmenu",e=>{ if(e.target.closest(".protect")){ e.preventDefault(); toast("These photographs are protected. Prints are available to buy."); } });
+document.addEventListener("dragstart",e=>{ if(e.target.closest(".protect")) e.preventDefault(); });
 
 /* ---------- command palette ---------- */
 function index(){
@@ -843,6 +1052,7 @@ function index(){
   SITE.textbooks.forEach(b=>out.push({t:b.title,s:"Textbook",go:"textbooks"}));
   SITE.substack.posts.forEach(p=>out.push({t:p.title,s:L("writing"),go:"writing"}));
   SITE.united.posts.forEach(p=>out.push({t:p.title,s:L("united"),go:"united"}));
+  folders().forEach(f=>out.push({t:f.name,s:"Photo folder",go:"photos/"+f.slug}));
   SITE.photos.forEach((p,i)=>out.push({t:p.title,s:"Photo",photo:i}));
   out.push({t:"Copy email address",s:"Action",act:"email"},{t:"Switch light / dark",s:"Action",act:"theme"});
   WIDTHS.forEach(w=>out.push({t:"Page width: "+w.l,s:"Action",width:w.k}));
@@ -865,7 +1075,7 @@ function drawPal(){
 }
 function movePal(d){ if(!palItems.length) return; palSel=(palSel+d+palItems.length)%palItems.length; $$("#palList button").forEach((b,i)=>b.setAttribute("aria-selected",i===palSel)); $$("#palList button")[palSel].scrollIntoView({block:"nearest"}); }
 function runPal(i){ const x=palItems[i]; closePal(); if(!x) return;
-  if(x.go) go(x.go); if(x.photo!==undefined){ go("photos"); openPhoto(x.photo); }
+  if(x.go) go(x.go); if(x.photo!==undefined){ go("photos/"+folderOf(x.photo).slug); openPhoto(x.photo); }
   if(x.act==="email") copy(SITE.email,"Email address copied"); if(x.act==="theme") toggleTheme(); if(x.width) setWidth(x.width); }
 function closePal(){ pal?.remove(); pal=null; }
 $("#palBtn").addEventListener("click",openPal);
@@ -873,7 +1083,7 @@ document.addEventListener("keydown",e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); pal?closePal():openPal(); return; }
   if(e.key==="/" && !pal && !e.target.matches("input,textarea")){ e.preventDefault(); openPal(); return; }
   if(pal){ if(e.key==="Escape") closePal(); if(e.key==="ArrowDown"){e.preventDefault();movePal(1);} if(e.key==="ArrowUp"){e.preventDefault();movePal(-1);} if(e.key==="Enter") runPal(palSel); return; }
-  if(lb!==null){ if(e.key==="Escape") closePhoto(); if(e.key==="ArrowRight") openPhoto(lb+1); if(e.key==="ArrowLeft") openPhoto(lb-1); }
+  if(lb!==null){ if(e.key==="Escape") closePhoto(); if(e.key==="ArrowRight") stepPhoto(1); if(e.key==="ArrowLeft") stepPhoto(-1); }
 });
 if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)) $("#kbdHint").textContent="Ctrl K";
 
@@ -913,7 +1123,7 @@ $("#backdrop").style.backgroundImage = SITE.background ? `url("${SITE.background
 $("#seal").textContent=SITE.initials; $("#idName").textContent=L("home");
 $("#footL").textContent=`© ${SITE.name} · updated ${SITE.updated} · press / to search`;
 go((location.hash||"#overview").slice(1));
-window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(h!==current) go(h); });
+window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); let d=h; try{ d=decodeURIComponent(h); }catch(e){} if(d!==current||lb!==null) go(h); });
 </script>
 </body>
 </html>
