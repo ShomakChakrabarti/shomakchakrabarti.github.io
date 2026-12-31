@@ -216,6 +216,12 @@ a.tile:hover,button.tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px 
 details.ch summary{cursor:pointer;font-size:13px;font-weight:500;color:var(--accent)}
 details.ch ol{margin:8px 0 0;padding-left:20px;font-size:14px}
 
+/* football page */
+.club{display:grid;grid-template-columns:1.35fr repeat(4,minmax(0,1fr));gap:12px}
+.club .tile{min-height:138px}
+.club-v{font-family:var(--f-display);font-size:34px;line-height:1.05;margin-top:auto}
+.club-n{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.club{grid-template-columns:1fr 1fr}.club-form{grid-column:1/-1}}
 /* writing + united */
 .post{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;padding:18px 20px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
 .post:last-child{border-bottom:0}
@@ -596,7 +602,16 @@ const SITE = {
 
   united:{
     name:"Manchester United Corner", blurb:"Recent Form",
-    form:["W","L","L","W","L"],
+    /* RECENT FORM. Last five results, newest first: "W", "D" or "L". */
+    form:["W","W","L","L","W"],
+    /* TILES. Change `value` (the big text) and `note` (the small line) after each match, then `asOf`. */
+    asOf:"31 Dec 2026",
+    tiles:[
+      { label:"Premier League",   value:"15th",    note:"17 points from 18 games" },
+      { label:"Champions League", value:"20th",    note:"8 points from 6 of 8 games" },
+      { label:"FA Cup",           value:"Round 3", note:"Away to Chelsea, 10 Jan" },
+      { label:"Carabao Cup",      value:"Out",     note:"Lost to Brighton in round 3" }
+    ],
     posts:[
       { opp:"Nottingham Forest", home:true,  score:"2-0", comp:"League", date:"27 Dec 2026", title:"Match Report", dek:"First clean sheet of the season.", rating:3.5, href:"#" },
     ]
@@ -840,14 +855,11 @@ const P = {
   },
 
   united(){
-    const u=SITE.united, rec={W:0,D:0,L:0}; u.form.forEach(r=>rec[r]++);
-    const avg=(u.posts.reduce((a,p)=>a+p.rating,0)/u.posts.length).toFixed(1);
+    const u=SITE.united;
     const comps=["All",...new Set(u.posts.map(p=>p.comp))];
-    return head(L("united"), u.name) + `<section class="bento" style="grid-auto-rows:minmax(130px,auto)">
-      <div class="tile metro ox s3"><div class="lab"><span>Last five</span>${IC.ball}</div><div class="form" style="margin-top:auto">${u.form.map(r=>`<b class="${r}">${r}</b>`).join("")}</div><div style="font-size:13px;opacity:.85">${esc(u.blurb)}</div></div>
-      <div class="tile card"><div class="lab"><span>Won</span></div><div class="num" style="font-size:40px;line-height:1;margin-top:auto">${rec.W}</div></div>
-      <div class="tile card"><div class="lab"><span>Drawn · lost</span></div><div class="num" style="font-size:40px;line-height:1;margin-top:auto">${rec.D}<span class="muted"> · </span>${rec.L}</div></div>
-      <div class="tile card"><div class="lab"><span>Avg. rating</span></div><div class="num" style="font-size:40px;line-height:1;margin-top:auto">${avg}<span class="muted" style="font-size:16px">/5</span></div></div>
+    return head(L("united"), u.name) + `<section class="club" aria-label="Season so far">
+      <div class="tile metro ox club-form"><div class="lab"><span>Last five</span>${IC.ball}</div><div class="form" style="margin-top:auto">${(u.form||[]).map(r=>`<b class="${r}">${r}</b>`).join("")}</div><div style="font-size:13px;opacity:.85">${[u.blurb,u.asOf&&"Updated "+u.asOf].filter(Boolean).map(esc).join(" · ")}</div></div>
+      ${(u.tiles||[]).map(t=>`<div class="tile card"><div class="lab"><span>${esc(t.label)}</span></div><div class="club-v">${esc(t.value)}</div><div class="club-n">${esc(t.note||"")}</div></div>`).join("")}
     </section>
     <div class="seg" role="group" aria-label="Competition" style="justify-self:start">${comps.map((c,i)=>`<button data-comp="${esc(c)}" aria-pressed="${i===0}">${esc(c)}</button>`).join("")}</div>
     <div class="list" id="matchList">${matchList("All")}</div>`;
