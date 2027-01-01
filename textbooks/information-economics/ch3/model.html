@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/model';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -484,41 +484,52 @@
 <span id="sec-ha-model"></span><h1><span class="section-number">4.2. </span>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h1>
 <section id="the-setting">
 <h2><span class="section-number">4.2.1. </span>The setting<a class="headerlink" href="#the-setting" title="Link to this heading">#</a></h2>
-<p>A risk-neutral principal hires a risk-averse agent. The agent chooses one of two actions, high or low. The high action costs him more but makes a good outcome more likely. Output is either good or bad, and the principal sees it. She does not see the action. The principal offers a wage schedule that can depend on output, on a take-it-or-leave-it basis. The agent accepts or rejects. If he accepts, he chooses his action. Output is then realised, and he is paid.</p>
-<p>The rest of this section explains each piece of that paragraph and why it is there. A good habit when you meet any model is to ask, for each assumption, <em>what would change if it were dropped?</em> The answers are collected in <a class="reference internal" href="#sec-ha-ingredients"><span class="std std-ref">The three ingredients of moral hazard</span></a> and <a class="reference internal" href="#sec-ha-uses"><span class="std std-ref">The assumptions, and where each one is used</span></a>.</p>
+<p>A risk-neutral principal (<em>she</em>) owns a venture and hires a risk-averse agent (<em>he</em>) to work on it. The agent chooses one of two <strong>actions</strong>, high or low. The agent’s action affects the venture’s <strong>outcome</strong>, which can be good or bad. The high action costs him more but makes a good outcome more likely. The principal only observes the outcome and does not observe the agent’s action. The principal offers a wage contract on a take-it-or-leave-it basis. The wage can depend on the outcome. The agent decides whether to accept or reject the contract. If he accepts, he chooses his action. The outcome is then realised and he is paid according to the accepted contract.</p>
+<p><a class="reference internal" href="#fig-ha-chance"><span class="std std-numref">Fig. 4.1</span></a> shows how the action is linked to the outcome. The link has three parts. First, the agent chooses his action. Then chance plays its part. In farming, this could be rain, pests or simple luck. A combination of the agent’s action and randomness determines the final outcome. The high action makes good outcome more likely, but it does not guarantee it. If the agent takes the low action, good outcome is less likely but not impossible.</p>
+<figure class="align-default" id="fig-ha-chance">
+<a class="reference internal image-reference" href="../_images/hidden-actions-figure-1.svg"><img alt="../_images/hidden-actions-figure-1.svg" src="../_images/hidden-actions-figure-1.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.1 </span><span class="caption-text">From the action to the outcome. The black arrows show the order of events. A thick arrow marks the action under which that outcome is more likely, and a thin arrow marks the action under which it is less likely. Two arrows lead into each outcome, one from each action. Seeing the outcome therefore does not reveal the action.</span><a class="headerlink" href="#fig-ha-chance" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Why the randomness matters.</strong> Suppose that the harvest is bad. What can the landowner conclude? The tenant may have neglected the field. He may also have worked hard and had a season of poor rain. Both stories end with the same bad harvest, and the harvest is all that the landowner sees. A good harvest leaves the same doubt, because a careless tenant can be lucky. The principal therefore cannot back out the agent’s effort from the outcome that she observes.</p>
+<p>Now suppose that there were no randomness. The high action would always give good outcome, and the low action would always give bad outcome. Only one arrow would then lead into each outcome. The principal would see the outcome and know the action at once. A contract that pays for good outcome would be the same as a contract that pays for the high action. It would not matter that she cannot watch the agent work. Randomness is what keeps the action truly hidden, even though everyone sees the outcome.</p>
+<p>The outcome is still useful to the principal. A good outcome is more likely after the high action. It is therefore a clue about effort, although it is not proof. She can reward the agent when the outcome is good. But his pay then depends partly on luck, and a risk-averse agent dislikes this. The rest of the chapter studies how the best contract deals with this problem.</p>
+<p>The rest of this section explains each piece of the setting and why it is there. A good habit when you meet any model is to ask, for each assumption, <em>what would change if it were dropped?</em> The answers are collected in <a class="reference internal" href="#sec-ha-ingredients"><span class="std std-ref">The three ingredients of moral hazard</span></a> and <a class="reference internal" href="#sec-ha-uses"><span class="std std-ref">The assumptions, and where each one is used</span></a>.</p>
 </section>
 <section id="the-principal-and-the-agent">
 <h2><span class="section-number">4.2.2. </span>The principal and the agent<a class="headerlink" href="#the-principal-and-the-agent" title="Link to this heading">#</a></h2>
-<p>There are two parties: a <strong>Principal</strong> (<em>she</em>) and an <strong>Agent</strong> (<em>he</em>).<a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> The principal owns a productive venture. This could be a piece of land, a firm or an insurance pool. The output of this venture is observable to every party. The agent’s action affects how much output the venture produces.</p>
+<p>There are two parties: a <strong>Principal</strong> (<em>she</em>) and an <strong>Agent</strong> (<em>he</em>).<a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> The principal owns a productive venture. This could be a piece of land, a firm or an insurance pool. The outcome of this venture is observable to every party. The agent’s action affects how much outcome the venture produces.</p>
 </section>
 <section id="outcomes-actions-and-noise">
 <h2><span class="section-number">4.2.3. </span>Outcomes, actions and noise<a class="headerlink" href="#outcomes-actions-and-noise" title="Link to this heading">#</a></h2>
-<p>The venture’s output takes one of two values, <span class="math notranslate nohighlight">\(y\in\{y_b,y_g\}\)</span>, with <span class="math notranslate nohighlight">\(y_g&gt;y_b\)</span>. We interpret <span class="math notranslate nohighlight">\(y_g\)</span> as “<em>good</em>” output and <span class="math notranslate nohighlight">\(y_b\)</span> as “<em>bad</em>” output. We write</p>
+<p>The venture’s outcome takes one of two values, <span class="math notranslate nohighlight">\(y\in\{y_b,y_g\}\)</span> with <span class="math notranslate nohighlight">\(y_g&gt;y_b\)</span>. We interpret <span class="math notranslate nohighlight">\(y_g\)</span> as “<em>good</em>” outcome and <span class="math notranslate nohighlight">\(y_b\)</span> as “<em>bad</em>” outcome. We write</p>
 <div class="math notranslate nohighlight">
 \[
 \Dy \coloneqq y_g-y_b&gt;0
 \]</div>
-<p>for the gain from a good output. The agent chooses an action <span class="math notranslate nohighlight">\(a\in\{\al,\ah\}\)</span> with <span class="math notranslate nohighlight">\(\ah&gt;\al\)</span>. We interpret <span class="math notranslate nohighlight">\(\ah\)</span> as the “<em>high</em>” action and <span class="math notranslate nohighlight">\(\al\)</span> as the “<em>low</em>” action. Importantly, the agent’s action does not determine output <em>directly</em>. It shifts the <strong>probability</strong> of the good output:</p>
+<p>for the gain from a good outcome. The agent chooses an action <span class="math notranslate nohighlight">\(a\in\{\al,\ah\}\)</span> with <span class="math notranslate nohighlight">\(\ah&gt;\al\)</span>. We interpret <span class="math notranslate nohighlight">\(\ah\)</span> as the “<em>high</em>” action and <span class="math notranslate nohighlight">\(\al\)</span> as the “<em>low</em>” action. Importantly, the agent’s action does not determine outcome <em>directly</em>. It shifts the <strong>probability</strong> of the good outcome:</p>
 <div class="math notranslate nohighlight">
 \[
-\underbrace{\Pr(y_g\mid \ah)=\muh}_{\text{prob. of good output from high action}},\qquad \underbrace{\Pr(y_g\mid\al)=\mul}_{\text{prob. of good output from low action}},
+\underbrace{\Pr(y_g\mid \ah)=\muh}_{\text{prob. of good outcome from high action}},\qquad \underbrace{\Pr(y_g\mid\al)=\mul}_{\text{prob. of good outcome from low action}},
   \qquad \Dpi\coloneqq \muh-\mul&gt;0 .
 \]</div>
-<p>Write <span class="math notranslate nohighlight">\(\mu(a)\)</span> for <span class="math notranslate nohighlight">\(\Pr(y_g\mid a)\)</span>. We can interpret the agent’s action as the effort or care that the agent puts into the production process. The more care he puts in, the more likely it is that the output is good.</p>
-<p><strong>Interpreting the action.</strong> “Action” is deliberately broad. It is anything the agent does that is costly to him, benefits the principal, and cannot be written into a contract. Examples are weeding and fertilising a field, the care taken while driving, and the attention a manager gives to a project. Two actions are the smallest number that can create a trade-off. <a class="reference internal" href="gen.html#sec-ha-gen"><span class="std std-ref">Generalisations (optional)</span></a> discusses what changes with many actions and many outcomes. The main lessons survive.</p>
-<p><strong>Interpreting the probabilities.</strong> The pair <span class="math notranslate nohighlight">\((\muh,\mul)\)</span> describes two things at once. It is a <em>production technology</em>: the high action raises expected output by</p>
+<p>Write <span class="math notranslate nohighlight">\(\mu(a)\)</span> for <span class="math notranslate nohighlight">\(\Pr(y_g\mid a)\)</span>. We can interpret the agent’s action as the effort or care that the agent puts into the production process. The more care he puts in, the more likely it is that the outcome is good.</p>
+<p><strong>Interpreting the action.</strong> “Action” is deliberately broad. It is anything the agent does that is costly to him and benefits the principal. It also cannot be written into a contract. Examples are weeding and fertilising a field, taking care while driving, and paying attention to a project. Two actions are the smallest number that can create a trade-off. <a class="reference internal" href="gen.html#sec-ha-gen"><span class="std std-ref">Generalisations (optional)</span></a> discusses what changes with many actions and many outcomes. The main lessons survive.</p>
+<p><strong>Interpreting the probabilities.</strong> The pair <span class="math notranslate nohighlight">\((\muh,\mul)\)</span> describes two things at once. It is a <em>production technology</em>: the high action raises expected outcome by</p>
 <div class="math notranslate nohighlight">
 \[
 \big[\muh y_g+(1-\muh)y_b\big]-\big[\mul y_g+(1-\mul)y_b\big]=\Dpi\,\Dy .
 \]</div>
-<p>It is also a <em>monitoring technology</em>: output is the only evidence the principal has about the action, and <span class="math notranslate nohighlight">\(\Dpi\)</span> measures how good that evidence is. When <span class="math notranslate nohighlight">\(\Dpi\)</span> is close to one, a good outcome almost proves that the agent worked. When <span class="math notranslate nohighlight">\(\Dpi\)</span> is close to zero, output tells the principal almost nothing, because luck matters much more than effort. We will see that the cost of hidden action is driven by this second role.</p>
-<p><strong>Why output must be noisy.</strong> The randomness in output is essential. Suppose instead that output were a deterministic function of the action. The principal could then infer the action perfectly from output. A contract on output would be as good as a contract on the action. The noise is what makes the action genuinely hidden.</p>
+<p>It is also a <em>monitoring technology</em>: outcome is the only evidence the principal has about the action, and <span class="math notranslate nohighlight">\(\Dpi\)</span> measures how good that evidence is. When <span class="math notranslate nohighlight">\(\Dpi\)</span> is close to one, a good outcome almost proves that the agent worked. When <span class="math notranslate nohighlight">\(\Dpi\)</span> is close to zero, the outcome tells the principal almost nothing. Luck then matters much more than effort. We will see that the cost of hidden action is driven by this second role.</p>
+<p><strong>The randomness in this notation.</strong> The four arrows from chance to the outcome in <a class="reference internal" href="#fig-ha-chance"><span class="std std-numref">Fig. 4.1</span></a> now have probabilities. After the high action they are <span class="math notranslate nohighlight">\(\muh\)</span> for good outcome and <span class="math notranslate nohighlight">\(1-\muh\)</span> for bad outcome. After the low action they are <span class="math notranslate nohighlight">\(\mul\)</span> and <span class="math notranslate nohighlight">\(1-\mul\)</span>. There would be no randomness if <span class="math notranslate nohighlight">\(\muh=1\)</span> and <span class="math notranslate nohighlight">\(\mul=0\)</span>. The outcome would then reveal the action. The next assumption keeps all four arrows in the model.</p>
 <div class="proof assumption admonition" id="as-ha-prob">
 <p class="admonition-title"><span class="caption-number">Assumption 4.1 </span> (Interior probabilities)</p>
 <section class="assumption-content" id="proof-content">
 <p><span class="math notranslate nohighlight">\(0&lt;\mul&lt;\muh&lt;1\)</span>.</p>
 </section>
-</div><p>Both outcomes can happen under both actions. Suppose instead that <span class="math notranslate nohighlight">\(\muh=1\)</span>: the high action guarantees a good outcome. Then a bad outcome would prove the agent shirked, and the principal could attach a severe penalty to it. A diligent agent would never pay the penalty, so the threat would cost the principal nothing, and the first best could be achieved. Assumption <a class="reference internal" href="#as-ha-prob">Assumption 4.1</a> rules out outcomes that prove what the agent did. (Mirrlees (1975) showed that a version of this argument can work even when no single outcome is a proof, if punishments can be unboundedly severe. This is one reason why the limited-liability case in <a class="reference internal" href="gen.html#sec-ha-ll"><span class="std std-ref">Limited liability and rents</span></a> matters.)</p>
+</div><p>Both outcomes can happen under both actions. Suppose instead that <span class="math notranslate nohighlight">\(\muh=1\)</span>: the high action guarantees a good outcome. Then a bad outcome would prove the agent shirked, and the principal could attach a severe penalty to it. A diligent agent would never pay the penalty, so the threat would cost the principal nothing. The first best could be achieved. Assumption <a class="reference internal" href="#as-ha-prob">Assumption 4.1</a> rules out outcomes that prove what the agent did. (Mirrlees (1975) showed that a version of this argument can work even when no single outcome is a proof, if punishments can be unboundedly severe. This is one reason why the limited-liability case in <a class="reference internal" href="gen.html#sec-ha-ll"><span class="std std-ref">Limited liability and rents</span></a> matters.)</p>
 </section>
 <section id="preferences">
 <h2><span class="section-number">4.2.4. </span>Preferences<a class="headerlink" href="#preferences" title="Link to this heading">#</a></h2>
@@ -526,20 +537,20 @@
 <p class="admonition-title"><span class="caption-number">Assumption 4.2 </span> (Preferences)</p>
 <section class="assumption-content" id="proof-content">
 <ul class="simple">
-<li><p><strong>(a)</strong> The principal is risk-neutral. If she pays wage <span class="math notranslate nohighlight">\(w\)</span> and output is <span class="math notranslate nohighlight">\(y\)</span> her payoff is <span class="math notranslate nohighlight">\(y-w\)</span>. Her outside option is <span class="math notranslate nohighlight">\(0\)</span>.</p></li>
+<li><p><strong>(a)</strong> The principal is risk-neutral. If she pays wage <span class="math notranslate nohighlight">\(w\)</span> and outcome is <span class="math notranslate nohighlight">\(y\)</span> her payoff is <span class="math notranslate nohighlight">\(y-w\)</span>. Her outside option is <span class="math notranslate nohighlight">\(0\)</span>.</p></li>
 <li><p><strong>(b)</strong> The agent is risk-averse. If he is paid <span class="math notranslate nohighlight">\(w\)</span> and takes action <span class="math notranslate nohighlight">\(a\)</span> his payoff is <span class="math notranslate nohighlight">\(u(w)-c(a)\)</span>, where <span class="math notranslate nohighlight">\(u\)</span> is strictly increasing and strictly concave. His outside option is <span class="math notranslate nohighlight">\(\uo\)</span>.</p></li>
 <li><p><strong>(c)</strong> The cost of the low action is normalised to zero and the high action costs more: <span class="math notranslate nohighlight">\(c(\al)=0&lt;c(\ah)\eqqcolon c\)</span>.</p></li>
 </ul>
 </section>
-</div><p><strong>Why is the principal risk-neutral?</strong> The principal is usually able to spread her risks. She may be an owner who holds a diversified portfolio, such as a shareholder. She may also be an institution that pools many independent risks, such as an insurer or an organisation that leases land to thousands of tenants. In either case the risk attached to any one agent’s output is small relative to her wealth, and she cares only about its expected value. <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> explains why a large pool of independent risks makes an insurer behave as if risk-neutral.</p>
+</div><p><strong>Why is the principal risk-neutral?</strong> The principal is usually able to spread her risks. She may be an owner who holds a diversified portfolio, such as a shareholder. She may also be an institution that pools many independent risks, such as an insurer or an organisation that leases land to thousands of tenants. In either case the risk attached to any one agent’s outcome is small relative to her wealth, and she cares only about its expected value. <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> explains why a large pool of independent risks makes an insurer behave as if risk-neutral.</p>
 <p><strong>Why is the agent risk-averse?</strong> The agent’s income from this one relationship is a large part of his wealth, and he cannot easily diversify it. A worker cannot sell shares in his own labour income. A tenant cannot spread his one plot over many regions. Strict concavity of <span class="math notranslate nohighlight">\(u\)</span> means a fixed amount of money is worth less to him the more he already has, so he dislikes variable income.</p>
-<p><strong>Why is utility separable?</strong> The agent’s payoff <span class="math notranslate nohighlight">\(u(w)-c(a)\)</span> is <em>additively separable</em> in money and effort. The pain of effort does not depend on how much he is paid. The pleasure of money does not depend on how hard he worked. This is a simplifying assumption. Without it, a richer agent might find effort more or less painful, and the analysis would have to track these “income effects”. With it, the incentive constraint becomes linear in utilities, which is what makes the problem easy to solve.</p>
+<p><strong>Why is utility separable?</strong> The agent’s payoff <span class="math notranslate nohighlight">\(u(w)-c(a)\)</span> is <em>additively separable</em> in money and effort. The pain of effort does not depend on how much he is paid. The pleasure of money does not depend on how hard he worked. This is a simplifying assumption. Without it, a richer agent might find effort more or less painful. The analysis would have to track these “income effects”. With it, the incentive constraint becomes linear in utilities. This is what makes the problem easy to solve.</p>
 <p><strong>What does the cost mean?</strong> The cost <span class="math notranslate nohighlight">\(c\)</span> is measured in units of utility, not money. It is the agent’s disutility from working at the high action rather than the low one. Only the <em>difference</em> <span class="math notranslate nohighlight">\(c(\ah)-c(\al)\)</span> ever enters the analysis. Adding a constant to both costs would shift the agent’s payoff from every contract and action by the same amount. This changes nothing he chooses. That is why we can normalise <span class="math notranslate nohighlight">\(c(\al)=0\)</span> without loss of generality.</p>
-<p><strong>What does the outside option mean?</strong> The outside option <span class="math notranslate nohighlight">\(\uo\)</span> is the utility the agent gets if he turns the principal down: a job elsewhere, work in the village, or no insurance. It is often called his <em>reservation utility</em>. It summarises the state of the market for agents. If the tenant could earn a good income from other work in the village, <span class="math notranslate nohighlight">\(\uo\)</span> is high. If there is little other work, <span class="math notranslate nohighlight">\(\uo\)</span> is low. In this model the principal can push the agent all the way down to <span class="math notranslate nohighlight">\(\uo\)</span>, and no further.</p>
+<p><strong>What does the outside option mean?</strong> The outside option <span class="math notranslate nohighlight">\(\uo\)</span> is the utility the agent gets if he turns the principal down. He may take a job elsewhere, work in the village or go without insurance. It is often called his <em>reservation utility</em>. It summarises the state of the market for agents. If the tenant could earn a good income from other work in the village, <span class="math notranslate nohighlight">\(\uo\)</span> is high. If there is little other work, <span class="math notranslate nohighlight">\(\uo\)</span> is low. In this model the principal can push the agent all the way down to <span class="math notranslate nohighlight">\(\uo\)</span>, and no further.</p>
 </section>
 <section id="contracts-and-what-they-can-depend-on">
 <h2><span class="section-number">4.2.5. </span>Contracts and what they can depend on<a class="headerlink" href="#contracts-and-what-they-can-depend-on" title="Link to this heading">#</a></h2>
-<p>A contract is offered before output is realised, but the payment is made after it. It can therefore depend on anything that is publicly observable <em>and verifiable</em> when payment is due. Verifiable means that a court, or any third party that enforces the contract, could confirm it.</p>
+<p>A contract is offered before the outcome is realised, but the payment is made after it. It can therefore depend on anything that is publicly observable <em>and verifiable</em> when payment is due. Verifiable means that a court could confirm it. The same is true of any third party that enforces the contract.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Object</p></th>
@@ -554,26 +565,26 @@
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-odd"><td><p>Output <span class="math notranslate nohighlight">\(y\)</span></p></td>
+<tr class="row-odd"><td><p>Outcome <span class="math notranslate nohighlight">\(y\)</span></p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>no (realised later)</p></td>
 </tr>
 <tr class="row-even"><td><p>The wage schedule offered</p></td>
 <td><p>yes</p></td>
-<td><p>—</p></td>
+<td><p>n/a</p></td>
 <td><p>yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>The agent’s action <span class="math notranslate nohighlight">\(a\)</span></p></td>
 <td><p><strong>no</strong></p></td>
 <td><p><strong>no</strong></p></td>
-<td><p>—</p></td>
+<td><p>n/a</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p><strong>Observable is not enough.</strong> The distinction between observable and verifiable matters in practice. A neighbour or a local officer may <em>see</em> that a tenant rarely weeds the field. But suppose that this cannot be proved to a court or an arbitrator. A contract that pays according to their opinion then cannot be enforced. The payer would always claim that the work was poor, to save money. For our purposes, an action that the principal can see but not prove is just as hidden as one she cannot see at all. When we say an action is “observable” in <a class="reference internal" href="fb.html#sec-ha-fb"><span class="std std-ref">The first best: contractible actions</span></a>, we mean that it is <em>contractible</em>.</p>
-<p><strong>The two roles of a contract.</strong> When the action is hidden, a contract is a pair of wages <span class="math notranslate nohighlight">\(w=(w_g,w_b)\)</span>, one for each output. Because output is random, the wage is a random variable whose distribution the agent controls through his action. The contract therefore does two jobs at once. It <em>shares risk</em>: the more the wage varies with output, the more of the output risk the agent carries. And it <em>provides incentives</em>: the more the wage varies with output, the more the agent gains from making the good outcome likely. Both jobs are done by the same number, the gap between <span class="math notranslate nohighlight">\(w_g\)</span> and <span class="math notranslate nohighlight">\(w_b\)</span>. That is why they conflict.</p>
+<p><strong>The two roles of a contract.</strong> When the action is hidden, a contract is a pair of wages <span class="math notranslate nohighlight">\(w=(w_g,w_b)\)</span>. There is one wage for each outcome. Because outcome is random, the wage is a random variable whose distribution the agent controls through his action. The contract therefore does two jobs at once. It <em>shares risk</em>: the more the wage varies with the outcome, the more of the outcome risk the agent carries. And it <em>provides incentives</em>: the more the wage varies with the outcome, the more the agent gains from making the good outcome likely. Both jobs are done by the same number, the gap between <span class="math notranslate nohighlight">\(w_g\)</span> and <span class="math notranslate nohighlight">\(w_b\)</span>. That is why they conflict.</p>
 <p><strong>Familiar contracts in this notation.</strong> Many real contracts are special cases of <span class="math notranslate nohighlight">\((w_g,w_b)\)</span>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -589,7 +600,7 @@
 <td><p><span class="math notranslate nohighlight">\(w_b\)</span> is the base, <span class="math notranslate nohighlight">\(w_g-w_b\)</span> is the bonus</p></td>
 </tr>
 <tr class="row-even"><td><p>Piece rate</p></td>
-<td><p><span class="math notranslate nohighlight">\(w_g-w_b\)</span> is proportional to the output gap <span class="math notranslate nohighlight">\(\Dy\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(w_g-w_b\)</span> is proportional to the outcome gap <span class="math notranslate nohighlight">\(\Dy\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>Insurance with a deductible</p></td>
 <td><p>The insured’s wealth after an accident (<span class="math notranslate nohighlight">\(w_b\)</span>) is below her wealth without one (<span class="math notranslate nohighlight">\(w_g\)</span>) by the deductible</p></td>
@@ -598,7 +609,7 @@
 <td><p>The tenant keeps a fixed share of the harvest, so <span class="math notranslate nohighlight">\(w_g-w_b\)</span> is that share of <span class="math notranslate nohighlight">\(\Dy\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>Selling the firm, franchising</p></td>
-<td><p>The agent keeps all output and pays a fixed fee, so <span class="math notranslate nohighlight">\(w_g-w_b=\Dy\)</span></p></td>
+<td><p>The agent keeps all outcome and pays a fixed fee, so <span class="math notranslate nohighlight">\(w_g-w_b=\Dy\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -612,7 +623,7 @@
 \hinv\coloneqq u^{-1},\qquad\text{so that}\qquad w_i=\hinv(z_i).
 \]</div>
 <p>A contract is then equivalently a pair <span class="math notranslate nohighlight">\((z_g,z_b)\)</span> of promised utilities.</p>
-<p><strong>Interpretation of <span class="math notranslate nohighlight">\(h\)</span>.</strong> Read <span class="math notranslate nohighlight">\(h(z)\)</span> as <em>the money it costs the principal to give the agent utility <span class="math notranslate nohighlight">\(z\)</span></em>. Its shape carries the economics. Because the agent has diminishing marginal utility of money, each extra unit of utility costs more money than the last. For example, with <span class="math notranslate nohighlight">\(u(w)=\sqrt w\)</span> we have <span class="math notranslate nohighlight">\(h(z)=z^2\)</span>: raising the agent’s utility from 9 to 10 costs <span class="math notranslate nohighlight">\(100-81=19\)</span>, while raising it from 12 to 13 costs <span class="math notranslate nohighlight">\(169-144=25\)</span>. So <span class="math notranslate nohighlight">\(h\)</span> is convex. Lemma <a class="reference internal" href="#lem-ha-h">Lemma 4.1</a> proves this in general.</p>
+<p><strong>Interpretation of <span class="math notranslate nohighlight">\(h\)</span>.</strong> Read <span class="math notranslate nohighlight">\(h(z)\)</span> as <em>the money it costs the principal to give the agent utility <span class="math notranslate nohighlight">\(z\)</span></em>. Its shape carries the economics. Because the agent has diminishing marginal utility of money, each extra unit of utility costs more money than the last. For example, with <span class="math notranslate nohighlight">\(u(w)=\sqrt w\)</span> we have <span class="math notranslate nohighlight">\(h(z)=z^2\)</span>. Raising the agent’s utility from 9 to 10 costs <span class="math notranslate nohighlight">\(100-81=19\)</span>. Raising it from 12 to 13 costs <span class="math notranslate nohighlight">\(169-144=25\)</span>. So <span class="math notranslate nohighlight">\(h\)</span> is convex. Lemma <a class="reference internal" href="#lem-ha-h">Lemma 4.1</a> proves this in general.</p>
 <div class="proof lemma admonition" id="lem-ha-h">
 <p class="admonition-title"><span class="caption-number">Lemma 4.1 </span> (Properties of <span class="math notranslate nohighlight">\(h\)</span>)</p>
 <section class="lemma-content" id="proof-content">
@@ -634,34 +645,34 @@ u\big(tw_1+(1-t)w_2\big) &gt; t\,u(w_1)+(1-t)\,u(w_2) = tz_1+(1-t)z_2 .
 <p class="admonition-title">Why this step?</p>
 <p>We want an inequality about <span class="math notranslate nohighlight">\(h\)</span>, so we apply <span class="math notranslate nohighlight">\(h\)</span> to both sides. It is increasing, so the inequality survives.</p>
 </div>
-<p>Applying <span class="math notranslate nohighlight">\(h\)</span> to both sides, <span class="math notranslate nohighlight">\(t\,h(z_1)+(1-t)\,h(z_2) &gt; h\big(tz_1+(1-t)z_2\big)\)</span>, which is strict convexity. For the formula, differentiate the identity <span class="math notranslate nohighlight">\(u(h(z))=z\)</span> with the chain rule: <span class="math notranslate nohighlight">\(u'(h(z))\,h'(z)=1\)</span>. Dividing by <span class="math notranslate nohighlight">\(u'(h(z))&gt;0\)</span> gives <span class="math notranslate nohighlight">\(h'(z)=1/u'(h(z))\)</span>.</p>
+<p>Applying <span class="math notranslate nohighlight">\(h\)</span> to both sides gives <span class="math notranslate nohighlight">\(t\,h(z_1)+(1-t)\,h(z_2) &gt; h\big(tz_1+(1-t)z_2\big)\)</span>. This is strict convexity. For the formula, differentiate the identity <span class="math notranslate nohighlight">\(u(h(z))=z\)</span> with the chain rule: <span class="math notranslate nohighlight">\(u'(h(z))\,h'(z)=1\)</span>. Dividing by <span class="math notranslate nohighlight">\(u'(h(z))&gt;0\)</span> gives <span class="math notranslate nohighlight">\(h'(z)=1/u'(h(z))\)</span>.</p>
 </div>
-<p><strong>Why the change of variables helps.</strong> In money, the agent’s expected utility <span class="math notranslate nohighlight">\(\mu u(w_g)+(1-\mu)u(w_b)\)</span> is a non-linear function of the contract. In utilities, it is <span class="math notranslate nohighlight">\(\mu z_g+(1-\mu)z_b\)</span>, which is linear. So every constraint involving the agent’s preferences becomes a linear constraint, and all of the non-linearity moves into the principal’s cost <span class="math notranslate nohighlight">\(h\)</span>. Linear constraints and a convex objective make a problem that is easy to solve and easy to reason about.</p>
+<p><strong>Why the change of variables helps.</strong> In money, the agent’s expected utility <span class="math notranslate nohighlight">\(\mu u(w_g)+(1-\mu)u(w_b)\)</span> is a non-linear function of the contract. In utilities it is <span class="math notranslate nohighlight">\(\mu z_g+(1-\mu)z_b\)</span>. This is linear. So every constraint involving the agent’s preferences becomes a linear constraint, and all of the non-linearity moves into the principal’s cost <span class="math notranslate nohighlight">\(h\)</span>. Linear constraints and a convex objective make a problem that is easy to solve and easy to reason about.</p>
 <p><strong>The principal’s objective.</strong> The principal’s payoff from contract <span class="math notranslate nohighlight">\((z_g,z_b)\)</span> when the agent takes action <span class="math notranslate nohighlight">\(a\)</span> is</p>
 <div class="math notranslate nohighlight">
 \[
-\underbrace{\mu(a)y_g+(1-\mu(a))y_b}_{\text{expected output}}
+\underbrace{\mu(a)y_g+(1-\mu(a))y_b}_{\text{expected outcome}}
   \;-\;\underbrace{\big[\mu(a)\,h(z_g)+(1-\mu(a))\,h(z_b)\big]}_{\text{expected wage bill}} .
 \]</div>
-<p>For a fixed action, expected output is a constant, so <em>maximising profit is the same as minimising the expected wage bill</em>. Every proof below starts from this observation.</p>
+<p>For a fixed action, the expected outcome is a constant. Therefore <em>maximising profit is the same as minimising the expected wage bill</em>. Every proof below starts from this observation.</p>
 <div class="proof assumption admonition" id="as-ha-int">
 <p class="admonition-title"><span class="caption-number">Assumption 4.3 </span> (Interiority)</p>
 <section class="assumption-content" id="proof-content">
 <p>Every utility level the principal needs to promise below lies in the range of <span class="math notranslate nohighlight">\(u\)</span>. For <span class="math notranslate nohighlight">\(u(w)=\sqrt w\)</span> this means <span class="math notranslate nohighlight">\(z_b\ge 0\)</span>, i.e. <span class="math notranslate nohighlight">\(\uo\ge \mul c/\Dpi\)</span>.</p>
 </section>
-</div><p>This is a technical assumption with an economic meaning: the principal is able to pay the agent little enough after a bad outcome. Without it, the wage would have to fall below the lowest wage <span class="math notranslate nohighlight">\(u\)</span> is defined for (for <span class="math notranslate nohighlight">\(\sqrt w\)</span>, below zero). Then a <em>limited-liability</em> constraint binds, which changes the results in an interesting way (<a class="reference internal" href="gen.html#sec-ha-ll"><span class="std std-ref">Limited liability and rents</span></a>).</p>
+</div><p>This is a technical assumption with an economic meaning: the principal is able to pay the agent little enough after a bad outcome. Without it, the wage would have to fall below the lowest wage for which <span class="math notranslate nohighlight">\(u\)</span> is defined. For <span class="math notranslate nohighlight">\(\sqrt w\)</span> this is zero. Then a <em>limited-liability</em> constraint binds, which changes the results in an interesting way (<a class="reference internal" href="gen.html#sec-ha-ll"><span class="std std-ref">Limited liability and rents</span></a>).</p>
 </section>
 <section id="timing">
 <h2><span class="section-number">4.2.7. </span>Timing<a class="headerlink" href="#timing" title="Link to this heading">#</a></h2>
-<a class="reference internal image-reference" href="../_images/hidden-actions-figure-1.svg"><img alt="../_images/hidden-actions-figure-1.svg" class="align-center" src="../_images/hidden-actions-figure-1.svg" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/hidden-actions-figure-2.svg"><img alt="../_images/hidden-actions-figure-2.svg" class="align-center" src="../_images/hidden-actions-figure-2.svg" style="width: 100%;" />
 </a>
 <p><strong>Reading the timeline.</strong> Three features of the timing do real work.</p>
 <ol class="arabic simple">
-<li><p><strong>The contract comes first.</strong> The principal commits to a wage schedule before the agent acts. She cannot change it once she sees output. We will see in <a class="reference internal" href="sb.html#sec-ha-sb-interp"><span class="std std-ref">Interpreting the second-best contract</span></a> that this commitment matters: in equilibrium the principal will punish bad outcomes even though she knows the agent worked.</p></li>
+<li><p><strong>The contract comes first.</strong> The principal commits to a wage schedule before the agent acts. She cannot change it once she sees the outcome. We will see in <a class="reference internal" href="sb.html#sec-ha-sb-interp"><span class="std std-ref">Interpreting the second-best contract</span></a> that this commitment matters: in equilibrium the principal will punish bad outcomes even though she knows the agent worked.</p></li>
 <li><p><strong>The action comes after acceptance.</strong> The agent knows the contract when he chooses his action. So the principal can predict how he will respond to any contract she offers, and she designs the contract with that response in mind.</p></li>
 <li><p><strong>Information is symmetric at signing.</strong> Nobody knows anything the other does not when the contract is signed. The asymmetry arises only afterwards, when the agent acts unseen. This is what distinguishes moral hazard from the hidden-information problems of <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> and <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a>.</p></li>
 </ol>
-<p><strong>Who has the bargaining power?</strong> The principal makes a take-it-or-leave-it offer, so she has all the bargaining power and the agent is held to his outside option. This is a simplification. If principals competed for agents, the agent would capture more of the surplus. The <em>shape</em> of the optimal contract, which is what we care about most, would not change. Whoever gets the surplus, it is still cheapest to induce effort with the contract we derive below. The case studies show that the prediction about <em>who gets the surplus</em> is the one that fails most often in practice.</p>
+<p><strong>Who has the bargaining power?</strong> The principal makes a take-it-or-leave-it offer, so she has all the bargaining power and the agent is held to his outside option. This is a simplification. If principals competed for agents, the agent would capture more of the surplus. The <em>shape</em> of the optimal contract would not change. This shape is what we care about most. Whoever gets the surplus, it is still cheapest to induce effort with the contract we derive below. The case studies show that the prediction about <em>who gets the surplus</em> is the one that fails most often in practice.</p>
 </section>
 <section id="information-commitment-and-the-gains-from-contracting">
 <h2><span class="section-number">4.2.8. </span>Information, commitment and the gains from contracting<a class="headerlink" href="#information-commitment-and-the-gains-from-contracting" title="Link to this heading">#</a></h2>
@@ -670,8 +681,8 @@ u\big(tw_1+(1-t)w_2\big) &gt; t\,u(w_1)+(1-t)\,u(w_2) = tz_1+(1-t)z_2 .
 <p class="admonition-title"><span class="caption-number">Assumption 4.4 </span> (Information and commitment)</p>
 <section class="assumption-content" id="proof-content">
 <ul class="simple">
-<li><p><strong>(a)</strong> The probabilities, the function <span class="math notranslate nohighlight">\(u\)</span>, the cost <span class="math notranslate nohighlight">\(c\)</span> and the outside option <span class="math notranslate nohighlight">\(\uo\)</span> are known to both parties when they sign.</p></li>
-<li><p><strong>(b)</strong> Output is observable and verifiable. The action is observed by the agent alone, except in <a class="reference internal" href="fb.html#sec-ha-fb"><span class="std std-ref">The first best: contractible actions</span></a>, where it is contractible.</p></li>
+<li><p><strong>(a)</strong> When they sign, both parties know the probabilities, the function <span class="math notranslate nohighlight">\(u\)</span>, the cost <span class="math notranslate nohighlight">\(c\)</span> and the outside option <span class="math notranslate nohighlight">\(\uo\)</span>.</p></li>
+<li><p><strong>(b)</strong> The outcome is observable and verifiable. The action is observed by the agent alone. The exception is <a class="reference internal" href="fb.html#sec-ha-fb"><span class="std std-ref">The first best: contractible actions</span></a>, where it is contractible.</p></li>
 <li><p><strong>(c)</strong> The principal makes one take-it-or-leave-it offer, and both parties are committed to the contract once it is signed.</p></li>
 </ul>
 </section>
@@ -690,22 +701,22 @@ u\big(tw_1+(1-t)w_2\big) &gt; t\,u(w_1)+(1-t)\,u(w_2) = tz_1+(1-t)z_2 .
 <section class="definition-content" id="proof-content">
 <p>A (subgame-perfect) equilibrium is a contract <span class="math notranslate nohighlight">\(w^*\)</span> and an agent strategy such that:</p>
 <ul class="simple">
-<li><p><strong>(a)</strong> for every contract <span class="math notranslate nohighlight">\(w\)</span>, the agent accepts if and only if his best expected payoff from accepting is at least <span class="math notranslate nohighlight">\(\uo\)</span>, and if he accepts he chooses an action that maximises <span class="math notranslate nohighlight">\(\E[u(w(y))\mid a]-c(a)\)</span>;</p></li>
+<li><p><strong>(a)</strong> for every contract <span class="math notranslate nohighlight">\(w\)</span>, the agent accepts if and only if his best expected payoff from accepting is at least <span class="math notranslate nohighlight">\(\uo\)</span>. If he accepts, he chooses an action that maximises <span class="math notranslate nohighlight">\(\E[u(w(y))\mid a]-c(a)\)</span>;</p></li>
 <li><p><strong>(b)</strong> given the agent’s strategy, <span class="math notranslate nohighlight">\(w^*\)</span> maximises the principal’s expected payoff.</p></li>
 </ul>
-<p><em>Tie-breaking.</em> When indifferent, the agent accepts, and takes the action the principal recommends.</p>
+<p><em>Tie-breaking.</em> When indifferent, the agent accepts and takes the action the principal recommends.</p>
 </section>
 </div><div class="proof remark admonition" id="hidden-actions-remark-2">
 <p class="admonition-title"><span class="caption-number">Remark 4.1 </span> (Why the tie-breaking rule is harmless)</p>
 <section class="remark-content" id="proof-content">
 <p>If the agent strictly preferred to reject, the principal could add an arbitrarily small <span class="math notranslate nohighlight">\(\varepsilon\)</span> to every <span class="math notranslate nohighlight">\(z_i\)</span> and he would accept. The rule just lets us write the limit of such contracts as an optimum rather than an infimum. The same is true for the action choice.</p>
 </section>
-</div><p>The equilibrium is found by backward induction, and in this model backward induction takes a particularly useful form, due to Grossman and Hart (1983). Rather than ask “what is the best contract?” in one go, we split the principal’s problem into two stages.</p>
+</div><p>The equilibrium is found by backward induction. In this model backward induction takes a particularly useful form, due to Grossman and Hart (1983). Rather than ask “what is the best contract?” in one go, we split the principal’s problem into two stages.</p>
 <div class="important admonition">
 <p class="admonition-title">Method: the two-stage method</p>
 <ul class="simple">
 <li><p><strong>Stage 1: implementation.</strong> For each action <span class="math notranslate nohighlight">\(a\)</span>, find the cheapest contract that <em>implements</em> <span class="math notranslate nohighlight">\(a\)</span>: one that the agent accepts and under which he chooses <span class="math notranslate nohighlight">\(a\)</span>. Call its expected cost <span class="math notranslate nohighlight">\(C(a)\)</span>.</p></li>
-<li><p><strong>Stage 2: selection.</strong> Choose the action that maximises expected output minus <span class="math notranslate nohighlight">\(C(a)\)</span>.</p></li>
+<li><p><strong>Stage 2: selection.</strong> Choose the action that maximises expected outcome minus <span class="math notranslate nohighlight">\(C(a)\)</span>.</p></li>
 </ul>
 <p>Stage 1 is a cost-minimisation problem, like a firm finding the cheapest way to produce a given quantity. Stage 2 compares benefits with costs. Every theorem in this chapter has this structure. Hidden action changes only Stage 1: it makes some actions more expensive to implement.</p>
 </div>
@@ -731,9 +742,9 @@ u\big(tw_1+(1-t)w_2\big) &gt; t\,u(w_1)+(1-t)\,u(w_2) = tz_1+(1-t)z_2 .
 <td><p>The contract specifies the action directly; the agent is fully insured</p></td>
 <td><p><a class="reference internal" href="fb.html#thm-ha-fb">Theorem 4.1</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Output is noisy</p></td>
-<td><p>Output reveals the action, so a contract on output works like a contract on the action</p></td>
-<td><p>Discussion after <a class="reference internal" href="#as-ha-prob">Assumption 4.1</a></p></td>
+<tr class="row-odd"><td><p>Outcome is noisy</p></td>
+<td><p>The outcome reveals the action, so a contract on the outcome works like a contract on the action</p></td>
+<td><p><a class="reference internal" href="#fig-ha-chance"><span class="std std-numref">Fig. 4.1</span></a>, and the discussion after <a class="reference internal" href="#as-ha-prob">Assumption 4.1</a></p></td>
 </tr>
 <tr class="row-even"><td><p>The agent is risk-averse (or protected by limited liability)</p></td>
 <td><p>The agent can bear all the risk at no cost; “selling the firm” to him achieves the first best</p></td>
@@ -775,7 +786,7 @@ u\big(tw_1+(1-t)w_2\big) &gt; t\,u(w_1)+(1-t)\,u(w_2) = tz_1+(1-t)z_2 .
 <td><p>To make sure that the wage after a bad outcome exists</p></td>
 <td><p>A floor on pay binds and the agent earns a rent (<a class="reference internal" href="gen.html#prop-ha-ll">Proposition 4.7</a>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Known costs, verifiable output, commitment (<a class="reference internal" href="#as-ha-info">Assumption 4.4</a>)</p></td>
+<tr class="row-odd"><td><p>Known costs, verifiable outcome, commitment (<a class="reference internal" href="#as-ha-info">Assumption 4.4</a>)</p></td>
 <td><p>To write the contract as two numbers, and to solve by backward induction</p></td>
 <td><p>Hidden information, manipulated measures, or renegotiation</p></td>
 </tr>

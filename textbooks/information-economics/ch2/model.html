@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/model';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -482,7 +482,7 @@
 </section>
 <section id="outcomes-and-lotteries">
 <h2><span class="section-number">3.2.2. </span>Outcomes and lotteries<a class="headerlink" href="#outcomes-and-lotteries" title="Link to this heading">#</a></h2>
-<p>Let <span class="math notranslate nohighlight">\(X\subseteq\R_+\)</span> be the set of possible outcomes: final wealth, profit, winnings. Until <a class="reference internal" href="gen.html#sec-cu-gen"><span class="std std-ref">Generalisations (optional)</span></a> we assume <span class="math notranslate nohighlight">\(X\)</span> is <em>finite</em>, which avoids measure-theoretic detail without losing any of the ideas.</p>
+<p>Let <span class="math notranslate nohighlight">\(X\subseteq\R_+\)</span> be the set of possible outcomes. An outcome may be final wealth, profit or winnings. Until <a class="reference internal" href="gen.html#sec-cu-gen"><span class="std std-ref">Generalisations (optional)</span></a> we assume <span class="math notranslate nohighlight">\(X\)</span> is <em>finite</em>, which avoids measure-theoretic detail without losing any of the ideas.</p>
 <div class="proof definition admonition" id="def-cu-lottery">
 <p class="admonition-title"><span class="caption-number">Definition 3.1 </span> (Lottery)</p>
 <section class="definition-content" id="proof-content">
@@ -547,8 +547,8 @@
 </section>
 </div><p><strong>What each axiom says.</strong></p>
 <ul class="simple">
-<li><p><strong>Completeness and transitivity</strong> are the same as in consumer theory: every pair of options can be ranked, and the ranking has no cycles. A decision maker with cyclic preferences can be turned into a “money pump”. She pays a little to swap <span class="math notranslate nohighlight">\(\rho\)</span> for <span class="math notranslate nohighlight">\(\pi\)</span>, then <span class="math notranslate nohighlight">\(\varphi\)</span> for <span class="math notranslate nohighlight">\(\rho\)</span>, and then <span class="math notranslate nohighlight">\(\pi\)</span> for <span class="math notranslate nohighlight">\(\varphi\)</span>. She can be led round and round in this way.</p></li>
-<li><p><strong>Continuity</strong> rules out lexicographic attitudes. If <span class="math notranslate nohighlight">\(\pi\)</span> is £100, <span class="math notranslate nohighlight">\(\rho\)</span> is £10 and <span class="math notranslate nohighlight">\(\varphi\)</span> is death, continuity says some small probability of death is acceptable in exchange for the extra £90. People do accept such risks (crossing a road to reach a cheaper shop), so the axiom is not as odd as it sounds.</p></li>
+<li><p><strong>Completeness and transitivity</strong> are the same as in consumer theory: every pair of options can be ranked, and the ranking has no cycles. A decision maker with cyclic preferences can be turned into a “money pump”. She pays a little to swap <span class="math notranslate nohighlight">\(\rho\)</span> for <span class="math notranslate nohighlight">\(\pi\)</span>. She then pays to swap <span class="math notranslate nohighlight">\(\varphi\)</span> for <span class="math notranslate nohighlight">\(\rho\)</span>, and then <span class="math notranslate nohighlight">\(\pi\)</span> for <span class="math notranslate nohighlight">\(\varphi\)</span>. She can be led round and round in this way.</p></li>
+<li><p><strong>Continuity</strong> rules out lexicographic attitudes. Suppose that <span class="math notranslate nohighlight">\(\pi\)</span> is £100, <span class="math notranslate nohighlight">\(\rho\)</span> is £10 and <span class="math notranslate nohighlight">\(\varphi\)</span> is death. Continuity says that some small probability of death is acceptable in exchange for the extra £90. People do accept such risks (crossing a road to reach a cheaper shop), so the axiom is not as odd as it sounds.</p></li>
 <li><p><strong>Independence</strong> is the axiom specific to uncertainty. Suppose that you prefer <span class="math notranslate nohighlight">\(\pi\)</span> to <span class="math notranslate nohighlight">\(\rho\)</span>. Now suppose that you face each of them only with probability <span class="math notranslate nohighlight">\(w\)</span>, and that with probability <span class="math notranslate nohighlight">\(1-w\)</span> you face the same lottery <span class="math notranslate nohighlight">\(\varphi\)</span> instead. You should still prefer the option with <span class="math notranslate nohighlight">\(\pi\)</span>. In the <span class="math notranslate nohighlight">\(1-w\)</span> event the two options give the same thing, so that event should not matter. It is the strongest and most disputed axiom. <a class="reference internal" href="cases.html#sec-cu-cases"><span class="std std-ref">The theory meets the data</span></a> shows how people violate it.</p></li>
 </ul>
 <div class="warning admonition">
@@ -568,7 +568,7 @@
 \[
 U(\pi)=\sum_{x\in X}\pi_x\,u(x)
 \]</div>
-<p>represents <span class="math notranslate nohighlight">\(\succsim\)</span>? If so, what does <span class="math notranslate nohighlight">\(u\)</span> tell us, and how unique is it?</p>
+<p>represents <span class="math notranslate nohighlight">\(\succsim\)</span>? If so, what does <span class="math notranslate nohighlight">\(u\)</span> tell us? How unique is it?</p>
 </section>
 <section id="a-running-example">
 <h2><span class="section-number">3.2.6. </span>A running example<a class="headerlink" href="#a-running-example" title="Link to this heading">#</a></h2>
@@ -580,7 +580,7 @@ U(\pi)=\sum_{x\in X}\pi_x\,u(x)
 \[
 \pi=\{81\circ\tfrac23;\ 24\circ\tfrac13\},\qquad \E[\pi]=62 .
 \]</div>
-<p>We will suppose that she evaluates wealth with <span class="math notranslate nohighlight">\(u(x)=\ln x\)</span>. Then her expected utility is <span class="math notranslate nohighlight">\(\frac23\ln81+\frac13\ln24=\ln\big(81^{2/3}\times24^{1/3}\big)=\ln54\)</span>, which is the utility of <span class="math notranslate nohighlight">\(54\)</span> for sure. So the lottery is worth the same to her as <span class="math notranslate nohighlight">\(54\)</span> for sure, <span class="math notranslate nohighlight">\(8\)</span> less than its average. That gap of <span class="math notranslate nohighlight">\(8\)</span> is the most she would pay, above the average loss, to be rid of the risk. The rest of the chapter explains each of these numbers.</p>
+<p>We will suppose that she evaluates wealth with <span class="math notranslate nohighlight">\(u(x)=\ln x\)</span>. Then her expected utility is <span class="math notranslate nohighlight">\(\frac23\ln81+\frac13\ln24=\ln\big(81^{2/3}\times24^{1/3}\big)=\ln54\)</span>, which is the utility of <span class="math notranslate nohighlight">\(54\)</span> for sure. So the lottery is worth the same to her as <span class="math notranslate nohighlight">\(54\)</span> for sure, <span class="math notranslate nohighlight">\(8\)</span> less than its average. The gap of <span class="math notranslate nohighlight">\(8\)</span> is the most she would pay to be rid of the risk, above the average loss. The rest of the chapter explains each of these numbers.</p>
 </section>
 </div><p><strong>What we leave out.</strong> We suppose that the policy pays exactly when this farmer’s own harvest fails. In practice it pays according to the rain at a weather station, which may be some distance from her fields. We return to this in <a class="reference internal" href="cases.html#sec-cu-cases"><span class="std std-ref">The theory meets the data</span></a>.</p>
 </section>

@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1b/firm';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -474,7 +474,7 @@
 <span id="sec-fi-firm"></span><h1><span class="section-number">2.2. </span>What a firm should maximise<a class="headerlink" href="#what-a-firm-should-maximise" title="Link to this heading">#</a></h1>
 <section id="a-firm-as-a-stream-of-cash-flows">
 <h2><span class="section-number">2.2.1. </span>A firm as a stream of cash flows<a class="headerlink" href="#a-firm-as-a-stream-of-cash-flows" title="Link to this heading">#</a></h2>
-<p>For the purposes of this chapter, a firm is described by the cash flows it pays to its owners. A decision of the firm, such as building a new plant, changes that stream. It lowers the payment to owners today, because the plant must be paid for. It raises payments in later years, when the plant produces. We write <span class="math notranslate nohighlight">\(\pi_t\)</span> for the net cash flow paid to the owners in year <span class="math notranslate nohighlight">\(t\)</span>, after all wages, materials and purchases of equipment have been paid.</p>
+<p>For the purposes of this chapter, a firm is described by the cash flows it pays to its owners. A decision of the firm changes that stream. Building a new plant is an example. It lowers the payment to owners today, because the plant must be paid for. It raises payments in later years, when the plant produces. We write <span class="math notranslate nohighlight">\(\pi_t\)</span> for the net cash flow paid to the owners in year <span class="math notranslate nohighlight">\(t\)</span>. It is what remains after all wages, materials and purchases of equipment have been paid.</p>
 <div class="proof assumption admonition" id="as-fi-market">
 <p class="admonition-title"><span class="caption-number">Assumption 2.1 </span> (A perfect capital market with known cash flows)</p>
 <section class="assumption-content" id="proof-content">
@@ -484,7 +484,7 @@
 </section>
 <section id="why-the-owners-agree">
 <h2><span class="section-number">2.2.2. </span>Why the owners agree<a class="headerlink" href="#why-the-owners-agree" title="Link to this heading">#</a></h2>
-<p>Suppose the firm has <span class="math notranslate nohighlight">\(n\)</span> owners, and owner <span class="math notranslate nohighlight">\(j\)</span> holds the share <span class="math notranslate nohighlight">\(\alpha_j\)</span> of the firm, so that she receives <span class="math notranslate nohighlight">\(\alpha_j\pi_t\)</span> in year <span class="math notranslate nohighlight">\(t\)</span>. Her other income is <span class="math notranslate nohighlight">\(x^j_t\)</span>, and her preferences over consumption plans may differ in any way from those of the other owners. The firm chooses among plans <span class="math notranslate nohighlight">\(\pi=(\pi_0,\pi_1,\dots,\pi_T)\)</span>.</p>
+<p>Suppose the firm has <span class="math notranslate nohighlight">\(n\)</span> owners. Owner <span class="math notranslate nohighlight">\(j\)</span> holds the share <span class="math notranslate nohighlight">\(\alpha_j\)</span> of the firm, so she receives <span class="math notranslate nohighlight">\(\alpha_j\pi_t\)</span> in year <span class="math notranslate nohighlight">\(t\)</span>. Her other income is <span class="math notranslate nohighlight">\(x^j_t\)</span>, and her preferences over consumption plans may differ in any way from those of the other owners. The firm chooses among plans <span class="math notranslate nohighlight">\(\pi=(\pi_0,\pi_1,\dots,\pi_T)\)</span>.</p>
 <div class="proof definition admonition" id="def-fi-pv">
 <p class="admonition-title"><span class="caption-number">Definition 2.1 </span> (Present value)</p>
 <section class="definition-content" id="proof-content">
@@ -497,7 +497,7 @@
 </div><div class="proof theorem admonition" id="thm-fi-unanimity">
 <p class="admonition-title"><span class="caption-number">Theorem 2.1 </span> (Unanimity among owners)</p>
 <section class="theorem-content" id="proof-content">
-<p>Under <a class="reference internal" href="#as-fi-market">Assumption 2.1</a>, every owner prefers plan <span class="math notranslate nohighlight">\(\pi\)</span> to plan <span class="math notranslate nohighlight">\(\pi'\)</span> whenever <span class="math notranslate nohighlight">\(\mathrm{PV}(\pi)&gt;\mathrm{PV}(\pi')\)</span>. Hence all owners, whatever their patience or their other income, want the firm to choose the plan with the highest present value.</p>
+<p>Under <a class="reference internal" href="#as-fi-market">Assumption 2.1</a>, every owner prefers plan <span class="math notranslate nohighlight">\(\pi\)</span> to plan <span class="math notranslate nohighlight">\(\pi'\)</span> whenever <span class="math notranslate nohighlight">\(\mathrm{PV}(\pi)&gt;\mathrm{PV}(\pi')\)</span>. Hence all owners want the firm to choose the plan with the highest present value. This is true whatever their patience or their other income.</p>
 </section>
 </div><div class="note admonition">
 <p class="admonition-title">What has to be shown</p>
@@ -526,7 +526,7 @@
 <p class="admonition-title">Questions readers often ask</p>
 <ul class="simple">
 <li><p><strong>Why not solve each owner’s problem and compare?</strong> Because we do not know her preferences, and the theorem must hold for all of them. Comparing budget sets avoids the need to know what she chooses.</p></li>
-<li><p><strong>Why does only the present value of the firm’s plan matter?</strong> Because she can borrow and lend at <span class="math notranslate nohighlight">\(r\)</span>, any stream of income can be converted into any other stream with the same present value. Two plans with equal present values therefore give her exactly the same options.</p></li>
+<li><p><strong>Why does only the present value of the firm’s plan matter?</strong> She can borrow and lend at <span class="math notranslate nohighlight">\(r\)</span>. Any stream of income can therefore be converted into any other stream with the same present value. Two plans with equal present values therefore give her exactly the same options.</p></li>
 <li><p><strong>Why does Step 2 mention a plan with more consumption at every date?</strong> To obtain a <em>strict</em> preference. A larger budget set contains such a plan, and an owner who prefers more to less strictly prefers it to anything she could afford before.</p></li>
 <li><p><strong>Where is the single interest rate used?</strong> In Step 1. With different rates for borrowing and lending, the budget is no longer one linear equation. The firm’s plan can then matter through its timing, and not only through its present value.</p></li>
 </ul>
@@ -536,12 +536,12 @@
 <ul class="simple">
 <li><p><em>Borrowing costs more than lending.</em> Owners who borrow and owners who lend may then prefer different plans (the pitfall below).</p></li>
 <li><p><em>Risky cash flows.</em> Present value is no longer well defined without a way to price risk, and owners who differ in their attitude to risk can disagree (<a class="reference internal" href="unc.html#sec-fi-unc"><span class="std std-ref">What the chapter assumes about the future</span></a>).</p></li>
-<li><p><em>An owner with no share.</em> If <span class="math notranslate nohighlight">\(\alpha_j=0\)</span>, the firm’s plan does not enter her budget, and she is indifferent. The theorem’s strict preference needs <span class="math notranslate nohighlight">\(\alpha_j&gt;0\)</span>.</p></li>
+<li><p><em>An owner with no share.</em> If <span class="math notranslate nohighlight">\(\alpha_j=0\)</span>, the firm’s plan does not enter her budget. She is then indifferent. The theorem’s strict preference needs <span class="math notranslate nohighlight">\(\alpha_j&gt;0\)</span>.</p></li>
 </ul>
 </div>
 <div class="important admonition">
 <p class="admonition-title">The idea to keep</p>
-<p>When a conclusion must hold for everyone, whatever their tastes, compare the sets of options people face rather than the choices they make. A larger set of options is better for anyone who prefers more to less. The same idea proves <a class="reference internal" href="../ch1/rate.html#prop-fm-stay">Proposition 1.2</a>.</p>
+<p>Some conclusions must hold for everyone, whatever their tastes. To prove one, compare the sets of options people face rather than the choices they make. A larger set of options is better for anyone who prefers more to less. The same idea proves <a class="reference internal" href="../ch1/rate.html#prop-fm-stay">Proposition 1.2</a>.</p>
 </div>
 <p><strong>Interpretation.</strong> Two owners may want very different things from life. One may wish to spend heavily now. Another may be saving for retirement. Neither cares <em>when</em> the firm pays out, because each can use the capital market to reshape the firm’s payments into the pattern she prefers. What each does care about is <em>how much</em> the firm’s payments are worth, since that sets the size of her budget. This is why a company with thousands of shareholders can give its managers a single instruction: choose the plans with the highest present value. The theorem is the many-owner version of <a class="reference internal" href="../ch1/gen.html#thm-fm-fisher">Theorem 1.3</a>.</p>
 <div class="warning admonition">

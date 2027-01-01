@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/saving';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -485,12 +485,12 @@
 </section>
 </div><div class="note admonition">
 <p class="admonition-title">What has to be shown</p>
-<p>The theorem makes four claims. First, a best plan exists. Second, there is only one. Third, it is interior, so that she consumes something in both periods. Fourth, a plan is the best one exactly when it lies on the budget line and satisfies the Euler equation. The last claim has two directions. The Euler equation must hold at the optimum (necessity), and any plan on the budget line that satisfies it must be the optimum (sufficiency).</p>
+<p>The theorem makes four claims. First, a best plan exists. Second, there is only one. Third, the plan is interior. This means that she consumes something in both periods. Fourth, a plan is the best one exactly when it lies on the budget line and satisfies the Euler equation. The last claim has two directions. The Euler equation must hold at the optimum (necessity), and any plan on the budget line that satisfies it must be the optimum (sufficiency).</p>
 </div>
-<p><strong>Finding the answer first.</strong> In <a class="reference internal" href="#fig-fm-budget"><span class="std std-numref">Fig. 1.1</span></a> the best plan is where an indifference curve just touches the budget line. The slope of the indifference curve is <span class="math notranslate nohighlight">\(u'(c_0)/\big(\delta u'(c_1)\big)\)</span> and the slope of the budget line is <span class="math notranslate nohighlight">\(1+r\)</span>, so the tangency condition is the Euler equation. The proof has to show that this tangency exists, is unique, and is the highest point of utility on the line.</p>
+<p><strong>Finding the answer first.</strong> In <a class="reference internal" href="#fig-fm-budget"><span class="std std-numref">Fig. 1.1</span></a> the best plan is where an indifference curve just touches the budget line. The slope of the indifference curve is <span class="math notranslate nohighlight">\(u'(c_0)/\big(\delta u'(c_1)\big)\)</span> and the slope of the budget line is <span class="math notranslate nohighlight">\(1+r\)</span>, so the tangency condition is the Euler equation. The proof has to show three things about this tangency. It exists, it is unique, and it is the highest point of utility on the line.</p>
 <div class="dropdown tip admonition">
 <p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-fm-euler">Theorem 1.1</a>)</p>
-<p>Substitute the budget into the objective, so that the problem has one choice variable. Then show the objective is strictly concave, so the first-order condition is both necessary and sufficient, and the solution unique.</p>
+<p>Substitute the budget into the objective, so that the problem has one choice variable. Then show that the objective is strictly concave. The first-order condition is then both necessary and sufficient, and the solution is unique.</p>
 </div>
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#thm-fm-euler">Theorem 1.1</a></p>
@@ -500,7 +500,7 @@
 <p>Every plan on the budget line is described by its <span class="math notranslate nohighlight">\(c_0\)</span>. Plans below the line waste money, since <span class="math notranslate nohighlight">\(u\)</span> is strictly increasing.</p>
 </div>
 <p><strong>Step 2: strict concavity.</strong> <span class="math notranslate nohighlight">\(V''(c_0)=u''(c_0)+\delta(1+r)^2u''(c_1)&lt;0\)</span>, since <span class="math notranslate nohighlight">\(u''&lt;0\)</span>.</p>
-<p><strong>Step 3: an interior solution exists.</strong> As <span class="math notranslate nohighlight">\(c_0\to0\)</span>, <span class="math notranslate nohighlight">\(u'(c_0)\to\infty\)</span>, so <span class="math notranslate nohighlight">\(V'&gt;0\)</span>. As <span class="math notranslate nohighlight">\(c_0\to W\)</span>, <span class="math notranslate nohighlight">\(c_1\to0\)</span> and <span class="math notranslate nohighlight">\(V'\to-\infty\)</span>. Since <span class="math notranslate nohighlight">\(V'\)</span> is continuous and strictly decreasing, it has exactly one zero.</p>
+<p><strong>Step 3: an interior solution exists.</strong> As <span class="math notranslate nohighlight">\(c_0\to0\)</span> we have <span class="math notranslate nohighlight">\(u'(c_0)\to\infty\)</span>, so <span class="math notranslate nohighlight">\(V'&gt;0\)</span>. As <span class="math notranslate nohighlight">\(c_0\to W\)</span>, <span class="math notranslate nohighlight">\(c_1\to0\)</span> and <span class="math notranslate nohighlight">\(V'\to-\infty\)</span>. Since <span class="math notranslate nohighlight">\(V'\)</span> is continuous and strictly decreasing, it has exactly one zero.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
 <p>This is “sign the derivative”: we locate the optimum by the sign of <span class="math notranslate nohighlight">\(V'\)</span> on either side of it, which proves existence and uniqueness at once.</p>
@@ -511,7 +511,7 @@
 <p class="admonition-title">Questions readers often ask</p>
 <ul class="simple">
 <li><p><strong>Why substitute the budget constraint into the objective?</strong> It turns a problem with two variables and a constraint into a problem with one variable and no constraint. We can then study it with a single derivative. It is valid because she never wastes money: a plan below the budget line is beaten by one on it.</p></li>
-<li><p><strong>Why prove strict concavity before using the first-order condition?</strong> A first-order condition is satisfied at maxima, minima and points of inflection. Strict concavity rules out the last two, so the condition is sufficient as well as necessary, and there can be only one solution.</p></li>
+<li><p><strong>Why prove strict concavity before using the first-order condition?</strong> A first-order condition is satisfied at maxima, minima and points of inflection. Strict concavity rules out the last two. The condition is therefore sufficient as well as necessary, and there can be only one solution.</p></li>
 <li><p><strong>Where is the assumption <span class="math notranslate nohighlight">\(u'(c)\to\infty\)</span> as <span class="math notranslate nohighlight">\(c\to0\)</span> used?</strong> In Step 3. It makes <span class="math notranslate nohighlight">\(V'\)</span> positive near <span class="math notranslate nohighlight">\(c_0=0\)</span> and negative near <span class="math notranslate nohighlight">\(c_0=W\)</span>, so the zero of <span class="math notranslate nohighlight">\(V'\)</span> lies strictly inside the interval. Without it, the best plan could be at a corner.</p></li>
 <li><p><strong>Why does a continuous, strictly decreasing <span class="math notranslate nohighlight">\(V'\)</span> have exactly one zero?</strong> It changes sign, so it has a zero by the intermediate value theorem. It cannot have two, because it is strictly decreasing.</p></li>
 </ul>
@@ -519,21 +519,21 @@
 <div class="seealso admonition">
 <p class="admonition-title">Changing the argument</p>
 <ul class="simple">
-<li><p><em>Linear utility.</em> Then <span class="math notranslate nohighlight">\(V\)</span> is linear, Step 2 fails, and the consumer puts everything into whichever period is cheaper in terms of <span class="math notranslate nohighlight">\(\delta(1+r)\)</span>. There is no smoothing.</p></li>
-<li><p><em>No condition on <span class="math notranslate nohighlight">\(u'\)</span> near zero.</em> Step 3 fails, and the optimum can be at a corner, with nothing consumed in one period.</p></li>
+<li><p><em>Linear utility.</em> Then <span class="math notranslate nohighlight">\(V\)</span> is linear and Step 2 fails. The consumer puts everything into whichever period is cheaper in terms of <span class="math notranslate nohighlight">\(\delta(1+r)\)</span>. There is no smoothing.</p></li>
+<li><p><em>No condition on <span class="math notranslate nohighlight">\(u'\)</span> near zero.</em> Step 3 fails. The optimum can be at a corner, where nothing is consumed in one period.</p></li>
 <li><p><em>Different rates for borrowing and lending.</em> The budget line then has a kink at the endowment, and <span class="math notranslate nohighlight">\(V\)</span> is not differentiable there. The endowment itself can be the best plan for a range of tastes (<a class="reference internal" href="gen.html#prop-fm-kink">Proposition 1.15</a>).</p></li>
 <li><p><em>Many periods.</em> The same argument applied to each pair of adjacent periods gives an Euler equation for each pair.</p></li>
 </ul>
 </div>
 <div class="important admonition">
 <p class="admonition-title">The idea to keep</p>
-<p>Reduce the problem to one variable, show that the objective is strictly concave, and locate the maximum by the sign of the derivative. The sign of <span class="math notranslate nohighlight">\(V'\)</span> at a single point then tells us on which side of that point the optimum lies. This is how <a class="reference internal" href="#prop-fm-lender">Proposition 1.1</a> decides who lends without solving for anything.</p>
+<p>Reduce the problem to one variable and show that the objective is strictly concave. Then locate the maximum by the sign of the derivative. The sign of <span class="math notranslate nohighlight">\(V'\)</span> at a single point then tells us on which side of that point the optimum lies. This is how <a class="reference internal" href="#prop-fm-lender">Proposition 1.1</a> decides who lends without solving for anything.</p>
 </div>
-<p><strong>Interpretation.</strong> The left side is the marginal rate of substitution: how many pounds tomorrow she would give up for one more pound today. The right side is what the market charges, adjusted for impatience. If <span class="math notranslate nohighlight">\(\delta(1+r)=1\)</span>, the Euler equation says <span class="math notranslate nohighlight">\(u'(c_0^*)=u'(c_1^*)\)</span>, so <span class="math notranslate nohighlight">\(c_0^*=c_1^*\)</span>. She consumes the same amount in both periods, however unevenly her income arrives. Because <span class="math notranslate nohighlight">\(u\)</span> is concave, a pound is worth more in the period when she has less. She therefore moves income from the rich period to the poor one. This is <em>consumption smoothing</em>.</p>
+<p><strong>Interpretation.</strong> The left side is the marginal rate of substitution: how many pounds tomorrow she would give up for one more pound today. The right side is what the market charges, adjusted for impatience. If <span class="math notranslate nohighlight">\(\delta(1+r)=1\)</span>, the Euler equation says <span class="math notranslate nohighlight">\(u'(c_0^*)=u'(c_1^*)\)</span>. It follows that <span class="math notranslate nohighlight">\(c_0^*=c_1^*\)</span>. She consumes the same amount in both periods, however unevenly her income arrives. Because <span class="math notranslate nohighlight">\(u\)</span> is concave, a pound is worth more in the period when she has less. She therefore moves income from the rich period to the poor one. This is <em>consumption smoothing</em>.</p>
 <div class="proof example admonition" id="ex-fm-alice-opt">
 <p class="admonition-title"><span class="caption-number">Example 1.2 </span> (Maya’s best plan)</p>
 <section class="example-content" id="proof-content">
-<p>In <a class="reference internal" href="model.html#ex-fm-alice">Example 1.1</a>, <span class="math notranslate nohighlight">\(\delta(1+r)=0.8\times1.25=1\)</span>, so <span class="math notranslate nohighlight">\(c_0^*=c_1^*=c\)</span> with <span class="math notranslate nohighlight">\(c+c/1.25=10.8\)</span>, giving <span class="math notranslate nohighlight">\(c=6\)</span>. She saves <span class="math notranslate nohighlight">\(10-6=4\)</span>, which becomes <span class="math notranslate nohighlight">\(5\)</span> tomorrow and is added to the <span class="math notranslate nohighlight">\(1\)</span> that she earns then. Her utility rises from <span class="math notranslate nohighlight">\(-0.9\)</span> to <span class="math notranslate nohighlight">\(-\frac16-0.8\times\frac16=-0.3\)</span>.</p>
+<p>In <a class="reference internal" href="model.html#ex-fm-alice">Example 1.1</a>, we have <span class="math notranslate nohighlight">\(\delta(1+r)=0.8\times1.25=1\)</span>. Therefore <span class="math notranslate nohighlight">\(c_0^*=c_1^*=c\)</span> with <span class="math notranslate nohighlight">\(c+c/1.25=10.8\)</span>, which gives <span class="math notranslate nohighlight">\(c=6\)</span>. She saves <span class="math notranslate nohighlight">\(10-6=4\)</span>, which becomes <span class="math notranslate nohighlight">\(5\)</span> tomorrow and is added to the <span class="math notranslate nohighlight">\(1\)</span> that she earns then. Her utility rises from <span class="math notranslate nohighlight">\(-0.9\)</span> to <span class="math notranslate nohighlight">\(-\frac16-0.8\times\frac16=-0.3\)</span>.</p>
 </section>
 </div><figure class="align-default" id="fig-fm-budget">
 <a class="reference internal image-reference" href="../_images/factor-markets-figure-1.svg"><img alt="../_images/factor-markets-figure-1.svg" src="../_images/factor-markets-figure-1.svg" style="width: 80%;" />
@@ -554,23 +554,23 @@
 <div class="proof proposition admonition" id="prop-fm-lender">
 <p class="admonition-title"><span class="caption-number">Proposition 1.1 </span> (Who lends)</p>
 <section class="proposition-content" id="proof-content">
-<p>Under <a class="reference internal" href="model.html#as-fm-endow">Assumption 1.1</a> and <a class="reference internal" href="model.html#as-fm-pref">Assumption 1.2</a>, the consumer is a net lender (<span class="math notranslate nohighlight">\(s_0^*&gt;0\)</span>) if and only if, at her endowment,</p>
+<p>Suppose that <a class="reference internal" href="model.html#as-fm-endow">Assumption 1.1</a> and <a class="reference internal" href="model.html#as-fm-pref">Assumption 1.2</a> hold. The consumer is a net lender (<span class="math notranslate nohighlight">\(s_0^*&gt;0\)</span>) if and only if the following inequality holds at her endowment:</p>
 <div class="math notranslate nohighlight">
 \[
-\frac{u'(x_0)}{\delta\,u'(x_1)}&lt;1+r ,
+\frac{u'(x_0)}{\delta\,u'(x_1)}&lt;1+r .
 \]</div>
-<p>a net borrower if and only if the inequality is reversed, and consumes her income if it holds with equality.</p>
+<p>She is a net borrower if and only if the inequality is reversed. She consumes her income if it holds with equality.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fm-lender">Proposition 1.1</a></p>
-<p><strong>Step 1: the sign of <span class="math notranslate nohighlight">\(V'\)</span> at the endowment.</strong> With <span class="math notranslate nohighlight">\(V\)</span> as in the proof of <a class="reference internal" href="#thm-fm-euler">Theorem 1.1</a>, <span class="math notranslate nohighlight">\(V'(x_0)=u'(x_0)-\delta(1+r)u'(x_1)\)</span>, which is negative exactly when the inequality holds.</p>
+<p><strong>Step 1: the sign of <span class="math notranslate nohighlight">\(V'\)</span> at the endowment.</strong> With <span class="math notranslate nohighlight">\(V\)</span> as in the proof of <a class="reference internal" href="#thm-fm-euler">Theorem 1.1</a>, we have <span class="math notranslate nohighlight">\(V'(x_0)=u'(x_0)-\delta(1+r)u'(x_1)\)</span>. This is negative exactly when the inequality holds.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
 <p>At <span class="math notranslate nohighlight">\(c_0=x_0\)</span> she neither saves nor borrows, so <span class="math notranslate nohighlight">\(c_1=x_1\)</span>.</p>
 </div>
-<p><strong>Step 2: compare with the optimum.</strong> <span class="math notranslate nohighlight">\(V'\)</span> is strictly decreasing and <span class="math notranslate nohighlight">\(V'(c_0^*)=0\)</span>. So <span class="math notranslate nohighlight">\(V'(x_0)&lt;0\)</span> if and only if <span class="math notranslate nohighlight">\(x_0&gt;c_0^*\)</span>, that is, <span class="math notranslate nohighlight">\(s_0^*&gt;0\)</span>. The other two cases follow in the same way.</p>
+<p><strong>Step 2: compare with the optimum.</strong> <span class="math notranslate nohighlight">\(V'\)</span> is strictly decreasing and <span class="math notranslate nohighlight">\(V'(c_0^*)=0\)</span>. So <span class="math notranslate nohighlight">\(V'(x_0)&lt;0\)</span> if and only if <span class="math notranslate nohighlight">\(x_0&gt;c_0^*\)</span>. This is the same as <span class="math notranslate nohighlight">\(s_0^*&gt;0\)</span>. The other two cases follow in the same way.</p>
 </div>
-<p><strong>Interpretation.</strong> The left side is the slope of her indifference curve at the endowment. If it is flatter than the budget line, today is plentiful relative to tomorrow, and she lends (T2). A lower <span class="math notranslate nohighlight">\(\delta\)</span> raises the left side, so a more impatient consumer is more likely to borrow. In our example <span class="math notranslate nohighlight">\(u'(c)=1/c^2\)</span>, so the left side is <span class="math notranslate nohighlight">\((x_1/x_0)^2/0.8\)</span>. It is <span class="math notranslate nohighlight">\(0.0125\)</span> for Maya, who lends, and <span class="math notranslate nohighlight">\(37.8\)</span> for Sam, who borrows.</p>
+<p><strong>Interpretation.</strong> The left side is the slope of her indifference curve at the endowment. If it is flatter than the budget line, today is plentiful relative to tomorrow. She then lends (T2). A lower <span class="math notranslate nohighlight">\(\delta\)</span> raises the left side, so a more impatient consumer is more likely to borrow. In our example <span class="math notranslate nohighlight">\(u'(c)=1/c^2\)</span>, so the left side is <span class="math notranslate nohighlight">\((x_1/x_0)^2/0.8\)</span>. It is <span class="math notranslate nohighlight">\(0.0125\)</span> for Maya, who lends. It is <span class="math notranslate nohighlight">\(37.8\)</span> for Sam, who borrows.</p>
 </section>
 </section>
 

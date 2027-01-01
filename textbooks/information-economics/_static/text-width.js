@@ -1,7 +1,7 @@
 /* Text-width switch for the Information Economics textbook.
    Adds a small "Text width" control (bottom right) to Jupyter Book pages,
    PreTeXt pages and the standalone interactive pages. The reader's choice is
-   remembered in this browser. Edit WIDTHS to change the presets. */
+   remembered in this browser; until then pages open in 'wide'. Edit WIDTHS to change the presets. */
 (function () {
   var KEY = 'ie-text-width';
   var ORDER = ['narrow', 'standard', 'wide', 'full'];
@@ -10,7 +10,7 @@
      theme's own width */
   var WIDTHS = { narrow: '36rem', wide: '72rem', full: 'none' };
 
-  function get() { try { return localStorage.getItem(KEY) || 'standard'; } catch (e) { return 'standard'; } }
+  function get() { try { return localStorage.getItem(KEY) || 'wide'; } catch (e) { return 'wide'; } }
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function apply(v) { document.documentElement.setAttribute('data-ie-width', v); }
   apply(get());

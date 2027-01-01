@@ -1,10 +1,15 @@
 /* =====================================================================
    Information Economics: essay theme for both websites.
-   Light Roboto Serif for reading, Google Sans Flex for labels (both SIL
-   Open Font License, bundled in fonts/), charcoal ink, grey secondary
+   TeX Gyre Pagella (Palatino) for reading, as in the PDF and the research
+   papers; Google Sans Flex for labels; Roboto Serif only in lecture slides.
+   All fonts are free and bundled in fonts/. Charcoal ink, grey secondary
    text, thin grey rules and a pale rose wash. Used by Jupyter Book
    (html_css_files) and PreTeXt (injected by tools/prepare_pretext_web.py).
    ===================================================================== */
+@font-face{font-family:"Pagella";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pagella-regular.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/pagella-italic.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/pagella-bold.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-style:italic;font-weight:700;font-display:swap;src:url(fonts/pagella-bolditalic.woff2) format("woff2")}
 @font-face{font-family:"Roboto Serif";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/roboto-serif-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:"Roboto Serif";font-style:italic;font-weight:300;font-display:swap;src:url(fonts/roboto-serif-latin-300-italic.woff2) format("woff2")}
 @font-face{font-family:"Roboto Serif";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/roboto-serif-latin-500-normal.woff2) format("woff2")}
@@ -19,7 +24,7 @@
   --ie-ink:#2F3034; --ie-muted:#6D6E71; --ie-rule:#D6D6D6;
   --ie-wash:#FAF2F5; --ie-edge:#EBCFDB; --ie-accent:#8C2F5A; --ie-head:#18181B;
   --ie-teal:#1A7F6E; --ie-amber:#B7791F; --ie-red:#B03A2E;
-  --ie-serif:"Roboto Serif", Georgia, "Times New Roman", serif;
+  --ie-serif:"Pagella", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
   --ie-sans:"Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -37,10 +42,16 @@ html[data-theme="light"], html:not([data-theme]){
   --pst-color-on-background:#FFFFFF;
   --pst-color-surface:var(--ie-wash);
 }
-html{--pst-font-weight-heading:500}
-.bd-article, .bd-article p, .bd-article li{font-weight:300; letter-spacing:.01em; line-height:1.6}
-.bd-article strong, .bd-article b, .bd-article th{font-weight:600}
-.bd-article h1, .bd-article h2, .bd-article h3, .bd-article h4{font-weight:500; letter-spacing:-.01em; color:var(--ie-ink)}
+html{--pst-font-weight-heading:400}
+/* reading size and spacing of the papers: 18px, open lines, old-style figures */
+.bd-article{font-size:18px; font-variant-numeric:oldstyle-nums}
+.bd-article table{font-variant-numeric:lining-nums}
+.bd-article, .bd-article p, .bd-article li{font-weight:400; letter-spacing:0; line-height:1.58}
+/* the lecture slides keep their own type */
+.ie-deck{--ie-serif:"Roboto Serif", Georgia, "Times New Roman", serif; font-variant-numeric:normal}
+.ie-deck p, .ie-deck li{font-weight:300; letter-spacing:.01em; line-height:1.6}
+.bd-article strong, .bd-article b, .bd-article th{font-weight:700}
+.bd-article h1, .bd-article h2, .bd-article h3, .bd-article h4{font-weight:400; letter-spacing:0; color:var(--ie-ink)}
 .bd-article h1{font-size:2rem; border-bottom:1px solid var(--ie-rule); padding-bottom:.4rem}
 .bd-article h2{font-size:1.45rem; margin-top:2.6rem}
 .bd-article h3{font-size:1.15rem; margin-top:2rem}
@@ -97,7 +108,7 @@ figcaption, .caption{font-size:.92em; color:var(--ie-muted)}
   --link-text-color:var(--ie-accent);
   --block-border-color:var(--ie-rule);
 }
-.pretext .ptx-content, .pretext .ptx-content p, .pretext .ptx-content li{font-family:var(--ie-serif); font-weight:300; color:var(--ie-ink); letter-spacing:.01em; line-height:1.6}
+.pretext .ptx-content, .pretext .ptx-content p, .pretext .ptx-content li{font-family:var(--ie-serif); font-weight:400; color:var(--ie-ink); letter-spacing:0; line-height:1.58}
 .pretext .ptx-content b, .pretext .ptx-content strong, .pretext .ptx-content .bold, .pretext .ptx-content th{font-weight:600}
 .pretext .ptx-content .heading, .pretext .ptx-content h1, .pretext .ptx-content h2, .pretext .ptx-content h3, .pretext .ptx-content h4{font-family:var(--ie-serif); font-weight:500; color:var(--ie-ink)}
 .pretext .ptx-content section > .heading{border-bottom:0}

@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch0/build';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -480,7 +480,7 @@
 <li><p><strong>Assumptions.</strong> Decide what to hold fixed, and state it precisely. Some assumptions describe the environment, such as two periods or two types of worker. Others describe how people choose. These are called <em>axioms</em>, and the axioms of expected utility in <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> are an example.</p></li>
 <li><p><strong>Preferences.</strong> Say what each person wants: a utility function, and later an expected utility function. People are assumed to choose the best option they can afford, given what they know.</p></li>
 <li><p><strong>Equilibrium.</strong> Find what everyone does, given what everyone else does. With one decision maker, this is just her best choice. With many, it is a situation in which no one wants to change their choice. An example is a price at which buyers and sellers of used cars both trade willingly (<a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a>).</p></li>
-<li><p><strong>Results.</strong> State what follows exactly, as lemmas, propositions and theorems, and prove them. Then ask what the results predict, and whether the predictions hold.</p></li>
+<li><p><strong>Results.</strong> State exactly what follows. Write it as lemmas, propositions and theorems, and prove them. Then ask what the results predict, and whether the predictions hold.</p></li>
 </ol>
 </section>
 <section id="the-five-steps-for-the-tax-on-sugary-drinks">
@@ -490,9 +490,9 @@
 <p class="admonition-title"><span class="caption-number">Example 1 </span> (A model of the tax on sugary drinks)</p>
 <section class="example-content" id="proof-content">
 <p><strong>Question.</strong> By how much does a 20% rise in the price of cola reduce the amount that the student drinks?</p>
-<p><strong>Assumptions.</strong> She has a weekly income <span class="math notranslate nohighlight">\(m\)</span>. She spends it on cola <span class="math notranslate nohighlight">\(x\)</span>, at price <span class="math notranslate nohighlight">\(p\)</span> per bottle, and on everything else <span class="math notranslate nohighlight">\(y\)</span>, at price <span class="math notranslate nohighlight">\(1\)</span>. Her workload is fixed, and so is her stress. We summarise it by a number <span class="math notranslate nohighlight">\(a&gt;0\)</span>, which measures how much she values cola. Her income is fixed at <span class="math notranslate nohighlight">\(m\ge a\)</span>.</p>
+<p><strong>Assumptions.</strong> She has a weekly income <span class="math notranslate nohighlight">\(m\)</span>. She spends it on cola and on everything else. She buys <span class="math notranslate nohighlight">\(x\)</span> bottles of cola at price <span class="math notranslate nohighlight">\(p\)</span> each. She buys an amount <span class="math notranslate nohighlight">\(y\)</span> of everything else at price <span class="math notranslate nohighlight">\(1\)</span>. Her workload is fixed, and so is her stress. We summarise it by a number <span class="math notranslate nohighlight">\(a&gt;0\)</span>, which measures how much she values cola. Her income is fixed at <span class="math notranslate nohighlight">\(m\ge a\)</span>.</p>
 <p><strong>Preferences.</strong> Her utility is <span class="math notranslate nohighlight">\(u(x,y)=a\ln x+y\)</span>, and she chooses <span class="math notranslate nohighlight">\((x,y)\)</span> to maximise it subject to the budget <span class="math notranslate nohighlight">\(px+y=m\)</span>.</p>
-<p><strong>Equilibrium.</strong> There is one decision maker, so equilibrium is her best choice. Substituting <span class="math notranslate nohighlight">\(y=m-px\)</span>, she maximises <span class="math notranslate nohighlight">\(a\ln x+m-px\)</span>. The derivative is <span class="math notranslate nohighlight">\(a/x-p\)</span>, which is positive for small <span class="math notranslate nohighlight">\(x\)</span> and negative for large <span class="math notranslate nohighlight">\(x\)</span>, so the best choice sets it to zero:</p>
+<p><strong>Equilibrium.</strong> There is one decision maker, so equilibrium is her best choice. Substituting <span class="math notranslate nohighlight">\(y=m-px\)</span>, she maximises <span class="math notranslate nohighlight">\(a\ln x+m-px\)</span>. The derivative is <span class="math notranslate nohighlight">\(a/x-p\)</span>. It is positive for small <span class="math notranslate nohighlight">\(x\)</span> and negative for large <span class="math notranslate nohighlight">\(x\)</span>. The best choice therefore sets it to zero:</p>
 <div class="math notranslate nohighlight">
 \[
 x^*(p)=\frac{a}{p},\qquad y^*=m-a .
@@ -506,10 +506,10 @@ x^*(p)=\frac{a}{p},\qquad y^*=m-a .
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-em-cig">Proposition 1</a></p>
-<p>By <a class="reference internal" href="#ex-em-cig">Example 1</a>, <span class="math notranslate nohighlight">\(x^*(1.2p)/x^*(p)=(a/1.2p)/(a/p)=1/1.2=5/6\)</span>, so consumption falls by <span class="math notranslate nohighlight">\(1-5/6=1/6\)</span>. Neither <span class="math notranslate nohighlight">\(m\)</span> nor <span class="math notranslate nohighlight">\(a\)</span> appears in the ratio.</p>
+<p>By <a class="reference internal" href="#ex-em-cig">Example 1</a>, <span class="math notranslate nohighlight">\(x^*(1.2p)/x^*(p)=(a/1.2p)/(a/p)=1/1.2=5/6\)</span>. Consumption therefore falls by <span class="math notranslate nohighlight">\(1-5/6=1/6\)</span>. Neither <span class="math notranslate nohighlight">\(m\)</span> nor <span class="math notranslate nohighlight">\(a\)</span> appears in the ratio.</p>
 </div>
-<p>Now put the student’s exams back in. Suppose <span class="math notranslate nohighlight">\(a=6\)</span> and <span class="math notranslate nohighlight">\(p=1\)</span>, so she buys <span class="math notranslate nohighlight">\(x^*=6\)</span> bottles a week. Next term the price rises to <span class="math notranslate nohighlight">\(1.20\)</span>, and her exams raise <span class="math notranslate nohighlight">\(a\)</span> to <span class="math notranslate nohighlight">\(8.4\)</span>. She then buys <span class="math notranslate nohighlight">\(8.4/1.2=7\)</span> bottles. An analyst who compares this term with next, as question A does, sees consumption <em>rise</em> after the tax and concludes that the tax failed. The model separates the two effects: the price alone takes her from <span class="math notranslate nohighlight">\(6\)</span> bottles to <span class="math notranslate nohighlight">\(5\)</span>, and the exams alone from <span class="math notranslate nohighlight">\(5\)</span> to <span class="math notranslate nohighlight">\(7\)</span>.</p>
-<p>Two points are worth noticing. First, the model made a prediction that could be wrong: a fall of exactly one sixth. Second, part of that prediction comes from the form of utility chosen. With <span class="math notranslate nohighlight">\(u=a\ln x+y\)</span>, extra income is spent entirely on other goods, so income has no effect on what she drinks. The model has therefore shut down the income channel through its choice of preferences, and not only through its stated assumptions. Knowing which assumption produces which conclusion is habit (T2), and it is the most important skill this book tries to teach.</p>
+<p>Now put the student’s exams back in. Suppose <span class="math notranslate nohighlight">\(a=6\)</span> and <span class="math notranslate nohighlight">\(p=1\)</span>, so she buys <span class="math notranslate nohighlight">\(x^*=6\)</span> bottles a week. Next term the price rises to <span class="math notranslate nohighlight">\(1.20\)</span>, and her exams raise <span class="math notranslate nohighlight">\(a\)</span> to <span class="math notranslate nohighlight">\(8.4\)</span>. She then buys <span class="math notranslate nohighlight">\(8.4/1.2=7\)</span> bottles. An analyst who follows question A compares this term with next. This analyst sees consumption <em>rise</em> after the tax and concludes that the tax failed. The model separates the two effects: the price alone takes her from <span class="math notranslate nohighlight">\(6\)</span> bottles to <span class="math notranslate nohighlight">\(5\)</span>, and the exams alone from <span class="math notranslate nohighlight">\(5\)</span> to <span class="math notranslate nohighlight">\(7\)</span>.</p>
+<p>Two points are worth noticing. First, the model made a prediction that could be wrong: a fall of exactly one sixth. Second, part of that prediction comes from the form of utility chosen. With <span class="math notranslate nohighlight">\(u=a\ln x+y\)</span>, extra income is spent entirely on other goods. Income therefore has no effect on what she drinks. The model has therefore shut down the income channel through its choice of preferences, and not only through its stated assumptions. Knowing which assumption produces which conclusion is habit (T2), and it is the most important skill this book tries to teach.</p>
 </section>
 </section>
 

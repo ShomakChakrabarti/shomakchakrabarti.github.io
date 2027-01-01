@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/math';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -475,8 +475,8 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="the-kuhntucker-conditions-for-the-contract">
 <span id="sec-ha-math"></span><h1><span class="section-number">4.8. </span>The Kuhn–Tucker conditions for the contract<a class="headerlink" href="#the-kuhntucker-conditions-for-the-contract" title="Link to this heading">#</a></h1>
-<p><strong>How to use this section.</strong> We will not cover this section in detail in the lectures. You should still be able to follow it. It uses the tools of your earlier courses, and every step is written out. Read it slowly, with a pen and paper, after you have understood the main results of the chapter.</p>
-<p>The proofs of <a class="reference internal" href="fb.html#thm-ha-fb">Theorem 4.1</a> and <a class="reference internal" href="sb.html#thm-ha-sb">Theorem 4.2</a> are short because we found good coordinates for the problem. The same contracts also satisfy the Kuhn–Tucker conditions that you know from ECON 10071. This section states those conditions for each problem, says which constraints bind, and interprets the multipliers. It does not repeat the method. If you need a reminder of how to set up the Lagrange function and work through the cases, return to your ECON 10071 notes.</p>
+<p><strong>How to use this section.</strong> We will not cover this section in detail in the lectures. You should still be able to follow it. It uses the tools of your earlier courses, and every step is written out. Read it slowly with a pen and paper, after you have understood the main results of the chapter.</p>
+<p>The proofs of <a class="reference internal" href="fb.html#thm-ha-fb">Theorem 4.1</a> and <a class="reference internal" href="sb.html#thm-ha-sb">Theorem 4.2</a> are short because we found good coordinates for the problem. The same contracts also satisfy the Kuhn–Tucker conditions that you know from ECON 10071. This section states those conditions for each problem and says which constraints bind. It also interprets the multipliers. It does not repeat the method. If you need a reminder of how to set up the Lagrange function and work through the cases, return to your ECON 10071 notes.</p>
 <div class="proof assumption admonition" id="as-ha-smooth">
 <p class="admonition-title"><span class="caption-number">Assumption 4.6 </span> (Smoothness)</p>
 <section class="assumption-content" id="proof-content">
@@ -500,17 +500,17 @@
 </div><div class="proof theorem admonition" id="thm-ha-kt">
 <p class="admonition-title"><span class="caption-number">Theorem 4.3 </span> (Kuhn–Tucker, from ECON 10071)</p>
 <section class="theorem-content" id="proof-content">
-<p>Suppose that <span class="math notranslate nohighlight">\(f\)</span> is concave, every <span class="math notranslate nohighlight">\(g_i\)</span> is convex, and all are differentiable. If <span class="math notranslate nohighlight">\(\hat x\)</span> and <span class="math notranslate nohighlight">\(\lambda_1,\dots,\lambda_k\)</span> satisfy the Kuhn–Tucker conditions, then <span class="math notranslate nohighlight">\(\hat x\)</span> maximises <span class="math notranslate nohighlight">\(f\)</span> among all points that satisfy the constraints. If <span class="math notranslate nohighlight">\(f\)</span> is strictly concave, it is the only maximum.</p>
+<p>Suppose that <span class="math notranslate nohighlight">\(f\)</span> is concave and every <span class="math notranslate nohighlight">\(g_i\)</span> is convex. Suppose also that all of them are differentiable. If <span class="math notranslate nohighlight">\(\hat x\)</span> and <span class="math notranslate nohighlight">\(\lambda_1,\dots,\lambda_k\)</span> satisfy the Kuhn–Tucker conditions, then <span class="math notranslate nohighlight">\(\hat x\)</span> maximises <span class="math notranslate nohighlight">\(f\)</span> among all points that satisfy the constraints. If <span class="math notranslate nohighlight">\(f\)</span> is strictly concave, it is the only maximum.</p>
 </section>
-</div><p>We use this result without proof. A linear constraint is convex, so the theorem covers linear constraints as well. In our problem <span class="math notranslate nohighlight">\(f(z_g,z_b)=-[\mu h(z_g)+(1-\mu)h(z_b)]\)</span>, the negative of the expected payment. It is strictly concave because <span class="math notranslate nohighlight">\(h\)</span> is strictly convex. In utilities, both (PC) and (IC) are linear. So a contract that satisfies the conditions is the optimal contract. This is one more reason for working in utilities. In wages, (IC) is <span class="math notranslate nohighlight">\(\Dpi\,[u(w_g)-u(w_b)]\ge c\)</span>, which is in general not a convex constraint, and the theorem would not apply.</p>
+</div><p>We use this result without proof. A linear constraint is convex, so the theorem covers linear constraints as well. In our problem <span class="math notranslate nohighlight">\(f(z_g,z_b)=-[\mu h(z_g)+(1-\mu)h(z_b)]\)</span>, the negative of the expected payment. It is strictly concave because <span class="math notranslate nohighlight">\(h\)</span> is strictly convex. In utilities, both (PC) and (IC) are linear. So a contract that satisfies the conditions is the optimal contract. This is one more reason for working in utilities. In wages, (IC) is <span class="math notranslate nohighlight">\(\Dpi\,[u(w_g)-u(w_b)]\ge
+c\)</span>. This is in general not a convex constraint, and the theorem would not apply.</p>
 </section>
 <section id="the-first-best">
 <span id="sec-ha-ktfb"></span><h2><span class="section-number">4.8.2. </span>The first best<a class="headerlink" href="#the-first-best" title="Link to this heading">#</a></h2>
 <p>Fix an action <span class="math notranslate nohighlight">\(a\)</span> and write <span class="math notranslate nohighlight">\(\mu=\mu(a)\)</span>. The only constraint is participation, with multiplier <span class="math notranslate nohighlight">\(\lambda\)</span>. Stationarity gives</p>
 <div class="math notranslate nohighlight" id="equation-eq-ha-borch">
 <span class="eqno">(4.8)<a class="headerlink" href="#equation-eq-ha-borch" title="Link to this equation">#</a></span>\[
-h'(z_g)=\lambda=h'(z_b),\qquad\text{that is,}\qquad
-  \frac1{u'(w_g)}=\frac1{u'(w_b)}=\lambda .
+h'(z_g)=\lambda=h'(z_b),\qquad\text{so that}\qquad \frac1{u'(w_g)}=\frac1{u'(w_b)}=\lambda .
 \]</div>
 <p>Since <span class="math notranslate nohighlight">\(h'&gt;0\)</span>, we have <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span>, so participation binds. Since <span class="math notranslate nohighlight">\(h'\)</span> is strictly increasing, <span class="math notranslate nohighlight">\(z_g=z_b\)</span>. The binding constraint then gives</p>
 <div class="math notranslate nohighlight">
@@ -521,7 +521,7 @@ z_g=z_b=\uo+c(a),\qquad \lambda=h'\big(\uo+c(a)\big).
 </section>
 <section id="the-second-best">
 <span id="sec-ha-ktsb"></span><h2><span class="section-number">4.8.3. </span>The second best<a class="headerlink" href="#the-second-best" title="Link to this heading">#</a></h2>
-<p>To induce the high action when it is hidden, the principal also needs (IC), with multiplier <span class="math notranslate nohighlight">\(\nu\)</span>. The two constraints are</p>
+<p>To induce the high action when it is hidden, the principal also needs (IC). Its multiplier is <span class="math notranslate nohighlight">\(\nu\)</span>. The two constraints are</p>
 <div class="math notranslate nohighlight">
 \[
 \uo+c-\muh z_g-(1-\muh)z_b\le0\quad\text{\PC},\qquad
@@ -547,9 +547,9 @@ z_g=z_b=\uo+c(a),\qquad \lambda=h'\big(\uo+c(a)\big).
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-ha-ktsb">Proposition 4.3</a></p>
-<p>Adding the two first-order conditions gives the formula for <span class="math notranslate nohighlight">\(\lambda\)</span>. It is positive because <span class="math notranslate nohighlight">\(h'&gt;0\)</span>, so (PC) binds. If <span class="math notranslate nohighlight">\(\nu\)</span> were zero, the two conditions would give <span class="math notranslate nohighlight">\(h'(z_g)=\lambda=h'(z_b)\)</span> and so <span class="math notranslate nohighlight">\(z_g=z_b\)</span>, which violates (IC). So <span class="math notranslate nohighlight">\(\nu&gt;0\)</span> and (IC) binds. Dividing (FOC<span class="math notranslate nohighlight">\(_g\)</span>) by <span class="math notranslate nohighlight">\(\muh\)</span> and (FOC<span class="math notranslate nohighlight">\(_b\)</span>) by <span class="math notranslate nohighlight">\(1-\muh\)</span> and subtracting gives the formula for <span class="math notranslate nohighlight">\(\nu\)</span>.</p>
+<p>Adding the two first-order conditions gives the formula for <span class="math notranslate nohighlight">\(\lambda\)</span>. It is positive because <span class="math notranslate nohighlight">\(h'&gt;0\)</span>, so (PC) binds. If <span class="math notranslate nohighlight">\(\nu\)</span> were zero, the two conditions would give <span class="math notranslate nohighlight">\(h'(z_g)=\lambda=h'(z_b)\)</span>. Then <span class="math notranslate nohighlight">\(z_g=z_b\)</span>, which violates (IC). So <span class="math notranslate nohighlight">\(\nu&gt;0\)</span> and (IC) binds. Dividing (FOC<span class="math notranslate nohighlight">\(_g\)</span>) by <span class="math notranslate nohighlight">\(\muh\)</span> and (FOC<span class="math notranslate nohighlight">\(_b\)</span>) by <span class="math notranslate nohighlight">\(1-\muh\)</span> and subtracting gives the formula for <span class="math notranslate nohighlight">\(\nu\)</span>.</p>
 </div>
-<p><strong>The cases in which a constraint is slack.</strong> The conditions also show what would go wrong. If (PC) were slack, the principal could lower both payments and the agent would still accept. If (IC) were slack, the best contract would be full insurance, and the agent would then take no care.</p>
+<p><strong>The cases in which a constraint is slack.</strong> The conditions also show what would go wrong. If (PC) were slack, the principal could lower both payments and the agent would still accept. If (IC) were slack, the best contract would be full insurance. The agent would then take no care.</p>
 <p><strong>Reading the first-order conditions.</strong> Divide each by its probability:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ha-hm2">
 <span class="eqno">(4.10)<a class="headerlink" href="#equation-eq-ha-hm2" title="Link to this equation">#</a></span>\[
@@ -574,7 +574,7 @@ z_g=z_b=\uo+c(a),\qquad \lambda=h'\big(\uo+c(a)\big).
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-ha-env">Proposition 4.4</a></p>
-<p>By the envelope theorem, the change in the minimum cost equals the partial derivative of <span class="math notranslate nohighlight">\(-\mathcal L\)</span> with respect to the parameter, with the contract held fixed. The outside option <span class="math notranslate nohighlight">\(\uo\)</span> appears in (PC) only, and the cost <span class="math notranslate nohighlight">\(c\)</span> appears in both constraints. The probability <span class="math notranslate nohighlight">\(\mul\)</span> appears in (IC) only, through <span class="math notranslate nohighlight">\(\Dpi=\muh-\mul\)</span>. Its derivative is <span class="math notranslate nohighlight">\(\nu(z_g^*-z_b^*)\)</span>, and <span class="math notranslate nohighlight">\(z_g^*-z_b^*=c/\Dpi\)</span>.</p>
+<p>Hold the contract fixed. By the envelope theorem, the change in the minimum cost equals the partial derivative of <span class="math notranslate nohighlight">\(-\mathcal L\)</span> with respect to the parameter. The outside option <span class="math notranslate nohighlight">\(\uo\)</span> appears in (PC) only, and the cost <span class="math notranslate nohighlight">\(c\)</span> appears in both constraints. The probability <span class="math notranslate nohighlight">\(\mul\)</span> appears in (IC) only, through <span class="math notranslate nohighlight">\(\Dpi=\muh-\mul\)</span>. Its derivative is <span class="math notranslate nohighlight">\(\nu(z_g^*-z_b^*)\)</span>, and <span class="math notranslate nohighlight">\(z_g^*-z_b^*=c/\Dpi\)</span>.</p>
 </div>
 <p><strong>In the farming example.</strong> With <span class="math notranslate nohighlight">\(h'(z)=2z\)</span> and the contract <span class="math notranslate nohighlight">\((13,9)\)</span>,</p>
 <div class="math notranslate nohighlight">
@@ -586,20 +586,20 @@ z_g=z_b=\uo+c(a),\qquad \lambda=h'\big(\uo+c(a)\big).
 </section>
 <section id="two-further-cases">
 <span id="sec-ha-ktll"></span><h2><span class="section-number">4.8.5. </span>Two further cases<a class="headerlink" href="#two-further-cases" title="Link to this heading">#</a></h2>
-<p><strong>The low action.</strong> To induce the low action, (IC) points the other way. The solution of the problem without (IC) is the constant payment <span class="math notranslate nohighlight">\(z_g=z_b=\uo\)</span>, and it satisfies (IC). So (IC) is slack, its multiplier is zero, and only participation binds. This is part (b) of <a class="reference internal" href="sb.html#thm-ha-sb">Theorem 4.2</a>.</p>
-<p><strong>A floor under pay.</strong> Suppose that the agent must receive at least <span class="math notranslate nohighlight">\(\underline z\)</span> in every outcome. The extra constraint is <span class="math notranslate nohighlight">\(\underline z-z_b\le0\)</span>, with multiplier <span class="math notranslate nohighlight">\(\eta\)</span>, and only (FOC<span class="math notranslate nohighlight">\(_b\)</span>) changes: <span class="math notranslate nohighlight">\((1-\muh)h'(z_b)=\lambda(1-\muh)-\nu\Dpi+\eta\)</span>.</p>
+<p><strong>The low action.</strong> To induce the low action, (IC) points the other way. The solution of the problem without (IC) is the constant payment <span class="math notranslate nohighlight">\(z_g=z_b=\uo\)</span>, and it satisfies (IC). So (IC) is slack and its multiplier is zero. Only participation binds. This is part (b) of <a class="reference internal" href="sb.html#thm-ha-sb">Theorem 4.2</a>.</p>
+<p><strong>A floor under pay.</strong> Suppose that the agent must receive at least <span class="math notranslate nohighlight">\(\underline z\)</span> in every outcome. The extra constraint is <span class="math notranslate nohighlight">\(\underline z-z_b\le0\)</span>, with multiplier <span class="math notranslate nohighlight">\(\eta\)</span>. Only (FOC<span class="math notranslate nohighlight">\(_b\)</span>) changes. It becomes <span class="math notranslate nohighlight">\((1-\muh)h'(z_b)=\lambda(1-\muh)-\nu\Dpi+\eta\)</span>.</p>
 <div class="proof proposition admonition" id="prop-ha-ktll">
 <p class="admonition-title"><span class="caption-number">Proposition 4.5 </span> (Which constraints bind with a floor)</p>
 <section class="proposition-content" id="proof-content">
 <p>The incentive constraint always binds, so <span class="math notranslate nohighlight">\(z_g=z_b+c/\Dpi\)</span>.</p>
 <ul class="simple">
-<li><p><strong>(a)</strong> If <span class="math notranslate nohighlight">\(\underline z\le\uo-\mul c/\Dpi\)</span>, the floor does not matter. (PC) binds, <span class="math notranslate nohighlight">\(\eta=0\)</span>, and the contract is that of <a class="reference internal" href="sb.html#thm-ha-sb">Theorem 4.2</a>.</p></li>
+<li><p><strong>(a)</strong> If <span class="math notranslate nohighlight">\(\underline z\le\uo-\mul c/\Dpi\)</span>, the floor does not matter. (PC) binds and <span class="math notranslate nohighlight">\(\eta=0\)</span>. The contract is that of <a class="reference internal" href="sb.html#thm-ha-sb">Theorem 4.2</a>.</p></li>
 <li><p><strong>(b)</strong> If <span class="math notranslate nohighlight">\(\underline z&gt;\uo-\mul c/\Dpi\)</span>, the floor binds and (PC) is slack. Then <span class="math notranslate nohighlight">\(z_b=\underline z\)</span>, <span class="math notranslate nohighlight">\(\lambda=0\)</span>, <span class="math notranslate nohighlight">\(\nu=\frac{\muh}{\Dpi}h'(z_g)\)</span> and <span class="math notranslate nohighlight">\(\eta=\muh h'(z_g)+(1-\muh)h'(z_b)\)</span>.</p></li>
 </ul>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-ha-ktll">Proposition 4.5</a></p>
-<p>If (IC) were slack, <span class="math notranslate nohighlight">\(\nu=0\)</span> and the conditions would give <span class="math notranslate nohighlight">\(h'(z_b)\ge\lambda=h'(z_g)\)</span>, so <span class="math notranslate nohighlight">\(z_b\ge z_g\)</span>, which violates (IC). With <span class="math notranslate nohighlight">\(z_g=z_b+c/\Dpi\)</span>, participation becomes <span class="math notranslate nohighlight">\(z_b\ge\uo-\mul c/\Dpi\)</span>. So <span class="math notranslate nohighlight">\(z_b\)</span> is the larger of this number and the floor, and the larger one binds. The multipliers follow from the two first-order conditions.</p>
+<p>Suppose that (IC) were slack. Then <span class="math notranslate nohighlight">\(\nu=0\)</span> and the conditions would give <span class="math notranslate nohighlight">\(h'(z_b)\ge\lambda=h'(z_g)\)</span>. So <span class="math notranslate nohighlight">\(z_b\ge z_g\)</span>, which violates (IC). With <span class="math notranslate nohighlight">\(z_g=z_b+c/\Dpi\)</span>, participation becomes <span class="math notranslate nohighlight">\(z_b\ge\uo-\mul c/\Dpi\)</span>. So <span class="math notranslate nohighlight">\(z_b\)</span> is the larger of this number and the floor, and the larger one binds. The multipliers follow from the two first-order conditions.</p>
 </div>
 <p>In the farming example the two cases meet at <span class="math notranslate nohighlight">\(\underline z=9\)</span>. With a floor of <span class="math notranslate nohighlight">\(\underline z=10\)</span>, the contract is <span class="math notranslate nohighlight">\((14,10)\)</span> and the expected payment is <span class="math notranslate nohighlight">\(172\)</span>. The multipliers are <span class="math notranslate nohighlight">\(\lambda=0\)</span>, <span class="math notranslate nohighlight">\(\nu=42\)</span> and <span class="math notranslate nohighlight">\(\eta=26\)</span>. The multiplier <span class="math notranslate nohighlight">\(\lambda\)</span> is zero because the agent already receives more than he could earn elsewhere. <a class="reference internal" href="gen.html#sec-ha-ll"><span class="std std-ref">Limited liability and rents</span></a> derives the same contract without multipliers.</p>
 <div class="pst-scrollable-table-container"><table class="table">

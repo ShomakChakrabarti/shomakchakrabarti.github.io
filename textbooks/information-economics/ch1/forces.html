@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/forces';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -479,7 +479,7 @@
 <div class="proof assumption admonition" id="as-fm-crra">
 <p class="admonition-title"><span class="caption-number">Assumption 1.3 </span> (Constant relative risk aversion)</p>
 <section class="assumption-content" id="proof-content">
-<p><span class="math notranslate nohighlight">\(u(c)=\dfrac{c^{1-\gamma}}{1-\gamma}\)</span> for some <span class="math notranslate nohighlight">\(\gamma&gt;0\)</span>, <span class="math notranslate nohighlight">\(\gamma\neq1\)</span>, and <span class="math notranslate nohighlight">\(u(c)=\ln c\)</span> when <span class="math notranslate nohighlight">\(\gamma=1\)</span>.</p>
+<p>There is a number <span class="math notranslate nohighlight">\(\gamma&gt;0\)</span> such that <span class="math notranslate nohighlight">\(u(c)=\dfrac{c^{1-\gamma}}{1-\gamma}\)</span> when <span class="math notranslate nohighlight">\(\gamma\neq1\)</span> and <span class="math notranslate nohighlight">\(u(c)=\ln c\)</span> when <span class="math notranslate nohighlight">\(\gamma=1\)</span>.</p>
 </section>
 </div><div class="proof proposition admonition" id="prop-fm-growth">
 <p class="admonition-title"><span class="caption-number">Proposition 1.3 </span> (Consumption growth)</p>
@@ -498,13 +498,13 @@
 <ul class="simple">
 <li><p><strong>Impatience</strong> (<span class="math notranslate nohighlight">\(\delta\)</span>). A consumer who values the future less wants to consume earlier. A lower <span class="math notranslate nohighlight">\(\delta\)</span> lowers <span class="math notranslate nohighlight">\(c_1/c_0\)</span>.</p></li>
 <li><p><strong>The reward for waiting</strong> (<span class="math notranslate nohighlight">\(1+r\)</span>). Each pound saved becomes <span class="math notranslate nohighlight">\(1+r\)</span> pounds tomorrow, so a higher rate makes waiting more attractive and raises <span class="math notranslate nohighlight">\(c_1/c_0\)</span>.</p></li>
-<li><p><strong>The wish to smooth</strong> (<span class="math notranslate nohighlight">\(\gamma\)</span>). The larger <span class="math notranslate nohighlight">\(\gamma\)</span>, the faster marginal utility falls as consumption rises, and the more the consumer dislikes uneven consumption. A large <span class="math notranslate nohighlight">\(\gamma\)</span> keeps <span class="math notranslate nohighlight">\(c_1/c_0\)</span> close to one whatever <span class="math notranslate nohighlight">\(\delta\)</span> and <span class="math notranslate nohighlight">\(r\)</span> are.</p></li>
+<li><p><strong>The wish to smooth</strong> (<span class="math notranslate nohighlight">\(\gamma\)</span>). A larger <span class="math notranslate nohighlight">\(\gamma\)</span> means that marginal utility falls faster as consumption rises. The consumer then dislikes uneven consumption more. A large <span class="math notranslate nohighlight">\(\gamma\)</span> keeps <span class="math notranslate nohighlight">\(c_1/c_0\)</span> close to one whatever <span class="math notranslate nohighlight">\(\delta\)</span> and <span class="math notranslate nohighlight">\(r\)</span> are.</p></li>
 </ul>
 <p>The number <span class="math notranslate nohighlight">\(1/\gamma\)</span> is the <em>elasticity of intertemporal substitution</em>: the percentage change in <span class="math notranslate nohighlight">\(c_1/c_0\)</span> caused by a one per cent change in <span class="math notranslate nohighlight">\(1+r\)</span>. It measures how willing the consumer is to let her consumption differ across periods in response to a price.</p>
 </section>
 <section id="when-does-saving-rise-with-the-interest-rate">
 <h2><span class="section-number">1.6.2. </span>When does saving rise with the interest rate?<a class="headerlink" href="#when-does-saving-rise-with-the-interest-rate" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="rate.html#thm-fm-slutsky">Theorem 1.2</a> showed that, for a lender, the substitution and income effects of a higher interest rate pull in opposite directions. The elasticity of intertemporal substitution tells us which one wins in a simple and important case.</p>
+<p><a class="reference internal" href="rate.html#thm-fm-slutsky">Theorem 1.2</a> described the substitution and income effects of a higher interest rate. For a lender, they pull in opposite directions. The elasticity of intertemporal substitution tells us which one wins in a simple and important case.</p>
 <div class="proof proposition admonition" id="prop-fm-eis">
 <p class="admonition-title"><span class="caption-number">Proposition 1.4 </span> (Saving and the interest rate)</p>
 <section class="proposition-content" id="proof-content">
@@ -513,23 +513,23 @@
 \[
 c_0^*=\frac{x_0}{1+\delta^{1/\gamma}(1+r)^{(1-\gamma)/\gamma}} .
 \]</div>
-<p>Her saving rises with <span class="math notranslate nohighlight">\(r\)</span> if <span class="math notranslate nohighlight">\(\gamma&lt;1\)</span>, does not change if <span class="math notranslate nohighlight">\(\gamma=1\)</span>, and falls if <span class="math notranslate nohighlight">\(\gamma&gt;1\)</span>.</p>
+<p>Her saving rises with <span class="math notranslate nohighlight">\(r\)</span> if <span class="math notranslate nohighlight">\(\gamma&lt;1\)</span> and falls if <span class="math notranslate nohighlight">\(\gamma&gt;1\)</span>. It does not change if <span class="math notranslate nohighlight">\(\gamma=1\)</span>.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fm-eis">Proposition 1.4</a></p>
 <p><strong>Step 1: solve.</strong> With <span class="math notranslate nohighlight">\(x_1=0\)</span> the budget is <span class="math notranslate nohighlight">\(c_0+c_1/(1+r)=x_0\)</span>. Substituting <span class="math notranslate nohighlight">\(c_1=\big(\delta(1+r)\big)^{1/\gamma}c_0\)</span> from <a class="reference internal" href="#prop-fm-growth">Proposition 1.3</a> gives <span class="math notranslate nohighlight">\(c_0\big(1+\delta^{1/\gamma}(1+r)^{1/\gamma-1}\big)=x_0\)</span>.</p>
 <p><strong>Step 2: sign the effect of <span class="math notranslate nohighlight">\(r\)</span>.</strong> Saving is <span class="math notranslate nohighlight">\(x_0-c_0^*\)</span>, which rises with <span class="math notranslate nohighlight">\(r\)</span> exactly when the denominator does. The exponent <span class="math notranslate nohighlight">\((1-\gamma)/\gamma\)</span> is positive if <span class="math notranslate nohighlight">\(\gamma&lt;1\)</span>, zero if <span class="math notranslate nohighlight">\(\gamma=1\)</span> and negative if <span class="math notranslate nohighlight">\(\gamma&gt;1\)</span>.</p>
 </div>
-<p><strong>Interpretation.</strong> When the interest rate rises, a saver faces two incentives. Waiting has become more rewarding, which encourages her to save more: this is substitution, and its strength is the elasticity <span class="math notranslate nohighlight">\(1/\gamma\)</span>. But each pound saved now also grows faster. She needs to save less to reach any given level of consumption tomorrow. This is the income effect. When <span class="math notranslate nohighlight">\(1/\gamma&gt;1\)</span>, she is willing to shift consumption readily, and substitution wins. When <span class="math notranslate nohighlight">\(1/\gamma&lt;1\)</span>, she cares mainly about a smooth plan, and the income effect wins. Most estimates of <span class="math notranslate nohighlight">\(1/\gamma\)</span> for households lie below one, which is why higher interest rates do not reliably raise household saving. Maya is an example. Her utility <span class="math notranslate nohighlight">\(-1/c\)</span> has <span class="math notranslate nohighlight">\(\gamma=2\)</span>, so her elasticity is one half.</p>
+<p><strong>Interpretation.</strong> When the interest rate rises, a saver faces two incentives. Waiting has become more rewarding, which encourages her to save more. This is substitution, and its strength is the elasticity <span class="math notranslate nohighlight">\(1/\gamma\)</span>. But each pound saved now also grows faster. She needs to save less to reach any given level of consumption tomorrow. This is the income effect. When <span class="math notranslate nohighlight">\(1/\gamma&gt;1\)</span>, she shifts consumption readily and substitution wins. When <span class="math notranslate nohighlight">\(1/\gamma&lt;1\)</span>, she cares mainly about a smooth plan and the income effect wins. Most estimates of <span class="math notranslate nohighlight">\(1/\gamma\)</span> for households lie below one, which is why higher interest rates do not reliably raise household saving. Maya is an example. Her utility <span class="math notranslate nohighlight">\(-1/c\)</span> has <span class="math notranslate nohighlight">\(\gamma=2\)</span>, so her elasticity is one half.</p>
 </section>
 <section id="returning-to-the-footballers">
 <span id="sec-fm-players"></span><h2><span class="section-number">1.6.3. </span>Returning to the footballers<a class="headerlink" href="#returning-to-the-footballers" title="Link to this heading">#</a></h2>
-<p>What does the model say about the players at the beginning of the chapter? Their income arrives early, so by <a class="reference internal" href="saving.html#prop-fm-lender">Proposition 1.1</a> they should be lenders, and large ones. <a class="reference internal" href="math.html#ex-fm-career">Example 1.7</a> will show that a person who earns for twelve years, and has sixty years to plan for, should save about 64% of their pay.</p>
+<p>What does the model say about the players at the beginning of the chapter? Their income arrives early. By <a class="reference internal" href="saving.html#prop-fm-lender">Proposition 1.1</a> they should therefore be lenders, and large ones. <a class="reference internal" href="math.html#ex-fm-career">Example 1.7</a> considers a person who earns for twelve years and has sixty years to plan for. It will show that this person should save about 64% of their pay.</p>
 <p>The players in Belgium saved much less than this. The typical player saved 28%, and the average was 32%. We should compare these numbers with care. The survey measures pay before tax, and only 56 players gave enough information to calculate their saving. The players also have a pension fund, which pays them when they retire.</p>
 <p>There is a second reason for care. Our calculation assumes that a player earns nothing after football, and many players do find other work. <a class="reference external" href="https://doi.org/10.3390/jrfm15120609">Barth, Schlesinger and Pitsch (2022)</a> asked 78 former professionals in Germany about their lives after football. None of those who answered the question on work was unemployed, and they were more satisfied with their income than similar people in the general population. Maya is like them, because she becomes a coach. A player who expects to earn later needs to save less now. But these are the players who chose to answer. Those who are struggling may be less likely to reply, so the study cannot tell us how common financial problems are.</p>
 <p>Even so, almost a quarter of the players in Belgium had financial problems in the years when their income was high. In our model this should not happen. So some assumption of the model may fail for these people, and the habit of <a class="reference internal" href="../ch0/index.html#ch-em"><span class="std std-ref">Economic models: what they are and how to judge them</span></a> is to ask which one.</p>
 <ul class="simple">
-<li><p><strong>The future is known.</strong> A player may expect a longer career than the one that follows. Someone who expects to play for twelve years, and plays for six, will have saved too little.</p></li>
+<li><p><strong>The future is known.</strong> A player may expect a longer career than the one that follows. Someone who expects to play for twelve years but plays for six will have saved too little.</p></li>
 <li><p><strong>Savings earn the rate <span class="math notranslate nohighlight">\(r\)</span> for certain.</strong> Money placed in a friend’s business may never come back.</p></li>
 <li><p><strong>The consumer keeps to the plan.</strong> In our model tomorrow’s self agrees with today’s. A person who always intends to begin saving next year has different preferences from those in <a class="reference internal" href="model.html#as-fm-pref">Assumption 1.2</a>.</p></li>
 </ul>

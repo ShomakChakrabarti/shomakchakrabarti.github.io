@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1b/npv';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -495,7 +495,7 @@
 <p>Let <span class="math notranslate nohighlight">\(r&gt;0\)</span>.</p>
 <ul class="simple">
 <li><p><strong>(a)</strong> A <em>perpetuity</em> paying <span class="math notranslate nohighlight">\(C\)</span> at the end of every year for ever has present value <span class="math notranslate nohighlight">\(C/r\)</span>.</p></li>
-<li><p><strong>(b)</strong> A <em>growing perpetuity</em> paying <span class="math notranslate nohighlight">\(C\)</span> at the end of the first year, growing at rate <span class="math notranslate nohighlight">\(g&lt;r\)</span> each year, has present value <span class="math notranslate nohighlight">\(C/(r-g)\)</span>.</p></li>
+<li><p><strong>(b)</strong> A <em>growing perpetuity</em> pays <span class="math notranslate nohighlight">\(C\)</span> at the end of the first year, and the payment grows at rate <span class="math notranslate nohighlight">\(g&lt;r\)</span> each year. It has present value <span class="math notranslate nohighlight">\(C/(r-g)\)</span>.</p></li>
 <li><p><strong>(c)</strong> An <em>annuity</em> paying <span class="math notranslate nohighlight">\(C\)</span> at the end of each of the next <span class="math notranslate nohighlight">\(T\)</span> years has present value <span class="math notranslate nohighlight">\(\dfrac{C}{r}\Big(1-\dfrac{1}{(1+r)^T}\Big)\)</span>.</p></li>
 </ul>
 </section>
@@ -532,7 +532,7 @@
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-npvrule">Proposition 2.2</a></p>
 <p>Undertaking the project adds <span class="math notranslate nohighlight">\(\pi_t\)</span> to the firm’s cash flow in each year, so it raises the present value of the firm by <span class="math notranslate nohighlight">\(\mathrm{NPV}(r)\)</span>. By <a class="reference internal" href="firm.html#thm-fi-unanimity">Theorem 2.1</a>, every owner is better off if and only if this is positive.</p>
 </div>
-<p><strong>Interpretation.</strong> Losses in early years are not, by themselves, a reason to reject a project. Nor are large profits in later years a reason to accept it. What matters is the sum of all its cash flows, each valued at today’s prices. The market rate <span class="math notranslate nohighlight">\(r\)</span> is the <em>opportunity cost of capital</em>: the return the owners could earn by lending the money instead. A project with positive NPV earns more than that alternative.</p>
+<p><strong>Interpretation.</strong> Losses in early years are not a reason in themselves to reject a project. Nor are large profits in later years a reason to accept it. What matters is the sum of all its cash flows, each valued at today’s prices. The market rate <span class="math notranslate nohighlight">\(r\)</span> is the <em>opportunity cost of capital</em>: the return the owners could earn by lending the money instead. A project with positive NPV earns more than that alternative.</p>
 <div class="proof example admonition" id="ex-fm-perp">
 <p class="admonition-title"><span class="caption-number">Example 2.1 </span> (A perpetuity)</p>
 <section class="example-content" id="proof-content">
@@ -552,9 +552,9 @@
 <p><strong>Step 1: NPV falls with <span class="math notranslate nohighlight">\(r\)</span>.</strong> Each term <span class="math notranslate nohighlight">\(\pi_t(1+r)^{-t}\)</span> with <span class="math notranslate nohighlight">\(t\ge1\)</span> is non-negative and decreasing in <span class="math notranslate nohighlight">\(r\)</span>, and at least one is strictly decreasing. The term <span class="math notranslate nohighlight">\(\pi_0\)</span> does not depend on <span class="math notranslate nohighlight">\(r\)</span>. So NPV is strictly decreasing and continuous on <span class="math notranslate nohighlight">\([0,\infty)\)</span>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>A higher rate makes every future receipt worth less today, while the cost, paid today, is unaffected.</p>
+<p>A higher rate makes every future receipt worth less today. The cost is paid today, so it is unaffected.</p>
 </div>
-<p><strong>Step 2: it crosses zero once.</strong> <span class="math notranslate nohighlight">\(\mathrm{NPV}(0)=\sum_t\pi_t&gt;0\)</span>, and as <span class="math notranslate nohighlight">\(r\to\infty\)</span>, <span class="math notranslate nohighlight">\(\mathrm{NPV}(r)\to\pi_0&lt;0\)</span>. By the intermediate value theorem there is a zero, and by Step 1 there is only one. NPV is non-negative to its left.</p>
+<p><strong>Step 2: it crosses zero once.</strong> We have <span class="math notranslate nohighlight">\(\mathrm{NPV}(0)=\sum_t\pi_t&gt;0\)</span>. As <span class="math notranslate nohighlight">\(r\to\infty\)</span>, <span class="math notranslate nohighlight">\(\mathrm{NPV}(r)\to\pi_0&lt;0\)</span>. By the intermediate value theorem there is a zero, and by Step 1 there is only one. NPV is non-negative to its left.</p>
 </div>
 <div class="warning admonition">
 <p class="admonition-title">Common mistake</p>
@@ -564,7 +564,7 @@
 <div class="proof example admonition" id="ex-fi-scale">
 <p class="admonition-title"><span class="caption-number">Example 2.2 </span> (Choosing between two projects)</p>
 <section class="example-content" id="proof-content">
-<p>A firm can build either a small workshop or a large one, but not both, and <span class="math notranslate nohighlight">\(r=10\%\)</span>. The small workshop costs <span class="math notranslate nohighlight">\(10\)</span> and returns <span class="math notranslate nohighlight">\(20\)</span> in a year. The large one costs <span class="math notranslate nohighlight">\(100\)</span> and returns <span class="math notranslate nohighlight">\(150\)</span> in a year.</p>
+<p>A firm can build either a small workshop or a large one, but not both. The interest rate is <span class="math notranslate nohighlight">\(r=10\%\)</span>. The small workshop costs <span class="math notranslate nohighlight">\(10\)</span> and returns <span class="math notranslate nohighlight">\(20\)</span> in a year. The large one costs <span class="math notranslate nohighlight">\(100\)</span> and returns <span class="math notranslate nohighlight">\(150\)</span> in a year.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p></p></th>

@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/ins';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -482,12 +482,12 @@
 </section>
 <section id="learning-bayes-rule">
 <span id="sec-cu-bayes"></span><h2><span class="section-number">3.5.2. </span>Learning: Bayes’ rule<a class="headerlink" href="#learning-bayes-rule" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> and <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a> rely on the first way. Suppose states <span class="math notranslate nohighlight">\(s\)</span> have prior probabilities <span class="math notranslate nohighlight">\(\Pr(s)\)</span>, and the decision maker observes a signal <span class="math notranslate nohighlight">\(m\)</span> whose probability depends on the state, <span class="math notranslate nohighlight">\(\Pr(m\mid s)\)</span>. Her updated, or <em>posterior</em>, probability of state <span class="math notranslate nohighlight">\(s\)</span> is</p>
+<p><a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> and <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a> rely on the first way. Suppose states <span class="math notranslate nohighlight">\(s\)</span> have prior probabilities <span class="math notranslate nohighlight">\(\Pr(s)\)</span>. The decision maker observes a signal <span class="math notranslate nohighlight">\(m\)</span>. Its probability depends on the state and is written <span class="math notranslate nohighlight">\(\Pr(m\mid s)\)</span>. Her updated, or <em>posterior</em>, probability of state <span class="math notranslate nohighlight">\(s\)</span> is</p>
 <div class="math notranslate nohighlight">
 \[
-\Pr(s\mid m)=\frac{\Pr(m\mid s)\,\Pr(s)}{\sum_{s'}\Pr(m\mid s')\,\Pr(s')},
+\Pr(s\mid m)=\frac{\Pr(m\mid s)\,\Pr(s)}{\sum_{s'}\Pr(m\mid s')\,\Pr(s')} .
 \]</div>
-<p>provided the denominator, the overall probability of observing <span class="math notranslate nohighlight">\(m\)</span>, is positive. If the signal is equally likely in every state, the posterior equals the prior: the signal is uninformative. If it occurs in only one state, the posterior puts probability one on that state. When the denominator is zero, the signal “should not happen” and Bayes’ rule says nothing. <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a> shows that what people believe after such surprises can decide the outcome in a market.</p>
+<p>The denominator is the overall probability of observing <span class="math notranslate nohighlight">\(m\)</span>. The rule applies when it is positive. If the signal is equally likely in every state, the posterior equals the prior: the signal is uninformative. If it occurs in only one state, the posterior puts probability one on that state. When the denominator is zero, the signal “should not happen” and Bayes’ rule says nothing. <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a> shows that what people believe after such surprises can decide the outcome in a market.</p>
 </section>
 <section id="the-insurance-problem">
 <h2><span class="section-number">3.5.3. </span>The insurance problem<a class="headerlink" href="#the-insurance-problem" title="Link to this heading">#</a></h2>
@@ -520,7 +520,7 @@ V(c)\coloneqq\pi\,u(x-\gamma c)+(1-\pi)\,u\big(x-l+(1-\gamma)c\big).
 <div class="proof definition admonition" id="def-cu-fair">
 <p class="admonition-title"><span class="caption-number">Definition 3.7 </span> (Actuarially fair insurance)</p>
 <section class="definition-content" id="proof-content">
-<p>Insurance is <em>actuarially fair</em> if the premium equals the expected payout: <span class="math notranslate nohighlight">\(\gamma c=(1-\pi)c\)</span>, that is, <span class="math notranslate nohighlight">\(\gamma=1-\pi\)</span>.</p>
+<p>Insurance is <em>actuarially fair</em> if the premium equals the expected payout. This means that <span class="math notranslate nohighlight">\(\gamma c=(1-\pi)c\)</span>, or <span class="math notranslate nohighlight">\(\gamma=1-\pi\)</span>.</p>
 </section>
 </div><p><strong>Interpretation.</strong> An insurer with no costs other than claims earns expected profit <span class="math notranslate nohighlight">\(\gamma c-(1-\pi)c\)</span>, which is zero exactly when insurance is fair. Fair pricing is what competition among many insurers with no administrative costs would deliver. It has a useful consequence: the decision maker’s <em>expected</em> wealth is <span class="math notranslate nohighlight">\(\pi(x-\gamma c)+(1-\pi)(x-l+(1-\gamma)c)=x-(1-\pi)l\)</span> whatever <span class="math notranslate nohighlight">\(c\)</span> she chooses. Fair insurance changes the risk but not the mean.</p>
 </section>
@@ -560,7 +560,7 @@ V'(c)=-\gamma\pi\,u'(G)+(1-\gamma)(1-\pi)\,u'(B)
 <div class="proof proposition admonition" id="prop-cu-mossin">
 <p class="admonition-title"><span class="caption-number">Proposition 3.6 </span> (Partial insurance at loaded prices; Mossin 1968)</p>
 <section class="proposition-content" id="proof-content">
-<p>If <span class="math notranslate nohighlight">\(\gamma&gt;1-\pi\)</span> and <span class="math notranslate nohighlight">\(u\)</span> is strictly concave and differentiable, the optimal cover satisfies <span class="math notranslate nohighlight">\(c^*&lt;l\)</span>: the decision maker insures only partly. She buys some cover (<span class="math notranslate nohighlight">\(c^*&gt;0\)</span>) if and only if</p>
+<p>Let <span class="math notranslate nohighlight">\(\gamma&gt;1-\pi\)</span>, and let <span class="math notranslate nohighlight">\(u\)</span> be strictly concave and differentiable. The optimal cover then satisfies <span class="math notranslate nohighlight">\(c^*&lt;l\)</span>, so the decision maker insures only partly. She buys some cover (<span class="math notranslate nohighlight">\(c^*&gt;0\)</span>) if and only if</p>
 <div class="math notranslate nohighlight">
 \[
 (1-\gamma)(1-\pi)\,u'(x-l)\ &gt;\ \gamma\,\pi\,u'(x).
@@ -574,7 +574,7 @@ V'(c)=-\gamma\pi\,u'(G)+(1-\gamma)(1-\pi)\,u'(B)
 V'(l)=u'(x-\gamma l)\,\big[(1-\gamma)(1-\pi)-\gamma\pi\big]
   =u'(x-\gamma l)\,\big[(1-\pi)-\gamma\big]&lt;0 .
 \]</div>
-<p>So the optimum is below <span class="math notranslate nohighlight">\(l\)</span>. Since <span class="math notranslate nohighlight">\(V'\)</span> is decreasing, <span class="math notranslate nohighlight">\(c^*&gt;0\)</span> if and only if <span class="math notranslate nohighlight">\(V'(0)&gt;0\)</span>, which is the displayed condition.</p>
+<p>So the optimum is below <span class="math notranslate nohighlight">\(l\)</span>. Since <span class="math notranslate nohighlight">\(V'\)</span> is decreasing, <span class="math notranslate nohighlight">\(c^*&gt;0\)</span> if and only if <span class="math notranslate nohighlight">\(V'(0)&gt;0\)</span>. This is the displayed condition.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
 <p>The first line of the proof uses strict concavity of <span class="math notranslate nohighlight">\(V\)</span>. It turns a statement about the derivative at one point into a statement about where the maximum is. This is T3 again.</p>
@@ -583,16 +583,16 @@ V'(l)=u'(x-\gamma l)\,\big[(1-\gamma)(1-\pi)-\gamma\pi\big]
 <div class="dropdown tip admonition">
 <p class="admonition-title">Questions readers often ask</p>
 <ul class="simple">
-<li><p><strong>Why evaluate <span class="math notranslate nohighlight">\(V'\)</span> at full cover, <span class="math notranslate nohighlight">\(c=l\)</span>?</strong> Because full cover is the natural candidate: it is the answer at a fair price (<a class="reference internal" href="#prop-cu-full">Proposition 3.5</a>). Since <span class="math notranslate nohighlight">\(V'\)</span> is strictly decreasing, a negative sign at <span class="math notranslate nohighlight">\(c=l\)</span> tells us that the optimum lies below it, without solving the first-order condition.</p></li>
-<li><p><strong>Why does <span class="math notranslate nohighlight">\(u'\)</span> factor out of <span class="math notranslate nohighlight">\(V'(l)\)</span>?</strong> At full cover wealth is the same in both states, so marginal utility is the same in both. The decision maker is then, at the margin, indifferent to risk, and only the price of cover remains.</p></li>
+<li><p><strong>Why evaluate <span class="math notranslate nohighlight">\(V'\)</span> at full cover, <span class="math notranslate nohighlight">\(c=l\)</span>?</strong> Because full cover is the natural candidate: it is the answer at a fair price (<a class="reference internal" href="#prop-cu-full">Proposition 3.5</a>). Since <span class="math notranslate nohighlight">\(V'\)</span> is strictly decreasing, a negative sign at <span class="math notranslate nohighlight">\(c=l\)</span> tells us that the optimum lies below it. We do not need to solve the first-order condition.</p></li>
+<li><p><strong>Why does <span class="math notranslate nohighlight">\(u'\)</span> factor out of <span class="math notranslate nohighlight">\(V'(l)\)</span>?</strong> At full cover wealth is the same in both states, so marginal utility is the same in both. At the margin the decision maker is then indifferent to risk. Only the price of cover remains.</p></li>
 <li><p><strong>What happens at a fair price?</strong> Then <span class="math notranslate nohighlight">\(\gamma=1-\pi\)</span> and <span class="math notranslate nohighlight">\(V'(l)=0\)</span>, so full cover is optimal. The proposition and <a class="reference internal" href="#prop-cu-full">Proposition 3.5</a> are two cases of one calculation.</p></li>
 </ul>
 </div>
 <div class="important admonition">
 <p class="admonition-title">The idea to keep</p>
-<p>At full cover, the last pound of risk costs the decision maker almost nothing, because the two states are nearly equal. But the loading is paid on every pound of cover. A first-order cost always outweighs a second-order benefit at the margin. The same comparison explains why the agent in <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a> bears some risk.</p>
+<p>At full cover the two states are nearly equal. The last pound of risk therefore costs the decision maker almost nothing. But the loading is paid on every pound of cover. A first-order cost always outweighs a second-order benefit at the margin. The same comparison explains why the agent in <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a> bears some risk.</p>
 </div>
-<p><strong>Interpretation.</strong> At the margin, the last pound of cover costs more than its expected payout. When cover is nearly full, the two states are nearly equal. The decision maker is then nearly risk neutral about the remaining risk (point 2 above), and she is not willing to pay a loading to remove it. So she leaves the last part of the loss uninsured. That uninsured part, <span class="math notranslate nohighlight">\(l-c^*\)</span>, is a <em>deductible</em>: loaded insurance predicts deductibles.</p>
+<p><strong>Interpretation.</strong> At the margin, the last pound of cover costs more than its expected payout. When cover is nearly full, the two states are nearly equal. The decision maker is then nearly risk neutral about the remaining risk (point 2 above), and she is not willing to pay a loading to remove it. So she leaves the last part of the loss uninsured. That uninsured part, <span class="math notranslate nohighlight">\(l-c^*\)</span>, is a <em>deductible</em>. Loaded insurance therefore predicts deductibles.</p>
 <div class="proof example admonition" id="ex-cu-load">
 <p class="admonition-title"><span class="caption-number">Example 3.5 </span> (The running example with loading)</p>
 <section class="example-content" id="proof-content">
@@ -615,9 +615,9 @@ V'(l)=u'(x-\gamma l)\,\big[(1-\gamma)(1-\pi)-\gamma\pi\big]
 <section id="interpreting-the-insurance-results">
 <h2><span class="section-number">3.5.6. </span>Interpreting the insurance results<a class="headerlink" href="#interpreting-the-insurance-results" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p><strong>Why full insurance at fair prices.</strong> On the certainty line, the slope of every indifference curve is <span class="math notranslate nohighlight">\(-\pi/(1-\pi)\)</span>, the odds. This does not depend on <span class="math notranslate nohighlight">\(u\)</span>. A fair price has exactly that slope. Every risk-averse person therefore insures fully at fair prices, whatever her <span class="math notranslate nohighlight">\(u\)</span>. Only at unfair prices does <span class="math notranslate nohighlight">\(u\)</span> matter for how much she buys.</p></li>
+<li><p><strong>Why full insurance at fair prices.</strong> On the certainty line, the slope of every indifference curve is <span class="math notranslate nohighlight">\(-\pi/(1-\pi)\)</span>. This is given by the odds. This does not depend on <span class="math notranslate nohighlight">\(u\)</span>. A fair price has exactly that slope. Every risk-averse person therefore insures fully at fair prices, whatever her <span class="math notranslate nohighlight">\(u\)</span>. Only at unfair prices does <span class="math notranslate nohighlight">\(u\)</span> matter for how much she buys.</p></li>
 <li><p><strong>Who buys more.</strong> At a given loaded price, a more risk-averse person buys more cover (Exercise <a class="reference internal" href="ex.html#ex-cu-morera"><span class="std std-numref">Exercise 3.22</span></a>).</p></li>
-<li><p><strong>Insurance as the model for <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a>.</strong> In <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a> the principal is risk neutral and the agent is risk averse, so the principal is the natural insurer. Full insurance would be optimal, as here, if the agent’s effort were observable. Hidden action is what prevents it.</p></li>
+<li><p><strong>Insurance as the model for <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a>.</strong> In <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a> the principal is risk neutral and the agent is risk averse, so the principal is the natural insurer. If the agent’s effort were observable, full insurance would be optimal, as it is here. Hidden action is what prevents it.</p></li>
 </ol>
 </section>
 </section>

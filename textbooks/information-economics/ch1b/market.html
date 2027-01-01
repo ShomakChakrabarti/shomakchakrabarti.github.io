@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1b/market';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -500,8 +500,8 @@
 <section class="proposition-content" id="proof-content">
 <p>Suppose <span class="math notranslate nohighlight">\(S\)</span> is differentiable and increasing and <span class="math notranslate nohighlight">\(I\)</span> differentiable and decreasing, with <span class="math notranslate nohighlight">\(S'-I'&gt;0\)</span> at the equilibrium. Then:</p>
 <ul>
-<li><p><strong>(a)</strong> a rise in households’ patience, which shifts <span class="math notranslate nohighlight">\(S\)</span> outwards, lowers <span class="math notranslate nohighlight">\(r^*\)</span> and raises investment;</p></li>
-<li><p><strong>(b)</strong> an improvement in technology, which shifts <span class="math notranslate nohighlight">\(I\)</span> outwards, raises <span class="math notranslate nohighlight">\(r^*\)</span> and raises investment;</p></li>
+<li><p><strong>(a)</strong> a rise in households’ patience shifts <span class="math notranslate nohighlight">\(S\)</span> outwards. It lowers <span class="math notranslate nohighlight">\(r^*\)</span> and raises investment;</p></li>
+<li><p><strong>(b)</strong> an improvement in technology shifts <span class="math notranslate nohighlight">\(I\)</span> outwards. It raises <span class="math notranslate nohighlight">\(r^*\)</span> and raises investment;</p></li>
 <li><p><strong>(c)</strong> a rise in government borrowing raises <span class="math notranslate nohighlight">\(r^*\)</span> and lowers investment, with</p>
 <div class="math notranslate nohighlight">
 \[
@@ -512,19 +512,19 @@
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-cs">Proposition 2.6</a></p>
-<p><strong>Step 1: the method.</strong> Write the equilibrium condition as <span class="math notranslate nohighlight">\(F(r,\theta)=S(r,\theta)-I(r,\theta)-G=0\)</span>, where <span class="math notranslate nohighlight">\(\theta\)</span> is the parameter that changes. By the implicit function theorem, <span class="math notranslate nohighlight">\(dr^*/d\theta=-F_\theta/F_r\)</span>, and <span class="math notranslate nohighlight">\(F_r=S'-I'&gt;0\)</span>.</p>
-<p><strong>Step 2: patience and technology.</strong> In (a), a rise in <span class="math notranslate nohighlight">\(\theta\)</span> raises <span class="math notranslate nohighlight">\(S\)</span>, so <span class="math notranslate nohighlight">\(F_\theta&gt;0\)</span> and <span class="math notranslate nohighlight">\(dr^*/d\theta&lt;0\)</span>. Investment moves along its downward-sloping curve, and so it rises. In (b), a rise in <span class="math notranslate nohighlight">\(\theta\)</span> raises <span class="math notranslate nohighlight">\(I\)</span>, so <span class="math notranslate nohighlight">\(F_\theta&lt;0\)</span> and <span class="math notranslate nohighlight">\(dr^*/d\theta&gt;0\)</span>. Saving moves along its upward-sloping curve, and so it rises. Investment equals saving, so it rises too.</p>
-<p><strong>Step 3: government borrowing.</strong> Here <span class="math notranslate nohighlight">\(F_G=-1\)</span>, so <span class="math notranslate nohighlight">\(dr^*/dG=1/(S'-I')&gt;0\)</span>, and <span class="math notranslate nohighlight">\(dI/dG=I'(r^*)\,dr^*/dG\)</span>, which has the stated form. Since <span class="math notranslate nohighlight">\(I'&lt;0\)</span> and <span class="math notranslate nohighlight">\(S'&gt;0\)</span>, it lies strictly between <span class="math notranslate nohighlight">\(-1\)</span> and <span class="math notranslate nohighlight">\(0\)</span>.</p>
+<p><strong>Step 1: the method.</strong> Write the equilibrium condition as <span class="math notranslate nohighlight">\(F(r,\theta)=S(r,\theta)-I(r,\theta)-G=0\)</span>, where <span class="math notranslate nohighlight">\(\theta\)</span> is the parameter that changes. By the implicit function theorem, <span class="math notranslate nohighlight">\(dr^*/d\theta=-F_\theta/F_r\)</span>. The denominator is <span class="math notranslate nohighlight">\(F_r=S'-I'&gt;0\)</span>.</p>
+<p><strong>Step 2: patience and technology.</strong> In (a), a rise in <span class="math notranslate nohighlight">\(\theta\)</span> raises <span class="math notranslate nohighlight">\(S\)</span>. So <span class="math notranslate nohighlight">\(F_\theta&gt;0\)</span> and <span class="math notranslate nohighlight">\(dr^*/d\theta&lt;0\)</span>. Investment moves along its downward-sloping curve, and so it rises. In (b), a rise in <span class="math notranslate nohighlight">\(\theta\)</span> raises <span class="math notranslate nohighlight">\(I\)</span>. So <span class="math notranslate nohighlight">\(F_\theta&lt;0\)</span> and <span class="math notranslate nohighlight">\(dr^*/d\theta&gt;0\)</span>. Saving moves along its upward-sloping curve, and so it rises. Investment equals saving, so it rises too.</p>
+<p><strong>Step 3: government borrowing.</strong> Here <span class="math notranslate nohighlight">\(F_G=-1\)</span>, so <span class="math notranslate nohighlight">\(dr^*/dG=1/(S'-I')&gt;0\)</span>. It follows that <span class="math notranslate nohighlight">\(dI/dG=I'(r^*)\,dr^*/dG\)</span>, which has the stated form. Since <span class="math notranslate nohighlight">\(I'&lt;0\)</span> and <span class="math notranslate nohighlight">\(S'&gt;0\)</span>, it lies strictly between <span class="math notranslate nohighlight">\(-1\)</span> and <span class="math notranslate nohighlight">\(0\)</span>.</p>
 </div>
 <div class="dropdown tip admonition">
 <p class="admonition-title">Questions readers often ask</p>
 <ul class="simple">
-<li><p><strong>Why assume <span class="math notranslate nohighlight">\(S'-I'&gt;0\)</span> at the equilibrium?</strong> To apply the implicit function theorem, which needs <span class="math notranslate nohighlight">\(F_r\neq0\)</span>, and to fix the sign of every result. It also says that an excess of saving lowers the rate and an excess of investment raises it.</p></li>
+<li><p><strong>Why assume <span class="math notranslate nohighlight">\(S'-I'&gt;0\)</span> at the equilibrium?</strong> There are two reasons. The implicit function theorem needs <span class="math notranslate nohighlight">\(F_r\neq0\)</span>. The assumption also fixes the sign of every result. It also says that an excess of saving lowers the rate and an excess of investment raises it.</p></li>
 <li><p><strong>Why is crowding out partial?</strong> Because the rate rises, and a higher rate draws out more saving. The government’s borrowing is met partly by less investment and partly by more saving, in proportions set by the two slopes.</p></li>
 <li><p><strong>How is this proof related to <a class="reference internal" href="../ch0/forces.html#prop-em-cs">Proposition 2</a>?</strong> It is the same method, applied to an equilibrium condition and not to a first-order condition. Write the condition that defines the outcome. Then ask how the outcome must move to keep it holding.</p></li>
 </ul>
 </div>
-<p><strong>Interpretation.</strong> Part (c) is called <em>crowding out</em>. When the government borrows, it competes with firms for the saving of households. The interest rate rises until enough firms abandon projects, and enough households save more, to make room. How much investment falls depends on how the two sides respond. If saving responds strongly to the interest rate, households supply most of the funds and investment falls little. If saving does not respond at all (<span class="math notranslate nohighlight">\(S'=0\)</span>), each pound the government borrows displaces a pound of investment.</p>
+<p><strong>Interpretation.</strong> Part (c) is called <em>crowding out</em>. When the government borrows, it competes with firms for the saving of households. The interest rate rises until there is enough room. Some firms abandon projects, and some households save more. How much investment falls depends on how the two sides respond. If saving responds strongly to the interest rate, households supply most of the funds and investment falls little. If saving does not respond at all (<span class="math notranslate nohighlight">\(S'=0\)</span>), each pound the government borrows displaces a pound of investment.</p>
 </section>
 </section>
 

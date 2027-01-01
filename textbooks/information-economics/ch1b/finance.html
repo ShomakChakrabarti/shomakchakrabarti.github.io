@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1b/finance';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -457,11 +457,11 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="how-a-firm-is-financed">
 <span id="sec-fi-finance"></span><h1><span class="section-number">2.7. </span>How a firm is financed<a class="headerlink" href="#how-a-firm-is-financed" title="Link to this heading">#</a></h1>
-<p>A firm can pay for its investment by borrowing, by issuing new shares, or by keeping profits that it would otherwise pay out. It is natural to ask which is best. With known cash flows and a perfect capital market, the answer is that it does not matter.</p>
+<p>A firm can pay for its investment in three ways. It can borrow, it can issue new shares, or it can keep profits that it would otherwise pay out. It is natural to ask which is best. With known cash flows and a perfect capital market, the answer is that it does not matter.</p>
 <div class="proof proposition admonition" id="prop-fi-mm">
 <p class="admonition-title"><span class="caption-number">Proposition 2.7 </span> (Financing does not change value; Modigliani and Miller 1958)</p>
 <section class="proposition-content" id="proof-content">
-<p>Let <a class="reference internal" href="firm.html#as-fi-market">Assumption 2.1</a> hold. Suppose that two firms have identical cash flows from their operations, <span class="math notranslate nohighlight">\(X_t\)</span> in each year. One is financed partly by debt, and the other entirely by shares. Then the total market value of each firm, the value of its debt plus the value of its shares, equals <span class="math notranslate nohighlight">\(\sum_t X_t/(1+r)^t\)</span>.</p>
+<p>Let <a class="reference internal" href="firm.html#as-fi-market">Assumption 2.1</a> hold. Suppose that two firms have identical cash flows from their operations, <span class="math notranslate nohighlight">\(X_t\)</span> in each year. One is financed partly by debt, and the other entirely by shares. The total market value of a firm is the value of its debt plus the value of its shares. For each firm this total equals <span class="math notranslate nohighlight">\(\sum_t X_t/(1+r)^t\)</span>.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-mm">Proposition 2.7</a></p>
@@ -471,7 +471,7 @@
 <p class="admonition-title">Why this step?</p>
 <p>This is (T3): such a trade costs nothing and earns a sure profit, so it cannot persist in a market where everyone can trade.</p>
 </div>
-<p><strong>Step 3: the common value.</strong> With a perfect capital market, any stream <span class="math notranslate nohighlight">\(X\)</span> can be produced by lending, so its price is its present value at rate <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<p><strong>Step 3: the common value.</strong> With a perfect capital market, any stream <span class="math notranslate nohighlight">\(X\)</span> can be produced by lending. Its price is therefore its present value at rate <span class="math notranslate nohighlight">\(r\)</span>.</p>
 </div>
 <p><strong>Interpretation.</strong> Financing divides the firm’s cash flows among different claimants, but it does not change the cash flows themselves. In the same way, cutting a cake into more slices does not make it larger. The theorem is most useful for what it implies when financing <em>does</em> matter: then one of its assumptions must fail. One such failure is a tax that treats interest more favourably than dividends. Another is that managers often know more about the firm’s prospects than outside investors do. The decision to issue shares can then itself convey information, as <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> develops.</p>
 </section>

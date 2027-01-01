@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch4/model';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -517,7 +517,7 @@
 </tbody>
 </table>
 </div>
-<p>The last row deserves a second look. A person who buys insurance hands a risk to the insurer. The better the terms, the higher the price that the person receives for the risk, and the lower the premium. We make this exact in <a class="reference internal" href="#sec-ad-ins"><span class="std std-ref">An annuity as an example of the model</span></a>.</p>
+<p>The last row deserves a second look. A person who buys insurance hands a risk to the insurer. Better terms mean that the person receives a higher price for the risk. This is the same as a lower premium. We make this exact in <a class="reference internal" href="#sec-ad-ins"><span class="std std-ref">An annuity as an example of the model</span></a>.</p>
 </section>
 <section id="buyers-sellers-and-the-good">
 <h2><span class="section-number">5.2.2. </span>Buyers, sellers and the good<a class="headerlink" href="#buyers-sellers-and-the-good" title="Link to this heading">#</a></h2>
@@ -536,7 +536,7 @@
 <section class="assumption-content" id="proof-content">
 <ul class="simple">
 <li><p><strong>(a)</strong> Each seller observes the quality of the unit that he owns.</p></li>
-<li><p><strong>(b)</strong> Buyers do not observe the quality of any unit before buying it. They know the distribution of quality, the parameter <span class="math notranslate nohighlight">\(k\)</span>, and how sellers decide.</p></li>
+<li><p><strong>(b)</strong> Buyers do not observe the quality of any unit before buying it. They know the distribution of quality and the parameter <span class="math notranslate nohighlight">\(k\)</span>. They also know how sellers decide.</p></li>
 <li><p><strong>(c)</strong> Quality cannot be proved to a buyer. A seller can say anything about his unit, and nothing happens to him if it is false.</p></li>
 </ul>
 </section>
@@ -573,7 +573,7 @@
 <section class="assumption-content" id="proof-content">
 <p>Each seller supplies at most one unit, and each buyer demands at most one unit. For every quality level there are more buyers than sellers.</p>
 </section>
-</div><p>Buyers are on the <em>long side</em> of the market. Competition among them for the scarce units drives the price up to the most that buyers are willing to pay. That is why, in every equilibrium below, buyers end up with no surplus and sellers capture all the gains from trade. The assumption simplifies the analysis. Reversing it would change who gets the surplus, and not which units are traded.</p>
+</div><p>Buyers are on the <em>long side</em> of the market. Competition among them for the scarce units drives the price up to the most that buyers are willing to pay. That is why buyers end up with no surplus in every equilibrium below. Sellers capture all the gains from trade. The assumption simplifies the analysis. Reversing it would change who gets the surplus, and not which units are traded.</p>
 <p>A <em>price</em> is a function <span class="math notranslate nohighlight">\(p:[0,1]\to\R_+\)</span> that says what a unit of each quality sells for. When buyers can see quality, the price can differ across qualities. When they cannot, it cannot: two units that look identical to buyers must sell at the same price (<a class="reference internal" href="asym.html#lem-ad-lop">Lemma 5.1</a>).</p>
 </section>
 <section id="timing">
@@ -601,7 +601,7 @@ W^{\FB}=\int_0^1 (k-1)\theta\,d\theta=\frac{k-1}{2}.
 <div class="proof definition admonition" id="def-ad-eq">
 <p class="admonition-title"><span class="caption-number">Definition 5.3 </span> (Market equilibrium)</p>
 <section class="definition-content" id="proof-content">
-<p>Fix an information structure and a set of units that buyers cannot tell apart. This is the set of all units or, if quality is public, all units of a given quality. At a candidate price <span class="math notranslate nohighlight">\(p\)</span>:</p>
+<p>Fix an information structure and a set of units that buyers cannot tell apart. This is the set of all units. If quality is public, it is all units of a given quality. At a candidate price <span class="math notranslate nohighlight">\(p\)</span>:</p>
 <ul class="simple">
 <li><p><strong>(a)</strong> the units <em>offered</em> are those whose sellers weakly prefer selling at <span class="math notranslate nohighlight">\(p\)</span> to keeping the unit, given what the seller knows;</p></li>
 <li><p><strong>(b)</strong> <span class="math notranslate nohighlight">\(p\)</span> is <em>acceptable to buyers</em> if some unit is offered and a buyer’s expected value of a unit drawn from those offered is at least <span class="math notranslate nohighlight">\(p\)</span>.</p></li>
@@ -611,7 +611,7 @@ W^{\FB}=\int_0^1 (k-1)\theta\,d\theta=\frac{k-1}{2}.
 </div><div class="proof remark admonition" id="adverse-selection-remark-2">
 <p class="admonition-title"><span class="caption-number">Remark 5.1 </span> (Why the highest acceptable price?)</p>
 <section class="remark-content" id="proof-content">
-<p>Suppose units trade at an acceptable price <span class="math notranslate nohighlight">\(p\)</span>, but some higher price <span class="math notranslate nohighlight">\(\tilde p\)</span> is also acceptable. Because buyers outnumber sellers, some buyers are not served at <span class="math notranslate nohighlight">\(p\)</span>. A seller could ask <span class="math notranslate nohighlight">\(\tilde p\)</span>: buyers who were not served would accept, since <span class="math notranslate nohighlight">\(\tilde p\)</span> is acceptable, and the seller would be strictly better off. So <span class="math notranslate nohighlight">\(p\)</span> cannot be an equilibrium. This is the excess-demand argument (T2), applied once and for all. In <a class="reference internal" href="gen.html#sec-ad-gen"><span class="std std-ref">Generalisations (optional)</span></a> we discuss what happens when willingness to pay meets the price more than once, so that there are several candidate equilibria.</p>
+<p>Suppose units trade at an acceptable price <span class="math notranslate nohighlight">\(p\)</span>, but some higher price <span class="math notranslate nohighlight">\(\tilde p\)</span> is also acceptable. Because buyers outnumber sellers, some buyers are not served at <span class="math notranslate nohighlight">\(p\)</span>. A seller could ask <span class="math notranslate nohighlight">\(\tilde p\)</span>. Buyers who were not served would accept, since <span class="math notranslate nohighlight">\(\tilde p\)</span> is acceptable. The seller would be strictly better off. So <span class="math notranslate nohighlight">\(p\)</span> cannot be an equilibrium. This is the excess-demand argument (T2), applied once and for all. In <a class="reference internal" href="gen.html#sec-ad-gen"><span class="std std-ref">Generalisations (optional)</span></a> we discuss what happens when willingness to pay meets the price more than once, so that there are several candidate equilibria.</p>
 </section>
 </div></section>
 <section id="the-three-ingredients-of-adverse-selection">
@@ -690,7 +690,7 @@ W^{\FB}=\int_0^1 (k-1)\theta\,d\theta=\frac{k-1}{2}.
 <p>We now show that the annuity example is the same model with different labels. Let <span class="math notranslate nohighlight">\(\theta\in[0,1]\)</span> describe how long a person expects to live, where a <em>high</em> <span class="math notranslate nohighlight">\(\theta\)</span> means a <em>short</em> life. Suppose that</p>
 <ul class="simple">
 <li><p>the income paid to person <span class="math notranslate nohighlight">\(\theta\)</span> costs the insurer <span class="math notranslate nohighlight">\(A-k\theta\)</span> on average;</p></li>
-<li><p>having the annuity, rather than living on savings, is worth <span class="math notranslate nohighlight">\(A-\theta\)</span> to person <span class="math notranslate nohighlight">\(\theta\)</span>.</p></li>
+<li><p>having the annuity is worth <span class="math notranslate nohighlight">\(A-\theta\)</span> to person <span class="math notranslate nohighlight">\(\theta\)</span>, compared with living on savings.</p></li>
 </ul>
 <p>The constant <span class="math notranslate nohighlight">\(A\)</span> is the cost of the person who lives longest. Both amounts fall as <span class="math notranslate nohighlight">\(\theta\)</span> rises, since a person who expects a short life costs less and also values the income less. The cost falls faster, because <span class="math notranslate nohighlight">\(k&gt;1\)</span>.</p>
 <div class="proof proposition admonition" id="prop-ad-ins">
@@ -700,7 +700,7 @@ W^{\FB}=\int_0^1 (k-1)\theta\,d\theta=\frac{k-1}{2}.
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-ad-ins">Proposition 5.1</a></p>
-<p>Person <span class="math notranslate nohighlight">\(\theta\)</span> buys if the annuity is worth at least the premium, that is, if <span class="math notranslate nohighlight">\(A-\theta\ge P\)</span>. Substituting <span class="math notranslate nohighlight">\(P=A-p\)</span> and cancelling <span class="math notranslate nohighlight">\(A\)</span> gives <span class="math notranslate nohighlight">\(\theta\le p\)</span>, the condition under which a seller sells in <a class="reference internal" href="#as-ad-pay">Assumption 5.3</a>. The insurer receives <span class="math notranslate nohighlight">\(P\)</span> and pays <span class="math notranslate nohighlight">\(A-k\theta\)</span> on average, so its profit from person <span class="math notranslate nohighlight">\(\theta\)</span> is <span class="math notranslate nohighlight">\(P-A+k\theta=k\theta-p\)</span>, the payoff of a buyer in <a class="reference internal" href="#as-ad-pay">Assumption 5.3</a>. Taking the average over those covered gives the result.</p>
+<p>Person <span class="math notranslate nohighlight">\(\theta\)</span> buys if the annuity is worth at least the premium. This means <span class="math notranslate nohighlight">\(A-\theta\ge P\)</span>. Substituting <span class="math notranslate nohighlight">\(P=A-p\)</span> and cancelling <span class="math notranslate nohighlight">\(A\)</span> gives <span class="math notranslate nohighlight">\(\theta\le p\)</span>, the condition under which a seller sells in <a class="reference internal" href="#as-ad-pay">Assumption 5.3</a>. The insurer receives <span class="math notranslate nohighlight">\(P\)</span> and pays <span class="math notranslate nohighlight">\(A-k\theta\)</span> on average. Its profit from person <span class="math notranslate nohighlight">\(\theta\)</span> is therefore <span class="math notranslate nohighlight">\(P-A+k\theta=k\theta-p\)</span>. This is the payoff of a buyer in <a class="reference internal" href="#as-ad-pay">Assumption 5.3</a>. Taking the average over those covered gives the result.</p>
 </div>
 <p><strong>Interpretation.</strong> The person with <span class="math notranslate nohighlight">\(\theta=0\)</span> is almost certain to live for a long time. For this person the annuity pays back money at dates that are known in advance, so it is worth exactly what it costs. For a person with a higher <span class="math notranslate nohighlight">\(\theta\)</span>, the number of years is smaller but also harder to predict. The annuity gives protection in addition to an income. The gain from having it is <span class="math notranslate nohighlight">\((A-\theta)-(A-k\theta)=(k-1)\theta\)</span>. This is a simplification, and other patterns are possible. We return to one of them in <a class="reference internal" href="cases.html#ex-ad-harvard">Example 5.3</a>. Our argument needs only two things. Everyone gains something from an annuity, and those who expect the shortest lives are the least willing to pay for it.</p>
 </section>
@@ -710,7 +710,7 @@ W^{\FB}=\int_0^1 (k-1)\theta\,d\theta=\frac{k-1}{2}.
 <div class="proof example admonition" id="ex-ad-run">
 <p class="admonition-title"><span class="caption-number">Example 5.1 </span> (An income of £100 a year)</p>
 <section class="example-content" id="proof-content">
-<p>An annuity pays £100 a year for life. (We leave out interest.) So a person who lives for 20 more years costs the insurer £2,000, and a person who lives for 5 more years costs £500. We measure money in thousands of pounds, and take <span class="math notranslate nohighlight">\(A=2\)</span> and <span class="math notranslate nohighlight">\(k=1.5\)</span>.</p>
+<p>An annuity pays £100 a year for life. (We leave out interest.) So a person who lives for 20 more years costs the insurer £2,000. A person who lives for 5 more years costs £500. We measure money in thousands of pounds, and take <span class="math notranslate nohighlight">\(A=2\)</span> and <span class="math notranslate nohighlight">\(k=1.5\)</span>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p></p></th>
@@ -751,8 +751,8 @@ W^{\FB}=\int_0^1 (k-1)\theta\,d\theta=\frac{k-1}{2}.
 <p>Three numbers follow from these, and we will use them often.</p>
 <ul class="simple">
 <li><p>A price <span class="math notranslate nohighlight">\(p\)</span> in the model is a premium of <span class="math notranslate nohighlight">\(£(2000-1000p)\)</span>. For example, <span class="math notranslate nohighlight">\(p=0.75\)</span> is a premium of £1,250.</p></li>
-<li><p>If everyone has an annuity, the gain is <span class="math notranslate nohighlight">\((k-1)/2=0.25\)</span> per person, which is £250.</p></li>
-<li><p>If only people with <span class="math notranslate nohighlight">\(\theta\le p\)</span> buy, their average quality is <span class="math notranslate nohighlight">\(p/2\)</span>, and it is worth <span class="math notranslate nohighlight">\(kp/2=0.75\,p\)</span> to the insurer.</p></li>
+<li><p>If everyone has an annuity, the gain is <span class="math notranslate nohighlight">\((k-1)/2=0.25\)</span> per person. This is £250.</p></li>
+<li><p>If only people with <span class="math notranslate nohighlight">\(\theta\le p\)</span> buy, their average quality is <span class="math notranslate nohighlight">\(p/2\)</span>. This is worth <span class="math notranslate nohighlight">\(kp/2=0.75\,p\)</span> to the insurer.</p></li>
 </ul>
 <p>Every person in the table should have an annuity, because the last column is never negative. The question is whether there is a premium at which they will all buy. The last number suggests the difficulty: whatever the price, the risks that are offered at that price are worth only three quarters of it.</p>
 </section>

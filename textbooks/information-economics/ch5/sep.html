@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch5/sep';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -498,12 +498,12 @@
 </section>
 </div><div class="note admonition">
 <p class="admonition-title">What has to be shown</p>
-<p>Part (a) is a statement about <em>every</em> separating equilibrium. Whatever beliefs support it, the low type chooses <span class="math notranslate nohighlight">\(0\)</span> and the high type chooses a signal in <span class="math notranslate nohighlight">\([\underline a,\bar a]\)</span>. So the proof of (a) may use only what holds in all equilibria: Bayes’ rule on the path, competitive wages, and optimal choices. Part (b) is a statement of existence: for each signal in the interval, <em>some</em> equilibrium has the high type choosing it. So the proof of (b) may choose the beliefs, and must then check every possible deviation.</p>
+<p>Part (a) is a statement about <em>every</em> separating equilibrium. Whatever beliefs support it, the low type chooses <span class="math notranslate nohighlight">\(0\)</span> and the high type chooses a signal in <span class="math notranslate nohighlight">\([\underline a,\bar a]\)</span>. So the proof of (a) may use only what holds in all equilibria. This is Bayes’ rule on the path, competitive wages and optimal choices. Part (b) is a statement of existence: for each signal in the interval, <em>some</em> equilibrium has the high type choosing it. So the proof of (b) may choose the beliefs, and must then check every possible deviation.</p>
 </div>
 <p><strong>Finding the answer first.</strong> In <a class="reference internal" href="#fig-sg-ic"><span class="std std-numref">Fig. 6.1</span></a>, the two cost curves cross the level <span class="math notranslate nohighlight">\(\Delta\)</span> at <span class="math notranslate nohighlight">\(\underline a\)</span> and <span class="math notranslate nohighlight">\(\bar a\)</span>. A signal to the left of <span class="math notranslate nohighlight">\(\underline a\)</span> is cheap enough for the low type to copy. A signal to the right of <span class="math notranslate nohighlight">\(\bar a\)</span> is too expensive for the high type to want. Separation can occur only in the band between them, and single crossing is what makes the band non-empty.</p>
 <div class="dropdown tip admonition">
 <p class="admonition-title">Proof strategy (<a class="reference internal" href="#thm-sg-sep">Theorem 6.1</a>)</p>
-<p>For (a), work backwards. Bayes’ rule (T1) and <a class="reference internal" href="bench.html#lem-sg-bertrand">Lemma 6.1</a> pin down the wages at the two equilibrium signals. Then the low type must be choosing <span class="math notranslate nohighlight">\(0\)</span>, since any off-path wage is at least <span class="math notranslate nohighlight">\(\theta_l\)</span>. That leaves two no-mimicking constraints (T3): the low type must not want <span class="math notranslate nohighlight">\(a_h^*\)</span>, and the high type must not want <span class="math notranslate nohighlight">\(0\)</span>. The first gives <span class="math notranslate nohighlight">\(a_h^*\ge\underline a\)</span>, the second <span class="math notranslate nohighlight">\(a_h^*\le\bar a\)</span>. For (b), choose off-path beliefs that are as pessimistic as possible below <span class="math notranslate nohighlight">\(a_h^*\)</span>, and check that no type wants to deviate. Single crossing (T4) is what makes the interval non-empty.</p>
+<p>For (a), work backwards. Bayes’ rule (T1) and <a class="reference internal" href="bench.html#lem-sg-bertrand">Lemma 6.1</a> pin down the wages at the two equilibrium signals. Then the low type must be choosing <span class="math notranslate nohighlight">\(0\)</span>, since any off-path wage is at least <span class="math notranslate nohighlight">\(\theta_l\)</span>. That leaves two no-mimicking constraints (T3): the low type must not want <span class="math notranslate nohighlight">\(a_h^*\)</span>, and the high type must not want <span class="math notranslate nohighlight">\(0\)</span>. The first gives <span class="math notranslate nohighlight">\(a_h^*\ge\underline a\)</span>, the second <span class="math notranslate nohighlight">\(a_h^*\le\bar a\)</span>. For (b), choose off-path beliefs that are as pessimistic as possible below <span class="math notranslate nohighlight">\(a_h^*\)</span>. Then check that no type wants to deviate. Single crossing (T4) is what makes the interval non-empty.</p>
 </div>
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#thm-sg-sep">Theorem 6.1</a></p>
@@ -537,13 +537,14 @@
 <p class="admonition-title">Why this step?</p>
 <p>Whatever firms believe, she cannot be paid less than <span class="math notranslate nohighlight">\(\theta_l\)</span> after a deviation. In the equilibrium that we construct in Step 5 she is paid exactly <span class="math notranslate nohighlight">\(\theta_l\)</span>, so this is the right comparison.</p>
 </div>
-<p><strong>Step 5: construction (b).</strong> Take <span class="math notranslate nohighlight">\(a_h^*\in[\underline a,\bar a]\)</span> and the displayed beliefs and wages. Beliefs are consistent with Bayes’ rule at <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(a_h^*\)</span> (Step 1), and arbitrary elsewhere, as allowed. Wages follow <a class="reference internal" href="bench.html#lem-sg-bertrand">Lemma 6.1</a>. Now check each type’s choice of signal.</p>
+<p><strong>Step 5: construction (b).</strong> Take <span class="math notranslate nohighlight">\(a_h^*\in[\underline a,\bar a]\)</span> and the displayed beliefs and wages. Beliefs are consistent with Bayes’ rule at <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(a_h^*\)</span> (Step 1). They are arbitrary elsewhere, as allowed. Wages follow <a class="reference internal" href="bench.html#lem-sg-bertrand">Lemma 6.1</a>. Now check each type’s choice of signal.</p>
 <ul class="simple">
-<li><p>Any <span class="math notranslate nohighlight">\(a\in(0,a_h^*)\)</span> earns <span class="math notranslate nohighlight">\(\theta_l\)</span>, like <span class="math notranslate nohighlight">\(a=0\)</span>, at higher cost. Any <span class="math notranslate nohighlight">\(a&gt;a_h^*\)</span> earns <span class="math notranslate nohighlight">\(\theta_h\)</span>, like <span class="math notranslate nohighlight">\(a_h^*\)</span>, at higher cost. So each type chooses either <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(a_h^*\)</span>.</p></li>
+<li><p>Any <span class="math notranslate nohighlight">\(a\in(0,a_h^*)\)</span> earns <span class="math notranslate nohighlight">\(\theta_l\)</span>, as <span class="math notranslate nohighlight">\(a=0\)</span> does, but at a higher cost. Any <span class="math notranslate nohighlight">\(a&gt;a_h^*\)</span> earns <span class="math notranslate nohighlight">\(\theta_h\)</span>, as <span class="math notranslate nohighlight">\(a_h^*\)</span> does, but at a higher cost. So each type chooses either <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(a_h^*\)</span>.</p></li>
 <li><p>The low type prefers <span class="math notranslate nohighlight">\(0\)</span> because <span class="math notranslate nohighlight">\(a_h^*\ge\underline a\)</span> (Step 3).</p></li>
 <li><p>The high type prefers <span class="math notranslate nohighlight">\(a_h^*\)</span> because <span class="math notranslate nohighlight">\(a_h^*\le\bar a\)</span> (Step 4).</p></li>
 </ul>
-<p><strong>Step 6: the interval is not empty (T4).</strong> By single crossing <span class="math notranslate nohighlight">\(c(\underline a;\theta_h)&lt;c(\underline a;\theta_l)=\Delta=c(\bar a;\theta_h)\)</span>, and <span class="math notranslate nohighlight">\(c(\cdot\,;\theta_h)\)</span> is increasing, so <span class="math notranslate nohighlight">\(\underline a&lt;\bar a\)</span>.</p>
+<p><strong>Step 6: the interval is not empty (T4).</strong> By single crossing, <span class="math notranslate nohighlight">\(c(\underline a;\theta_h)&lt;c(\underline
+a;\theta_l)=\Delta=c(\bar a;\theta_h)\)</span>. Since <span class="math notranslate nohighlight">\(c(\cdot\,;\theta_h)\)</span> is increasing, <span class="math notranslate nohighlight">\(\underline a&lt;\bar a\)</span>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
 <p>Without single crossing, the signal that deters the low type could be too expensive for the high type too. No separating equilibrium need then exist (Exercise <a class="reference internal" href="ex.html#ex-sg-nosc"><span class="std std-numref">Exercise 6.6</span></a>).</p>
@@ -553,8 +554,8 @@
 <p class="admonition-title">Questions readers often ask</p>
 <ul class="simple">
 <li><p><strong>Why does the low type choose zero?</strong> Because the worst that employers can believe about her is that she is a low type, and she is believed that already. A positive signal that does not change what employers believe only costs her money.</p></li>
-<li><p><strong>In Step 4, why compare the high type’s payoff with <span class="math notranslate nohighlight">\(\theta_l\)</span>?</strong> Because <span class="math notranslate nohighlight">\(\theta_l\)</span> is what she is sure to obtain by choosing <span class="math notranslate nohighlight">\(0\)</span>, whatever employers believe. If her equilibrium payoff were lower, she would deviate whatever the beliefs.</p></li>
-<li><p><strong>Why may beliefs off the path be anything in part (b)?</strong> Bayes’ rule applies only to signals that someone chooses. After a signal that nobody chooses, it says nothing, and the definition of equilibrium leaves beliefs free.</p></li>
+<li><p><strong>In Step 4, why compare the high type’s payoff with <span class="math notranslate nohighlight">\(\theta_l\)</span>?</strong> Because she is sure to obtain <span class="math notranslate nohighlight">\(\theta_l\)</span> by choosing <span class="math notranslate nohighlight">\(0\)</span>, whatever employers believe. If her equilibrium payoff were lower, she would deviate whatever the beliefs.</p></li>
+<li><p><strong>Why may beliefs off the path be anything in part (b)?</strong> Bayes’ rule applies only to signals that someone chooses. After a signal that nobody chooses, it says nothing. The definition of equilibrium then leaves beliefs free.</p></li>
 <li><p><strong>Why choose the most pessimistic beliefs in part (b)?</strong> Because they make every deviation as unattractive as possible. If any beliefs support a candidate equilibrium, these do. They are therefore the natural ones to try first.</p></li>
 <li><p><strong>Where is single crossing used?</strong> Only in Step 6, to show that the interval is not empty. Parts (a) and (b) as stated would remain true without it, but they might be statements about an empty set.</p></li>
 </ul>
@@ -571,7 +572,7 @@
 </div>
 <div class="important admonition">
 <p class="admonition-title">The idea to keep</p>
-<p>To describe all equilibria of a kind, first deduce what any of them must satisfy, then construct beliefs to show that each candidate works. Pessimistic beliefs after a deviation are the standard tool for the second step, and they are also the reason that signalling models have many equilibria.</p>
+<p>To describe all equilibria of a kind, first deduce what any of them must satisfy. Then construct beliefs to show that each candidate works. Pessimistic beliefs after a deviation are the standard tool for the second step, and they are also the reason that signalling models have many equilibria.</p>
 </div>
 <figure class="align-default" id="fig-sg-ic">
 <a class="reference internal image-reference" href="../_images/signalling-figure-2.svg"><img alt="../_images/signalling-figure-2.svg" src="../_images/signalling-figure-2.svg" style="width: 80%;" />
@@ -583,7 +584,7 @@
 <section id="interpreting-separating-equilibria">
 <h2><span class="section-number">6.4.1. </span>Interpreting separating equilibria<a class="headerlink" href="#interpreting-separating-equilibria" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p><strong>The signal’s level is set by the low type.</strong> In the least-cost equilibrium <span class="math notranslate nohighlight">\(c(a_h^*;\theta_l)=\Delta\)</span>: the high type studies exactly long enough that the low type would not. What the high type’s own costs are hardly matters, as long as she is willing to pay. In <a class="reference internal" href="model.html#ex-sg-run">Example 6.1</a>, three hours cost the low type <span class="math notranslate nohighlight">\(18\)</span>, exactly the wage gain.</p></li>
+<li><p><strong>The signal’s level is set by the low type.</strong> In the least-cost equilibrium <span class="math notranslate nohighlight">\(c(a_h^*;\theta_l)=\Delta\)</span>: the high type studies exactly long enough that the low type would not. What the high type’s own costs are hardly matters, as long as she is willing to pay. In <a class="reference internal" href="model.html#ex-sg-run">Example 6.1</a>, three hours cost the low type <span class="math notranslate nohighlight">\(18\)</span>. This is exactly the wage gain.</p></li>
 <li><p><strong>The wage is a step.</strong> Firms pay <span class="math notranslate nohighlight">\(\theta_l\)</span> below the threshold and <span class="math notranslate nohighlight">\(\theta_h\)</span> at or above it. Nobody spends two hours (it earns what none earns) or four (it earns what three earn).</p></li>
 <li><p><strong>The signal is paid for although it adds nothing.</strong> The holder of a demanding certificate earns <span class="math notranslate nohighlight">\(\theta_h\)</span>. If a low type somehow had the same certificate, firms would pay her <span class="math notranslate nohighlight">\(\theta_h\)</span> too. The higher wage rewards the <em>information</em> in the certificate.</p></li>
 <li><p><strong>Many equilibria.</strong> Any <span class="math notranslate nohighlight">\(a_h^*\in[3,4.24]\)</span> separates. They differ only in how much the high type wastes. What selects among them? Firms’ beliefs about signals between <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(a_h^*\)</span> do. If they thought that a worker who spends <span class="math notranslate nohighlight">\(3.5\)</span> hours was high, the high type would stop at <span class="math notranslate nohighlight">\(3.5\)</span>. <a class="reference internal" href="pool.html#sec-sg-refine"><span class="std std-ref">Which equilibrium is reasonable? The intuitive criterion</span></a> shows that a natural restriction on such beliefs selects the least-cost equilibrium.</p></li>

@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/forces';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -479,23 +479,23 @@
 </section>
 <section id="why-an-insurer-can-bear-risk-cheaply">
 <h2><span class="section-number">3.6.2. </span>Why an insurer can bear risk cheaply<a class="headerlink" href="#why-an-insurer-can-bear-risk-cheaply" title="Link to this heading">#</a></h2>
-<p>If risk is costly to each household, how can an insurer bear the risks of thousands of households? The answer is that independent risks, added together, become proportionally smaller.</p>
+<p>If risk is costly to each household, how can an insurer bear the risks of thousands of households? The answer is that independent risks become proportionally smaller when they are added together.</p>
 <div class="proof proposition admonition" id="prop-cu-pool">
 <p class="admonition-title"><span class="caption-number">Proposition 3.7 </span> (Pooling independent risks)</p>
 <section class="proposition-content" id="proof-content">
-<p>Let <span class="math notranslate nohighlight">\(L_1,\dots,L_n\)</span> be independent losses, each with mean <span class="math notranslate nohighlight">\(\mu\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>, and let <span class="math notranslate nohighlight">\(\bar L_n=\frac1n\sum_iL_i\)</span> be the average loss per policy. Then <span class="math notranslate nohighlight">\(\E[\bar L_n]=\mu\)</span> and <span class="math notranslate nohighlight">\(\Var(\bar L_n)=\sigma^2/n\)</span>. Consider an insurer whose risk premium on a small risk is approximately <span class="math notranslate nohighlight">\(\frac12\lambda\,\mathrm{variance}\)</span> (<a class="reference internal" href="gen.html#prop-cu-approx">Proposition 3.15</a>). Its risk premium per policy is then approximately <span class="math notranslate nohighlight">\(\lambda\sigma^2/(2n)\)</span>, which tends to zero as <span class="math notranslate nohighlight">\(n\)</span> grows.</p>
+<p>Let <span class="math notranslate nohighlight">\(L_1,\dots,L_n\)</span> be independent losses, each with mean <span class="math notranslate nohighlight">\(\mu\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>. Let <span class="math notranslate nohighlight">\(\bar L_n=\frac1n\sum_iL_i\)</span> be the average loss per policy. Then <span class="math notranslate nohighlight">\(\E[\bar L_n]=\mu\)</span> and <span class="math notranslate nohighlight">\(\Var(\bar L_n)=\sigma^2/n\)</span>. Consider an insurer whose risk premium on a small risk is approximately <span class="math notranslate nohighlight">\(\frac12\lambda\,\mathrm{variance}\)</span> (<a class="reference internal" href="gen.html#prop-cu-approx">Proposition 3.15</a>). Its risk premium per policy is then approximately <span class="math notranslate nohighlight">\(\lambda\sigma^2/(2n)\)</span>, which tends to zero as <span class="math notranslate nohighlight">\(n\)</span> grows.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-pool">Proposition 3.7</a></p>
 <p><strong>Step 1: the mean.</strong> By linearity of expectation, <span class="math notranslate nohighlight">\(\E[\bar L_n]=\frac1n\sum_i\mu=\mu\)</span>.</p>
-<p><strong>Step 2: the variance.</strong> Since the losses are independent, the variance of their sum is the sum of their variances, <span class="math notranslate nohighlight">\(n\sigma^2\)</span>. Dividing the sum by <span class="math notranslate nohighlight">\(n\)</span> divides its variance by <span class="math notranslate nohighlight">\(n^2\)</span>, so <span class="math notranslate nohighlight">\(\Var(\bar L_n)=\sigma^2/n\)</span>.</p>
+<p><strong>Step 2: the variance.</strong> Since the losses are independent, the variance of their sum is the sum of their variances. This is <span class="math notranslate nohighlight">\(n\sigma^2\)</span>. Dividing the sum by <span class="math notranslate nohighlight">\(n\)</span> divides its variance by <span class="math notranslate nohighlight">\(n^2\)</span>, so <span class="math notranslate nohighlight">\(\Var(\bar L_n)=\sigma^2/n\)</span>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>Independence is what makes the covariances vanish. Correlated losses, such as damage from one flood, do not shrink in this way.</p>
+<p>Independence is what makes the covariances vanish. Correlated losses do not shrink in this way. Damage from one flood is an example.</p>
 </div>
 <p><strong>Step 3: the premium.</strong> Applying the approximation to the average loss per policy gives <span class="math notranslate nohighlight">\(\frac12\lambda\,\sigma^2/n\)</span>.</p>
 </div>
-<p><strong>Interpretation.</strong> A household facing one risk alone bears its whole variance. An insurer that holds many independent policies faces an average loss. The variance of this average shrinks in proportion to the number of policies, so the cost of bearing each risk shrinks towards zero. This is why we could treat the insurer in <a class="reference internal" href="ins.html#sec-cu-ins"><span class="std std-ref">The demand for insurance</span></a> as risk neutral. It is also why insurance creates value. It moves risk away from those for whom it is costly. It moves it to an institution for which, after pooling, risk is nearly free. The argument fails for risks that strike many policyholders at once, such as a flood or a pandemic. Such risks are therefore hard to insure privately.</p>
+<p><strong>Interpretation.</strong> A household facing one risk alone bears its whole variance. An insurer that holds many independent policies faces an average loss. The variance of this average shrinks in proportion to the number of policies, so the cost of bearing each risk shrinks towards zero. This is why we could treat the insurer in <a class="reference internal" href="ins.html#sec-cu-ins"><span class="std std-ref">The demand for insurance</span></a> as risk neutral. It is also why insurance creates value. It moves risk away from those for whom it is costly. It moves it to an institution that pools many risks. For such an institution, risk is nearly free. The argument fails for risks that strike many policyholders at once, such as a flood or a pandemic. Such risks are therefore hard to insure privately.</p>
 </section>
 <section id="gains-from-trade-in-risk">
 <h2><span class="section-number">3.6.3. </span>Gains from trade in risk<a class="headerlink" href="#gains-from-trade-in-risk" title="Link to this heading">#</a></h2>

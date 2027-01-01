@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1b/capital';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -475,26 +475,26 @@
 <span id="sec-fi-capital"></span><h1><span class="section-number">2.4. </span>How much capital should a firm hold?<a class="headerlink" href="#how-much-capital-should-a-firm-hold" title="Link to this heading">#</a></h1>
 <section id="from-projects-to-a-stock-of-capital">
 <h2><span class="section-number">2.4.1. </span>From projects to a stock of capital<a class="headerlink" href="#from-projects-to-a-stock-of-capital" title="Link to this heading">#</a></h2>
-<p>The NPV rule judges one project at a time. Much investment, however, is a matter of degree. A delivery firm chooses how many vans to run, and a hospital chooses how many scanners to buy. It is then natural to think of the firm as choosing a <em>stock of capital</em> <span class="math notranslate nohighlight">\(K\)</span>, and to ask how large it should be.</p>
+<p>The NPV rule judges one project at a time. Much investment is, however, a matter of degree. A delivery firm chooses how many vans to run, and a hospital chooses how many scanners to buy. It is then natural to think of the firm as choosing a <em>stock of capital</em> <span class="math notranslate nohighlight">\(K\)</span>, and to ask how large it should be.</p>
 <div class="proof assumption admonition" id="as-fi-prod">
 <p class="admonition-title"><span class="caption-number">Assumption 2.2 </span> (Production and the market for capital goods)</p>
 <section class="assumption-content" id="proof-content">
-<p>With capital <span class="math notranslate nohighlight">\(K\)</span> the firm earns revenue <span class="math notranslate nohighlight">\(R(K)\)</span> per year, net of all payments to other inputs, where <span class="math notranslate nohighlight">\(R\)</span> is increasing and strictly concave. Capital goods can be bought and sold at the price <span class="math notranslate nohighlight">\(p\)</span> per unit. A unit of capital loses the fraction <span class="math notranslate nohighlight">\(d\in[0,1]\)</span> of its productive capacity each year through wear and obsolescence. The interest rate is <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<p>With capital <span class="math notranslate nohighlight">\(K\)</span> the firm earns revenue <span class="math notranslate nohighlight">\(R(K)\)</span> per year, net of all payments to other inputs. The function <span class="math notranslate nohighlight">\(R\)</span> is increasing and strictly concave. Capital goods can be bought and sold at the price <span class="math notranslate nohighlight">\(p\)</span> per unit. A unit of capital loses the fraction <span class="math notranslate nohighlight">\(d\in[0,1]\)</span> of its productive capacity each year through wear and obsolescence. The interest rate is <span class="math notranslate nohighlight">\(r\)</span>.</p>
 </section>
-</div><p><strong>Interpretation.</strong> The concavity of <span class="math notranslate nohighlight">\(R\)</span> is the familiar law of diminishing returns. The first van earns more than the tenth, because the most profitable deliveries are made first. The <em>marginal revenue product of capital</em>, <span class="math notranslate nohighlight">\(R'(K)\)</span>, is what the last unit of capital adds to revenue in a year.</p>
+</div><p><strong>Interpretation.</strong> The concavity of <span class="math notranslate nohighlight">\(R\)</span> is the familiar law of diminishing returns. The first van earns more than the tenth, because the most profitable deliveries are made first. What the last unit of capital adds to revenue in a year is <span class="math notranslate nohighlight">\(R'(K)\)</span>. We call it the <em>marginal revenue product of capital</em>.</p>
 </section>
 <section id="the-user-cost-of-capital">
 <h2><span class="section-number">2.4.2. </span>The user cost of capital<a class="headerlink" href="#the-user-cost-of-capital" title="Link to this heading">#</a></h2>
-<p>What does it cost to use one unit of capital for one year? The firm pays no rent for capital that it owns, but owning capital is not free. Consider the following plan. Buy one unit at the start of the year for <span class="math notranslate nohighlight">\(p\)</span>, use it, and sell what remains at the end of the year.</p>
+<p>What does it cost to use one unit of capital for one year? The firm pays no rent for capital that it owns, but owning capital is not free. Consider the following plan. Buy one unit at the start of the year for <span class="math notranslate nohighlight">\(p\)</span> and use it. Then sell what remains at the end of the year.</p>
 <div class="proof proposition admonition" id="prop-fi-usercost">
 <p class="admonition-title"><span class="caption-number">Proposition 2.4 </span> (The user cost of capital)</p>
 <section class="proposition-content" id="proof-content">
-<p>Suppose the price of capital goods is <span class="math notranslate nohighlight">\(p\)</span> at the start of the year and <span class="math notranslate nohighlight">\(p'\)</span> at the end. The cost, measured in pounds at the end of the year, of using one unit of capital for the year is</p>
+<p>Suppose the price of capital goods is <span class="math notranslate nohighlight">\(p\)</span> at the start of the year and <span class="math notranslate nohighlight">\(p'\)</span> at the end. Consider the cost of using one unit of capital for the year, measured in pounds at the end of the year. It is</p>
 <div class="math notranslate nohighlight">
 \[
 (1+r)p-(1-d)p' .
 \]</div>
-<p>If the price of capital goods does not change (<span class="math notranslate nohighlight">\(p'=p\)</span>), this equals <span class="math notranslate nohighlight">\(p\,(r+d)\)</span>, the <em>user cost of capital</em>.</p>
+<p>If the price of capital goods does not change (<span class="math notranslate nohighlight">\(p'=p\)</span>), this equals <span class="math notranslate nohighlight">\(p\,(r+d)\)</span>. We call it the <em>user cost of capital</em>.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-usercost">Proposition 2.4</a></p>
@@ -513,7 +513,7 @@
 <div class="proof theorem admonition" id="thm-fi-kstar">
 <p class="admonition-title"><span class="caption-number">Theorem 2.2 </span> (The desired capital stock)</p>
 <section class="theorem-content" id="proof-content">
-<p>Under <a class="reference internal" href="#as-fi-prod">Assumption 2.2</a>, with a constant price of capital, the firm maximises its value by holding the capital stock <span class="math notranslate nohighlight">\(K^*\)</span> at which</p>
+<p>Let <a class="reference internal" href="#as-fi-prod">Assumption 2.2</a> hold, and let the price of capital be constant. The firm maximises its value by holding the capital stock <span class="math notranslate nohighlight">\(K^*\)</span> at which</p>
 <div class="math notranslate nohighlight">
 \[
 R'(K^*)=p\,(r+d),
@@ -531,14 +531,14 @@ R'(K^*)=p\,(r+d),
 <p class="admonition-title">Why this step?</p>
 <p>By <a class="reference internal" href="#prop-fi-usercost">Proposition 2.4</a>, owning a unit for a year costs exactly <span class="math notranslate nohighlight">\(p(r+d)\)</span>. The firm’s net income from capital in each year is therefore <span class="math notranslate nohighlight">\(\Pi(K)\)</span>. The value of the firm is highest when each year’s <span class="math notranslate nohighlight">\(\Pi\)</span> is highest.</p>
 </div>
-<p><strong>Step 2: the first-order condition.</strong> <span class="math notranslate nohighlight">\(\Pi'(K)=R'(K)-p(r+d)\)</span>. Since <span class="math notranslate nohighlight">\(R\)</span> is strictly concave, <span class="math notranslate nohighlight">\(\Pi'\)</span> is strictly decreasing, so <span class="math notranslate nohighlight">\(\Pi\)</span> is maximised where <span class="math notranslate nohighlight">\(\Pi'(K^*)=0\)</span>.</p>
+<p><strong>Step 2: the first-order condition.</strong> <span class="math notranslate nohighlight">\(\Pi'(K)=R'(K)-p(r+d)\)</span>. Since <span class="math notranslate nohighlight">\(R\)</span> is strictly concave, <span class="math notranslate nohighlight">\(\Pi'\)</span> is strictly decreasing. So <span class="math notranslate nohighlight">\(\Pi\)</span> is maximised where <span class="math notranslate nohighlight">\(\Pi'(K^*)=0\)</span>.</p>
 <p><strong>Step 3: comparative statics.</strong> Since <span class="math notranslate nohighlight">\(R'\)</span> is strictly decreasing, a rise in the right-hand side <span class="math notranslate nohighlight">\(p(r+d)\)</span> requires a lower <span class="math notranslate nohighlight">\(K^*\)</span>.</p>
 </div>
 <p><strong>Interpretation.</strong> The firm adds capital as long as the last unit earns more in a year than it costs to hold for a year. The condition joins the two sides of the capital market. On one side is the technology of the firm, through <span class="math notranslate nohighlight">\(R'\)</span>. On the other is the interest rate. The firm takes it from the market, and it reflects how patient households are (<a class="reference internal" href="../ch1/index.html#ch-fm"><span class="std std-ref">Factor markets: saving, investment and the future</span></a>). When households become more willing to save, the interest rate falls. The user cost then falls, and firms hold more capital. In this way the thrift of households is turned into machines.</p>
 <div class="proof example admonition" id="ex-fi-vans">
 <p class="admonition-title"><span class="caption-number">Example 2.4 </span> (A delivery firm)</p>
 <section class="example-content" id="proof-content">
-<p>Revenue is <span class="math notranslate nohighlight">\(R(K)=12\sqrt K\)</span> per year and the price of capital is <span class="math notranslate nohighlight">\(p=1\)</span>. The interest rate is <span class="math notranslate nohighlight">\(5\%\)</span> and depreciation is <span class="math notranslate nohighlight">\(10\%\)</span>, so the user cost is <span class="math notranslate nohighlight">\(0.15\)</span>. The condition <span class="math notranslate nohighlight">\(6/\sqrt{K}=0.15\)</span> gives <span class="math notranslate nohighlight">\(\sqrt{K^*}=40\)</span>, or <span class="math notranslate nohighlight">\(K^*=1600\)</span>. If the interest rate rises to <span class="math notranslate nohighlight">\(10\%\)</span>, the user cost rises to <span class="math notranslate nohighlight">\(0.20\)</span>, and <span class="math notranslate nohighlight">\(K^*\)</span> falls to <span class="math notranslate nohighlight">\(900\)</span>. A five-point rise in the interest rate reduces the desired stock of capital by more than two fifths. The effect is large because the interest rate is a large part of the cost of using long-lived capital.</p>
+<p>Revenue is <span class="math notranslate nohighlight">\(R(K)=12\sqrt K\)</span> per year and the price of capital is <span class="math notranslate nohighlight">\(p=1\)</span>. The interest rate is <span class="math notranslate nohighlight">\(5\%\)</span> and depreciation is <span class="math notranslate nohighlight">\(10\%\)</span>, so the user cost is <span class="math notranslate nohighlight">\(0.15\)</span>. The condition <span class="math notranslate nohighlight">\(6/\sqrt{K}=0.15\)</span> gives <span class="math notranslate nohighlight">\(\sqrt{K^*}=40\)</span>, or <span class="math notranslate nohighlight">\(K^*=1600\)</span>. If the interest rate rises to <span class="math notranslate nohighlight">\(10\%\)</span>, the user cost rises to <span class="math notranslate nohighlight">\(0.20\)</span>. The desired stock <span class="math notranslate nohighlight">\(K^*\)</span> falls to <span class="math notranslate nohighlight">\(900\)</span>. A five-point rise in the interest rate reduces the desired stock of capital by more than two fifths. The effect is large because the interest rate is a large part of the cost of using long-lived capital.</p>
 </section>
 </div></section>
 </section>

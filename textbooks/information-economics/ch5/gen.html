@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch5/gen';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -512,25 +512,25 @@ a(\theta)=\frac{\theta^2-\underline\theta^2}{2}.
 <p>This is positive for <span class="math notranslate nohighlight">\(t&lt;\theta\)</span> and negative for <span class="math notranslate nohighlight">\(t&gt;\theta\)</span>. So <span class="math notranslate nohighlight">\(t=\theta\)</span> is the best choice among all types, and not only near <span class="math notranslate nohighlight">\(\theta\)</span>. A signal above <span class="math notranslate nohighlight">\(a(\theta_{\max})\)</span> costs more and cannot raise the wage above <span class="math notranslate nohighlight">\(\theta_{\max}\)</span>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>Single crossing is used here. An increase in <span class="math notranslate nohighlight">\(a\)</span> costs <span class="math notranslate nohighlight">\(1/\theta\)</span> per unit, which is lower for higher types, so each type stops exactly at its own signal.</p>
+<p>Single crossing is used here. An increase in <span class="math notranslate nohighlight">\(a\)</span> costs <span class="math notranslate nohighlight">\(1/\theta\)</span> per unit, which is lower for higher types. Each type therefore stops exactly at its own signal.</p>
 </div>
 </div>
-<p><strong>Interpretation.</strong> With two types, one temptation had to be prevented. Now each type must be prevented from imitating the one just above it, and this happens at every <span class="math notranslate nohighlight">\(\theta\)</span>. The distribution of types does not appear in the formula. As in the two-type model, the signals depend on the costs of those who are tempted, and not on how many of them there are. <a class="reference external" href="https://doi.org/10.2307/1913560">Mailath (1987)</a> gives general conditions.</p>
+<p><strong>Interpretation.</strong> With two types, one temptation had to be prevented. Now each type must be prevented from imitating the one just above it, and this happens at every <span class="math notranslate nohighlight">\(\theta\)</span>. The distribution of types does not appear in the formula. As in the two-type model, the signals depend on the costs of those who are tempted. They do not depend on how many of them there are. <a class="reference external" href="https://doi.org/10.2307/1913560">Mailath (1987)</a> gives general conditions.</p>
 </section>
 <section id="verifiable-disclosure">
 <h2><span class="section-number">6.10.2. </span>Verifiable disclosure<a class="headerlink" href="#verifiable-disclosure" title="Link to this heading">#</a></h2>
-<p>Signalling is needed when the informed party cannot simply show what it knows. If it can, at no cost, the outcome is very different (<a class="reference external" href="https://doi.org/10.1086/466995">Grossman 1981</a>; <a class="reference external" href="https://doi.org/10.2307/3003562">Milgrom 1981</a>).</p>
+<p>Signalling is needed when the informed party cannot simply show what it knows. If it can show this at no cost, the outcome is very different (<a class="reference external" href="https://doi.org/10.1086/466995">Grossman 1981</a> and <a class="reference external" href="https://doi.org/10.2307/3003562">Milgrom 1981</a>).</p>
 <div class="proof proposition admonition" id="prop-sg-disc">
 <p class="admonition-title"><span class="caption-number">Proposition 6.10 </span> (Unravelling of disclosure)</p>
 <section class="proposition-content" id="proof-content">
-<p>Suppose a seller’s quality takes finitely many values <span class="math notranslate nohighlight">\(\theta_1&lt;\dots&lt;\theta_n\)</span>, each with positive probability, and is known to her. She can either disclose it verifiably at no cost or stay silent, and buyers pay their expected value of quality. Then in every equilibrium the price equals the seller’s true quality: at most one type stays silent, and silence reveals which one.</p>
+<p>Suppose that a seller’s quality takes finitely many values <span class="math notranslate nohighlight">\(\theta_1&lt;\dots&lt;\theta_n\)</span>, each with positive probability. The seller knows her quality. She can either disclose it verifiably at no cost or stay silent, and buyers pay their expected value of quality. Then in every equilibrium the price equals the seller’s true quality: at most one type stays silent, and silence reveals which one.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-sg-disc">Proposition 6.10</a></p>
-<p>Let <span class="math notranslate nohighlight">\(S\)</span> be the set of types that stay silent. Suppose that <span class="math notranslate nohighlight">\(S\)</span> contained two or more types. The price after silence would be their average, strictly below the highest type in <span class="math notranslate nohighlight">\(S\)</span>. That type would get more by disclosing. So <span class="math notranslate nohighlight">\(S\)</span> has at most one element, and if it has one, Bayes’ rule sets the price after silence equal to that type’s quality.</p>
+<p>Let <span class="math notranslate nohighlight">\(S\)</span> be the set of types that stay silent. Suppose that <span class="math notranslate nohighlight">\(S\)</span> contained two or more types. The price after silence would be their average, strictly below the highest type in <span class="math notranslate nohighlight">\(S\)</span>. That type would get more by disclosing. So <span class="math notranslate nohighlight">\(S\)</span> has at most one element. If it has one, Bayes’ rule sets the price after silence equal to that type’s quality.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>The argument is a downward induction: the best type always discloses, then the best of the rest, and so on. Silence cannot hide anyone, because it is read as “the best type that has not disclosed”, and that type would rather disclose.</p>
+<p>The argument is a downward induction. The best type always discloses, then the best of the rest does, and so on. Silence cannot hide anyone. It is read as “the best type that has not disclosed”, and that type would rather disclose.</p>
 </div>
 </div>
 <p>This is the opposite of <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a>. There, sellers could not prove quality and the market unravelled downwards. Here they can, and silence unravels upwards. In this sense, “no news is bad news”. Signalling sits between the two: information is revealed, but at a cost.</p>
@@ -548,7 +548,7 @@ a-c(\underline a;\theta_l)=U_l\)</span>.</p>
 <div class="proof proposition admonition" id="prop-sg-prod">
 <p class="admonition-title"><span class="caption-number">Proposition 6.11 </span> (Productive signalling)</p>
 <section class="proposition-content" id="proof-content">
-<p>Under <a class="reference internal" href="#as-sg-prod">Assumption 6.7</a>, in the least-cost separating equilibrium the low type chooses <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_l\)</span>, and the high type chooses</p>
+<p>Let <a class="reference internal" href="#as-sg-prod">Assumption 6.7</a> hold. In the least-cost separating equilibrium the low type chooses <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_l\)</span>. The high type chooses</p>
 <div class="math notranslate nohighlight">
 \[
 a_h^*=\max\{a^{\mathrm{FI}}_h,\ \underline a\}.
@@ -562,10 +562,10 @@ a_h^*=\max\{a^{\mathrm{FI}}_h,\ \underline a\}.
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-sg-prod">Proposition 6.11</a></p>
 <p><strong>Step 1: the low type.</strong> Once identified, she is paid <span class="math notranslate nohighlight">\(\theta_l+\beta a\)</span> at any signal she chooses. She therefore chooses <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_l\)</span> and receives <span class="math notranslate nohighlight">\(U_l\)</span>, as in Step 2 of the proof of <a class="reference internal" href="sep.html#thm-sg-sep">Theorem 6.1</a>.</p>
-<p><strong>Step 2: the no-imitation constraint.</strong> The high type’s signal must satisfy <span class="math notranslate nohighlight">\(\theta_h+\beta a_h-c(a_h;\theta_l)\le U_l\)</span>. The left side is strictly concave in <span class="math notranslate nohighlight">\(a_h\)</span>. At <span class="math notranslate nohighlight">\(a_h=a^{\mathrm{FI}}_l\)</span> it equals <span class="math notranslate nohighlight">\(U_l+\Delta&gt;U_l\)</span>, so the constraint fails there, and among signals above <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_l\)</span> it holds exactly for <span class="math notranslate nohighlight">\(a_h\ge\underline a\)</span>.</p>
+<p><strong>Step 2: the no-imitation constraint.</strong> The high type’s signal must satisfy <span class="math notranslate nohighlight">\(\theta_h+\beta a_h-c(a_h;\theta_l)\le U_l\)</span>. The left side is strictly concave in <span class="math notranslate nohighlight">\(a_h\)</span>. At <span class="math notranslate nohighlight">\(a_h=a^{\mathrm{FI}}_l\)</span> it equals <span class="math notranslate nohighlight">\(U_l+\Delta&gt;U_l\)</span>, so the constraint fails there. Among signals above <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_l\)</span> it holds exactly for <span class="math notranslate nohighlight">\(a_h\ge\underline a\)</span>.</p>
 <p><strong>Step 3: the high type’s choice.</strong> By single crossing the high type’s signal in a separating equilibrium is above the low type’s. Also <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_h\ge a^{\mathrm{FI}}_l\)</span>, because the marginal cost of education is lower for the high type. Her payoff <span class="math notranslate nohighlight">\(\theta_h+\beta a-c(a;\theta_h)\)</span> is strictly concave with peak <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_h\)</span>, so on the set <span class="math notranslate nohighlight">\(a\ge\underline a\)</span> she chooses <span class="math notranslate nohighlight">\(a^{\mathrm{FI}}_h\)</span> if it lies in that set and <span class="math notranslate nohighlight">\(\underline a\)</span> otherwise. (<a class="reference internal" href="ex.html#ex-sg-prodex"><span class="std std-numref">Exercise 6.9</span></a> works through a case.)</p>
 </div>
-<p><strong>Interpretation.</strong> The force of imitation now acts at the margin of an efficient choice. Where the efficient levels of education differ a great deal between types, imitation is not worthwhile and education has no informational role at all. Where they are close, the high type must study beyond what her productivity warrants. The excess, <span class="math notranslate nohighlight">\(a_h^*-a^{\mathrm{FI}}_h\)</span>, is the part of education that serves only to inform. This distinction underlies the empirical work of <a class="reference internal" href="cases.html#sec-sg-cases"><span class="std std-ref">Comparing the model with evidence</span></a>: a return to a certificate, holding skills fixed, measures the informational part.</p>
+<p><strong>Interpretation.</strong> The force of imitation now acts at the margin of an efficient choice. Where the efficient levels of education differ a great deal between types, imitation is not worthwhile and education has no informational role at all. Where they are close, the high type must study beyond what her productivity warrants. The excess is <span class="math notranslate nohighlight">\(a_h^*-a^{\mathrm{FI}}_h\)</span>. It is the part of education that serves only to inform. This distinction underlies the empirical work of <a class="reference internal" href="cases.html#sec-sg-cases"><span class="std std-ref">Comparing the model with evidence</span></a>. A return to a certificate, holding skills fixed, measures the informational part.</p>
 </section>
 </section>
 

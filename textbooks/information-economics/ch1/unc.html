@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/unc';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -476,12 +476,12 @@
 <span id="sec-fm-unc"></span><h1><span class="section-number">1.7. </span>What the model assumes about the future<a class="headerlink" href="#what-the-model-assumes-about-the-future" title="Link to this heading">#</a></h1>
 <section id="the-assumption-of-a-known-future">
 <h2><span class="section-number">1.7.1. </span>The assumption of a known future<a class="headerlink" href="#the-assumption-of-a-known-future" title="Link to this heading">#</a></h2>
-<p>Every result so far assumed that the future is <em>known</em>. Maya knew that her income tomorrow would be <span class="math notranslate nohighlight">\(1\)</span>. She knew the interest rate. She also knew that she would be there to consume it. The firm in <a class="reference internal" href="../ch1b/npv.html#ex-fm-perp">Example 2.1</a> (<a class="reference internal" href="../ch1b/index.html#ch-fi"><span class="std std-ref">Firms and investment: net present value and the cost of capital</span></a>) knew it would receive £0.1m every year, for ever. In practice, demand, costs, rivals and one’s own health are all unknown. The further ahead one looks, the wider the range of possibilities. Discounting handles <em>time</em>. It does not handle <em>risk</em>.</p>
+<p>Every result so far assumed that the future is <em>known</em>. Maya knew that her income tomorrow would be <span class="math notranslate nohighlight">\(1\)</span>. She knew the interest rate. She also knew that she would be there to consume it. The firm in <a class="reference internal" href="../ch1b/npv.html#ex-fm-perp">Example 2.1</a> (<a class="reference internal" href="../ch1b/index.html#ch-fi"><span class="std std-ref">Firms and investment: net present value and the cost of capital</span></a>) knew it would receive £0.1m every year, for ever. In practice nobody knows future demand, costs or rivals. Nobody knows their own future health either. The further ahead one looks, the wider the range of possibilities. Discounting handles <em>time</em>. It does not handle <em>risk</em>.</p>
 </section>
 <section id="saving-when-future-income-is-uncertain">
 <h2><span class="section-number">1.7.2. </span>Saving when future income is uncertain<a class="headerlink" href="#saving-when-future-income-is-uncertain" title="Link to this heading">#</a></h2>
-<p>Suppose that Maya’s income tomorrow is not <span class="math notranslate nohighlight">\(1\)</span> but a coin toss: <span class="math notranslate nohighlight">\(2\)</span> if she finds a good coaching job, and <span class="math notranslate nohighlight">\(0\)</span> if she does not. On average it is still <span class="math notranslate nohighlight">\(1\)</span>. The certainty model sees only the average, so it predicts that she saves <span class="math notranslate nohighlight">\(4\)</span>, as before. But her budget “line” is now two lines, one for each outcome. When <span class="math notranslate nohighlight">\(c_1\)</span> is uncertain, <span class="math notranslate nohighlight">\(U(c_0,c_1)\)</span> no longer tells us how she ranks a plan. The tools of this chapter cannot answer the question.</p>
-<p><a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> supplies the missing tool: under conditions it makes precise (<a class="reference internal" href="../ch2/eu.html#thm-cu-eu">Theorem 3.1</a>), she ranks plans by <em>expected</em> utility, <span class="math notranslate nohighlight">\(u(c_0)+\delta\,\E[u(c_1)]\)</span>. Using it here as a preview:</p>
+<p>Suppose that Maya’s income tomorrow is not <span class="math notranslate nohighlight">\(1\)</span> but a coin toss: <span class="math notranslate nohighlight">\(2\)</span> if she finds a good coaching job, and <span class="math notranslate nohighlight">\(0\)</span> if she does not. On average it is still <span class="math notranslate nohighlight">\(1\)</span>. The certainty model sees only the average. It therefore predicts that she saves <span class="math notranslate nohighlight">\(4\)</span>, as before. But her budget “line” is now two lines, one for each outcome. When <span class="math notranslate nohighlight">\(c_1\)</span> is uncertain, <span class="math notranslate nohighlight">\(U(c_0,c_1)\)</span> no longer tells us how she ranks a plan. The tools of this chapter cannot answer the question.</p>
+<p><a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> supplies the missing tool. Under conditions that it makes precise (<a class="reference internal" href="../ch2/eu.html#thm-cu-eu">Theorem 3.1</a>), she ranks plans by <em>expected</em> utility <span class="math notranslate nohighlight">\(u(c_0)+\delta\,\E[u(c_1)]\)</span>. Using it here as a preview:</p>
 <div class="proof example admonition" id="ex-fm-precaution">
 <p class="admonition-title"><span class="caption-number">Example 1.5 </span> (Precautionary saving)</p>
 <section class="example-content" id="proof-content">
@@ -508,15 +508,16 @@
 </div><div class="proof proposition admonition" id="prop-fm-precaution">
 <p class="admonition-title"><span class="caption-number">Proposition 1.5 </span> (Precautionary saving; Leland 1968)</p>
 <section class="proposition-content" id="proof-content">
-<p>Suppose <span class="math notranslate nohighlight">\(u'''&gt;0\)</span> and the consumer ranks plans by <span class="math notranslate nohighlight">\(u(c_0)+\delta\,\E[u(c_1)]\)</span>. Replacing a certain income <span class="math notranslate nohighlight">\(x_1\)</span> by a non-degenerate random income with the same mean strictly raises optimal saving.</p>
+<p>Suppose that <span class="math notranslate nohighlight">\(u'''&gt;0\)</span> and that the consumer ranks plans by <span class="math notranslate nohighlight">\(u(c_0)+\delta\,\E[u(c_1)]\)</span>. Replacing a certain income <span class="math notranslate nohighlight">\(x_1\)</span> by a non-degenerate random income with the same mean strictly raises optimal saving.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fm-precaution">Proposition 1.5</a></p>
-<p><strong>Step 1: the first-order condition.</strong> Saving <span class="math notranslate nohighlight">\(s_0\)</span> gives <span class="math notranslate nohighlight">\(V(s_0)=u(x_0-s_0)+\delta\,\E[u(\tilde x_1+(1+r)s_0)]\)</span>, which is strictly concave, with <span class="math notranslate nohighlight">\(V'(s_0)=-u'(x_0-s_0)+\delta(1+r)\,\E[u'(\tilde x_1+(1+r)s_0)]\)</span>.</p>
-<p><strong>Step 2: evaluate at the certainty optimum.</strong> Let <span class="math notranslate nohighlight">\(\hat s\)</span> be optimal when income is <span class="math notranslate nohighlight">\(x_1=\E[\tilde x_1]\)</span> for sure, so <span class="math notranslate nohighlight">\(u'(x_0-\hat s)=\delta(1+r)u'(x_1+(1+r)\hat s)\)</span>. Since <span class="math notranslate nohighlight">\(u'''&gt;0\)</span>, <span class="math notranslate nohighlight">\(u'\)</span> is strictly convex, and Jensen’s inequality gives <span class="math notranslate nohighlight">\(\E[u'(\tilde x_1+(1+r)\hat s)]&gt;u'(x_1+(1+r)\hat s)\)</span>. So <span class="math notranslate nohighlight">\(V'(\hat s)&gt;0\)</span>.</p>
+<p><strong>Step 1: the first-order condition.</strong> Saving <span class="math notranslate nohighlight">\(s_0\)</span> gives <span class="math notranslate nohighlight">\(V(s_0)=u(x_0-s_0)+\delta\,\E[u(\tilde
+x_1+(1+r)s_0)]\)</span>. This function is strictly concave, and its derivative is <span class="math notranslate nohighlight">\(V'(s_0)=-u'(x_0-s_0)+\delta(1+r)\,\E[u'(\tilde x_1+(1+r)s_0)]\)</span>.</p>
+<p><strong>Step 2: evaluate at the certainty optimum.</strong> Let <span class="math notranslate nohighlight">\(\hat s\)</span> be optimal when income is <span class="math notranslate nohighlight">\(x_1=\E[\tilde x_1]\)</span> for sure, so <span class="math notranslate nohighlight">\(u'(x_0-\hat s)=\delta(1+r)u'(x_1+(1+r)\hat s)\)</span>. Since <span class="math notranslate nohighlight">\(u'''&gt;0\)</span>, the function <span class="math notranslate nohighlight">\(u'\)</span> is strictly convex. Jensen’s inequality then gives <span class="math notranslate nohighlight">\(\E[u'(\tilde x_1+(1+r)\hat s)]&gt;u'(x_1+(1+r)\hat s)\)</span>. So <span class="math notranslate nohighlight">\(V'(\hat s)&gt;0\)</span>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>This is the same inequality that, applied to <span class="math notranslate nohighlight">\(u\)</span> rather than <span class="math notranslate nohighlight">\(u'\)</span>, defines risk aversion in <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a>.</p>
+<p>The same inequality defines risk aversion in <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a>. There it is applied to <span class="math notranslate nohighlight">\(u\)</span> rather than <span class="math notranslate nohighlight">\(u'\)</span>.</p>
 </div>
 <p><strong>Step 3: conclude.</strong> <span class="math notranslate nohighlight">\(V'\)</span> is strictly decreasing and positive at <span class="math notranslate nohighlight">\(\hat s\)</span>, so its zero lies to the right of <span class="math notranslate nohighlight">\(\hat s\)</span>.</p>
 </div>
@@ -526,14 +527,14 @@
 <div class="proof example admonition" id="ex-fm-poll">
 <p class="admonition-title"><span class="caption-number">Example 1.6 </span> (Which project would you fund?)</p>
 <section class="example-content" id="proof-content">
-<p>Two projects each cost £1m today, and <span class="math notranslate nohighlight">\(r=5\%\)</span>. Project A pays £0.1m a year for ever. For project B a coin is tossed next year: on heads it pays £0.2m a year for ever, on tails nothing, ever. The NPV of A is <span class="math notranslate nohighlight">\(0.1/0.05-1=1\)</span>. The NPV of B is <span class="math notranslate nohighlight">\(3\)</span> or <span class="math notranslate nohighlight">\(-1\)</span>, with mean <span class="math notranslate nohighlight">\(1\)</span>. On average they are identical, so the NPV rule cannot tell them apart. Yet few investors are indifferent between them.</p>
+<p>Two projects each cost £1m today, and <span class="math notranslate nohighlight">\(r=5\%\)</span>. Project A pays £0.1m a year for ever. For project B a coin is tossed next year. On heads it pays £0.2m a year for ever. On tails it never pays anything. The NPV of A is <span class="math notranslate nohighlight">\(0.1/0.05-1=1\)</span>. The NPV of B is <span class="math notranslate nohighlight">\(3\)</span> or <span class="math notranslate nohighlight">\(-1\)</span>, with mean <span class="math notranslate nohighlight">\(1\)</span>. On average they are identical, so the NPV rule cannot tell them apart. Yet few investors are indifferent between them.</p>
 </section>
 </div></section>
 <section id="why-the-rest-of-the-book-is-about-uncertainty">
 <h2><span class="section-number">1.7.4. </span>Why the rest of the book is about uncertainty<a class="headerlink" href="#why-the-rest-of-the-book-is-about-uncertainty" title="Link to this heading">#</a></h2>
 <p>Saving and investing are decisions about the future, and this chapter assumed the future is known. Drop that assumption and three new things are needed, one for each of the remaining chapters.</p>
 <ol class="arabic simple">
-<li><p><strong>A way to rank lotteries, and an attitude to risk</strong> (<a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a>). Why does Maya save more when tomorrow is risky? Why do investors prefer project A? Expected utility, and the curvature of <span class="math notranslate nohighlight">\(u\)</span>, answer both.</p></li>
+<li><p><strong>A way to rank lotteries, and an attitude to risk</strong> (<a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a>). Why does Maya save more when tomorrow is risky? Why do investors prefer project A? Expected utility and the curvature of <span class="math notranslate nohighlight">\(u\)</span> answer both questions.</p></li>
 <li><p><strong>Hidden actions</strong> (<a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a>). A bank that funds project B cannot see how hard the manager works once she has the money.</p></li>
 <li><p><strong>Hidden information and signalling</strong> (<a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> and <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a>). The manager may know the odds of the coin better than the bank, and may take costly actions to prove it.</p></li>
 </ol>

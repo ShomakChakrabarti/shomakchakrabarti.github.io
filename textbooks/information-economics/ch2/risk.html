@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/risk';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -492,7 +492,7 @@ u(c_\pi)=\sum_{x\in X}\pi_x\,u(x),\qquad\text{i.e.}\quad
 <a class="reference internal image-reference" href="../_images/uncertainty-figure-2.svg"><img alt="../_images/uncertainty-figure-2.svg" src="../_images/uncertainty-figure-2.svg" style="width: 80%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 3.2 </span><span class="caption-text">Certainty equivalent and risk premium in <a class="reference internal" href="model.html#ex-cu-run">Example 3.2</a>. The lottery gives <span class="math notranslate nohighlight">\(24\)</span> or <span class="math notranslate nohighlight">\(81\)</span> with probabilities <span class="math notranslate nohighlight">\(\frac13\)</span> and <span class="math notranslate nohighlight">\(\frac23\)</span>. Its expected utility, read off the chord at the mean <span class="math notranslate nohighlight">\(62\)</span>, is <span class="math notranslate nohighlight">\(\ln54\)</span>. So <span class="math notranslate nohighlight">\(c_\pi=54\)</span> and the risk premium is <span class="math notranslate nohighlight">\(8\)</span>.</span><a class="headerlink" href="#fig-cu-ce" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 3.2 </span><span class="caption-text">Certainty equivalent and risk premium in <a class="reference internal" href="model.html#ex-cu-run">Example 3.2</a>. The lottery gives <span class="math notranslate nohighlight">\(24\)</span> or <span class="math notranslate nohighlight">\(81\)</span> with probabilities <span class="math notranslate nohighlight">\(\frac13\)</span> and <span class="math notranslate nohighlight">\(\frac23\)</span>. Its expected utility is <span class="math notranslate nohighlight">\(\ln54\)</span>. We read it off the chord at the mean <span class="math notranslate nohighlight">\(62\)</span>. So <span class="math notranslate nohighlight">\(c_\pi=54\)</span> and the risk premium is <span class="math notranslate nohighlight">\(8\)</span>.</span><a class="headerlink" href="#fig-cu-ce" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -501,7 +501,7 @@ u(c_\pi)=\sum_{x\in X}\pi_x\,u(x),\qquad\text{i.e.}\quad
 <div class="proof definition admonition" id="def-cu-ra">
 <p class="admonition-title"><span class="caption-number">Definition 3.5 </span> (Risk aversion, neutrality, loving)</p>
 <section class="definition-content" id="proof-content">
-<p>A decision maker is <em>risk averse</em> if for every non-degenerate lottery <span class="math notranslate nohighlight">\(\pi\)</span> she strictly prefers the sure amount <span class="math notranslate nohighlight">\(\E[\pi]\)</span>: <span class="math notranslate nohighlight">\(\delta_{\E[\pi]}\succ\pi\)</span>. She is <em>risk neutral</em> if <span class="math notranslate nohighlight">\(\delta_{\E[\pi]}\sim\pi\)</span> for all <span class="math notranslate nohighlight">\(\pi\)</span>, and <em>risk loving</em> if <span class="math notranslate nohighlight">\(\pi\succ\delta_{\E[\pi]}\)</span> for every non-degenerate <span class="math notranslate nohighlight">\(\pi\)</span>.</p>
+<p>A decision maker is <em>risk averse</em> if for every non-degenerate lottery <span class="math notranslate nohighlight">\(\pi\)</span> she strictly prefers the sure amount <span class="math notranslate nohighlight">\(\E[\pi]\)</span>. In symbols, <span class="math notranslate nohighlight">\(\delta_{\E[\pi]}\succ\pi\)</span>. She is <em>risk neutral</em> if <span class="math notranslate nohighlight">\(\delta_{\E[\pi]}\sim\pi\)</span> for all <span class="math notranslate nohighlight">\(\pi\)</span>, and <em>risk loving</em> if <span class="math notranslate nohighlight">\(\pi\succ\delta_{\E[\pi]}\)</span> for every non-degenerate <span class="math notranslate nohighlight">\(\pi\)</span>.</p>
 </section>
 </div><p>Equivalently, she is risk averse if and only if <span class="math notranslate nohighlight">\(c_\pi&lt;\E[\pi]\)</span> (a positive risk premium) for every non-degenerate lottery.</p>
 <div class="proof proposition admonition" id="prop-cu-concave">
@@ -514,7 +514,7 @@ u(c_\pi)=\sum_{x\in X}\pi_x\,u(x),\qquad\text{i.e.}\quad
 <p>The main claim is an equivalence, so there are two things to prove:</p>
 <ul class="simple">
 <li><p><strong>(i)</strong> <em>if</em> <span class="math notranslate nohighlight">\(u\)</span> is strictly concave, then <em>every</em> non-degenerate lottery is worse than receiving its mean for sure;</p></li>
-<li><p><strong>(ii)</strong> <em>if</em> the decision maker prefers the mean of every non-degenerate lottery to the lottery, then <span class="math notranslate nohighlight">\(u\)</span> is strictly concave, that is, for <em>every</em> pair of outcomes <span class="math notranslate nohighlight">\(y&lt;z\)</span> and weight <span class="math notranslate nohighlight">\(t\in(0,1)\)</span>, <span class="math notranslate nohighlight">\(u(ty+(1-t)z)&gt;tu(y)+(1-t)u(z)\)</span>.</p></li>
+<li><p><strong>(ii)</strong> <em>if</em> the decision maker prefers the mean of every non-degenerate lottery to the lottery, then <span class="math notranslate nohighlight">\(u\)</span> is strictly concave. This means that <span class="math notranslate nohighlight">\(u(ty+(1-t)z)&gt;tu(y)+(1-t)u(z)\)</span> for <em>every</em> pair of outcomes <span class="math notranslate nohighlight">\(y&lt;z\)</span> and every weight <span class="math notranslate nohighlight">\(t\in(0,1)\)</span>.</p></li>
 </ul>
 <p>The first is a statement about all lotteries, however many outcomes they have. The second is a statement about all pairs of points.</p>
 </div>
@@ -526,7 +526,7 @@ u(c_\pi)=\sum_{x\in X}\pi_x\,u(x),\qquad\text{i.e.}\quad
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-concave">Proposition 3.3</a></p>
 <p><strong>If.</strong> Let <span class="math notranslate nohighlight">\(u\)</span> be strictly concave and <span class="math notranslate nohighlight">\(\pi\)</span> non-degenerate. Jensen’s inequality for strictly concave functions gives <span class="math notranslate nohighlight">\(\sum_x\pi_xu(x)&lt;u\big(\sum_x\pi_xx\big)=u(\E[\pi])\)</span>. Since expected utility represents <span class="math notranslate nohighlight">\(\succsim\)</span>, <span class="math notranslate nohighlight">\(\delta_{\E[\pi]}\succ\pi\)</span>.</p>
-<p><strong>Only if.</strong> Suppose the decision maker is risk averse. Take any <span class="math notranslate nohighlight">\(y&lt;z\)</span> and <span class="math notranslate nohighlight">\(t\in(0,1)\)</span>, and the lottery <span class="math notranslate nohighlight">\(\pi=\{y\circ t;\ z\circ(1-t)\}\)</span>, which is non-degenerate with mean <span class="math notranslate nohighlight">\(ty+(1-t)z\)</span>. Risk aversion gives <span class="math notranslate nohighlight">\(\delta_{ty+(1-t)z}\succ\pi\)</span>, that is,</p>
+<p><strong>Only if.</strong> Suppose the decision maker is risk averse. Take any <span class="math notranslate nohighlight">\(y&lt;z\)</span> and <span class="math notranslate nohighlight">\(t\in(0,1)\)</span>. Consider the lottery <span class="math notranslate nohighlight">\(\pi=\{y\circ t;\ z\circ(1-t)\}\)</span>. It is non-degenerate and has mean <span class="math notranslate nohighlight">\(ty+(1-t)z\)</span>. Risk aversion gives <span class="math notranslate nohighlight">\(\delta_{ty+(1-t)z}\succ\pi\)</span>. This means that</p>
 <div class="math notranslate nohighlight">
 \[
 u\big(ty+(1-t)z\big)&gt;t\,u(y)+(1-t)\,u(z).
@@ -541,7 +541,7 @@ u\big(ty+(1-t)z\big)&gt;t\,u(y)+(1-t)\,u(z).
 <div class="dropdown tip admonition">
 <p class="admonition-title">Questions readers often ask</p>
 <ul class="simple">
-<li><p><strong>Why is the “only if” direction so short?</strong> Because risk aversion is assumed for every lottery, and so in particular for two-outcome lotteries. A two-outcome lottery is exactly a pair of points with weights. The inequality that risk aversion gives for it is, word for word, the definition of strict concavity.</p></li>
+<li><p><strong>Why is the “only if” direction so short?</strong> Because risk aversion is assumed for every lottery, and so in particular for two-outcome lotteries. A two-outcome lottery is exactly a pair of points with weights. The inequality that risk aversion gives for it is exactly the definition of strict concavity.</p></li>
 <li><p><strong>Why does the “if” direction need Jensen’s inequality?</strong> Because it must cover lotteries with any number of outcomes, and the definition of concavity speaks only of two points. Jensen’s inequality is the statement that the definition extends to any finite weighted average.</p></li>
 <li><p><strong>Where is expected utility used?</strong> In translating between preferences and <span class="math notranslate nohighlight">\(u\)</span>. Risk aversion is a statement about preferences. Concavity is a statement about <span class="math notranslate nohighlight">\(u\)</span>. The two are linked only because <span class="math notranslate nohighlight">\(u\)</span> represents preferences through its expected value.</p></li>
 <li><p><strong>Why “non-degenerate”?</strong> A lottery with one outcome is its own mean, and nobody can strictly prefer it to itself. The strict inequalities need at least two outcomes with positive probability.</p></li>
@@ -551,8 +551,8 @@ u\big(ty+(1-t)z\big)&gt;t\,u(y)+(1-t)\,u(z).
 <p class="admonition-title">Changing the argument</p>
 <ul class="simple">
 <li><p><em>Weak inequalities.</em> Replacing strict by weak inequalities throughout gives: weakly risk averse if and only if <span class="math notranslate nohighlight">\(u\)</span> is concave.</p></li>
-<li><p><em>Comparing two people.</em> One person is more risk averse than another, for every lottery, exactly when her <span class="math notranslate nohighlight">\(u\)</span> is a concave transformation of his (<a class="reference internal" href="gen.html#thm-cu-pratt">Theorem 3.2</a>). The proof is the same idea one level up.</p></li>
-<li><p><em>Without expected utility.</em> If preferences violate the independence axiom, as the Allais choices suggest (<a class="reference internal" href="cases.html#prop-cu-allais">Proposition 3.8</a>), risk aversion is no longer the same as concavity of a single function.</p></li>
+<li><p><em>Comparing two people.</em> One person is more risk averse than another for every lottery exactly when her <span class="math notranslate nohighlight">\(u\)</span> is a concave transformation of his (<a class="reference internal" href="gen.html#thm-cu-pratt">Theorem 3.2</a>). The proof is the same idea one level up.</p></li>
+<li><p><em>Without expected utility.</em> Preferences may violate the independence axiom, as the Allais choices suggest (<a class="reference internal" href="cases.html#prop-cu-allais">Proposition 3.8</a>). Risk aversion is then no longer the same as concavity of a single function.</p></li>
 </ul>
 </div>
 <div class="important admonition">
@@ -622,7 +622,7 @@ u\big(ty+(1-t)z\big)&gt;t\,u(y)+(1-t)\,u(z).
 </tbody>
 </table>
 </div>
-<p>For CARA, <span class="math notranslate nohighlight">\(u'(x)=e^{-\theta x}\)</span> and <span class="math notranslate nohighlight">\(u''(x)=-\theta e^{-\theta x}\)</span>, so <span class="math notranslate nohighlight">\(\lambda=\theta\)</span>: <span class="math notranslate nohighlight">\(\theta&gt;0\)</span> is risk aversion and <span class="math notranslate nohighlight">\(\theta&lt;0\)</span> risk loving.</p>
+<p>For CARA, <span class="math notranslate nohighlight">\(u'(x)=e^{-\theta x}\)</span> and <span class="math notranslate nohighlight">\(u''(x)=-\theta e^{-\theta x}\)</span>, so <span class="math notranslate nohighlight">\(\lambda=\theta\)</span>. Hence <span class="math notranslate nohighlight">\(\theta&gt;0\)</span> is risk aversion and <span class="math notranslate nohighlight">\(\theta&lt;0\)</span> is risk loving.</p>
 </section>
 </div></section>
 <section id="interpreting-risk-attitudes">
@@ -630,7 +630,7 @@ u\big(ty+(1-t)z\big)&gt;t\,u(y)+(1-t)\,u(z).
 <ol class="arabic simple">
 <li><p><strong>Risk aversion is about outcomes, not probabilities.</strong> In expected utility all attitudes to risk come from the shape of <span class="math notranslate nohighlight">\(u\)</span>. The decision maker uses the true probabilities. She does not overweight unlikely disasters. <a class="reference internal" href="cases.html#sec-cu-cases"><span class="std std-ref">The theory meets the data</span></a> shows this is a real restriction.</p></li>
 <li><p><strong>Small risks are almost free to bear.</strong> By <a class="reference internal" href="#prop-cu-ap">Proposition 3.4</a>(c) the risk premium is proportional to the <em>variance</em>, which for a risk of size <span class="math notranslate nohighlight">\(h\)</span> is of order <span class="math notranslate nohighlight">\(h^2\)</span>. So for small risks a risk-averse person behaves almost like a risk-neutral one: she will pay little above the expected loss to insure them. Remember this when we look at deductibles.</p></li>
-<li><p><strong>Risk aversion is a reason to trade.</strong> If two people face independent risks, or one is less risk averse, both can gain by moving risk to whoever minds it less. Insurance companies are the clearest example, because they pool many independent risks. The next section studies what they offer.</p></li>
+<li><p><strong>Risk aversion is a reason to trade.</strong> Suppose that two people face independent risks, or that one of them is less risk averse. Both can gain by moving risk to whoever minds it less. Insurance companies are the clearest example, because they pool many independent risks. The next section studies what they offer.</p></li>
 </ol>
 </section>
 </section>

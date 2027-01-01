@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/math';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -477,10 +477,10 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="the-full-mathematical-treatment">
 <span id="sec-cu-math"></span><h1><span class="section-number">3.8. </span>The full mathematical treatment<a class="headerlink" href="#the-full-mathematical-treatment" title="Link to this heading">#</a></h1>
-<p><strong>How to use this section.</strong> We will not cover this section in detail in the lectures. You should still be able to follow it. It uses the tools of your earlier courses, and every step is written out. Read it slowly, with a pen and paper, after you have understood the main results of the chapter.</p>
+<p><strong>How to use this section.</strong> We will not cover this section in detail in the lectures. You should still be able to follow it. It uses the tools of your earlier courses, and every step is written out. Read it slowly with a pen and paper, after you have understood the main results of the chapter.</p>
 <p>This section studies risk with the tools of your other courses. The calculus of ECON 10071 and the statistics of ECON 10072 each do part of the work. In several places, the problem turns out to be one that you solved in ECON 20501. We answer five questions.</p>
 <ol class="arabic simple">
-<li><p><em>Is insurance different from other goods?</em> We write it as the choice between two goods, and use the Kuhn–Tucker conditions to find when a person buys none, some or full cover.</p></li>
+<li><p><em>Is insurance different from other goods?</em> We write it as the choice between two goods. We then use the Kuhn–Tucker conditions to find when a person buys no cover, some cover or full cover.</p></li>
 <li><p><em>Do richer people buy more insurance?</em> We differentiate the first-order condition.</p></li>
 <li><p><em>When is <span class="math notranslate nohighlight">\(\frac12\lambda\sigma^2\)</span> exact?</em> We use the normal distribution.</p></li>
 <li><p><em>How should wealth be divided between several risky assets?</em> We solve a pair of linear equations.</p></li>
@@ -542,7 +542,7 @@
 <div class="proof assumption admonition" id="as-cu-smooth">
 <p class="admonition-title"><span class="caption-number">Assumption 3.5 </span> (Smooth utility)</p>
 <section class="assumption-content" id="proof-content">
-<p>The function <span class="math notranslate nohighlight">\(u\)</span> is twice continuously differentiable, with <span class="math notranslate nohighlight">\(u'&gt;0\)</span> and <span class="math notranslate nohighlight">\(u''&lt;0\)</span>, and <span class="math notranslate nohighlight">\(u'(w)\to\infty\)</span> as <span class="math notranslate nohighlight">\(w\to0\)</span>. Cover is not cheaper than its expected payout: <span class="math notranslate nohighlight">\(1-\pi\le\gamma&lt;1\)</span>.</p>
+<p>The function <span class="math notranslate nohighlight">\(u\)</span> is twice continuously differentiable with <span class="math notranslate nohighlight">\(u'&gt;0\)</span> and <span class="math notranslate nohighlight">\(u''&lt;0\)</span>. Also, <span class="math notranslate nohighlight">\(u'(w)\to\infty\)</span> as <span class="math notranslate nohighlight">\(w\to0\)</span>. Cover is not cheaper than its expected payout: <span class="math notranslate nohighlight">\(1-\pi\le\gamma&lt;1\)</span>.</p>
 </section>
 </div><p><strong>What the assumption says.</strong> The decision maker is risk averse, and she would do almost anything to avoid having nothing. This last property means that <span class="math notranslate nohighlight">\(G\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are always positive, so we do not need separate constraints for them. An insurer who charged less than the expected payout would make losses, so we leave that case aside.</p>
 <div class="proof proposition admonition" id="prop-cu-ktins">
@@ -562,7 +562,7 @@
 </section>
 </div><div class="dropdown tip admonition">
 <p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-cu-ktins">Proposition 3.9</a>)</p>
-<p>With two constraints there are four cases. As in <a class="reference internal" href="../ch1/math.html#prop-fm-ktbc">Proposition 1.9</a>, the budget always binds, which leaves two. We solve each one, and the condition that we have not yet used tells us when it applies.</p>
+<p>With two constraints there are four cases. As in <a class="reference internal" href="../ch1/math.html#prop-fm-ktbc">Proposition 1.9</a>, the budget always binds. This leaves two cases. We solve each one, and the condition that we have not yet used tells us when it applies.</p>
 </div>
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-ktins">Proposition 3.9</a></p>
@@ -579,19 +579,19 @@
   (1-\pi)\,u'(B)&amp;=\lambda\gamma. \tag{FOC$_B$}
 \end{align*}
 \end{split}\]</div>
-<p><strong>Step 2: the budget binds.</strong> If <span class="math notranslate nohighlight">\(\lambda=0\)</span>, then (FOC<span class="math notranslate nohighlight">\(_B\)</span>) gives <span class="math notranslate nohighlight">\(u'(B)=0\)</span>, which is impossible.</p>
+<p><strong>Step 2: the budget binds.</strong> If <span class="math notranslate nohighlight">\(\lambda=0\)</span>, then (FOC<span class="math notranslate nohighlight">\(_B\)</span>) gives <span class="math notranslate nohighlight">\(u'(B)=0\)</span>. This is impossible.</p>
 <p><strong>Step 3: some cover, <span class="math notranslate nohighlight">\(G&lt;x\)</span>.</strong> Then <span class="math notranslate nohighlight">\(\nu=0\)</span>. Dividing (FOC<span class="math notranslate nohighlight">\(_B\)</span>) by (FOC<span class="math notranslate nohighlight">\(_G\)</span>) gives</p>
 <div class="math notranslate nohighlight">
 \[
 \frac{(1-\pi)\,u'(B)}{\pi\,u'(G)}=\frac{\gamma}{1-\gamma},
   \qquad\text{that is,}\qquad u'(B)=\kappa\,u'(G).
 \]</div>
-<p>If <span class="math notranslate nohighlight">\(\kappa=1\)</span>, then <span class="math notranslate nohighlight">\(B=G\)</span>. If <span class="math notranslate nohighlight">\(\kappa&gt;1\)</span>, then <span class="math notranslate nohighlight">\(u'(B)&gt;u'(G)\)</span>, and so <span class="math notranslate nohighlight">\(B&lt;G\)</span>. Along the budget line, a lower <span class="math notranslate nohighlight">\(G\)</span> means a higher <span class="math notranslate nohighlight">\(B\)</span>, so <span class="math notranslate nohighlight">\(u'(B)/u'(G)\)</span> falls as <span class="math notranslate nohighlight">\(G\)</span> falls. At <span class="math notranslate nohighlight">\(G=x\)</span> it equals <span class="math notranslate nohighlight">\(u'(x-l)/u'(x)\)</span>. So the equation has a solution with <span class="math notranslate nohighlight">\(G&lt;x\)</span> exactly when <span class="math notranslate nohighlight">\(\kappa\)</span> is below this value, and it has only one.</p>
+<p>If <span class="math notranslate nohighlight">\(\kappa=1\)</span>, then <span class="math notranslate nohighlight">\(B=G\)</span>. If <span class="math notranslate nohighlight">\(\kappa&gt;1\)</span>, then <span class="math notranslate nohighlight">\(u'(B)&gt;u'(G)\)</span> and so <span class="math notranslate nohighlight">\(B&lt;G\)</span>. Along the budget line, a lower <span class="math notranslate nohighlight">\(G\)</span> means a higher <span class="math notranslate nohighlight">\(B\)</span>. So <span class="math notranslate nohighlight">\(u'(B)/u'(G)\)</span> falls as <span class="math notranslate nohighlight">\(G\)</span> falls. At <span class="math notranslate nohighlight">\(G=x\)</span> it equals <span class="math notranslate nohighlight">\(u'(x-l)/u'(x)\)</span>. So the equation has a solution with <span class="math notranslate nohighlight">\(G&lt;x\)</span> exactly when <span class="math notranslate nohighlight">\(\kappa\)</span> is below this value, and it has only one.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
 <p>The left side of the first equation is the marginal rate of substitution between the two goods, and the right side is their price ratio. This is the tangency condition of ECON 20501.</p>
 </div>
-<p><strong>Step 4: no cover, <span class="math notranslate nohighlight">\(G=x\)</span>.</strong> The budget gives <span class="math notranslate nohighlight">\(B=x-l\)</span>. From (FOC<span class="math notranslate nohighlight">\(_B\)</span>), <span class="math notranslate nohighlight">\(\lambda=(1-\pi)u'(x-l)/\gamma\)</span>, and (FOC<span class="math notranslate nohighlight">\(_G\)</span>) then gives</p>
+<p><strong>Step 4: no cover, <span class="math notranslate nohighlight">\(G=x\)</span>.</strong> The budget gives <span class="math notranslate nohighlight">\(B=x-l\)</span>. From (FOC<span class="math notranslate nohighlight">\(_B\)</span>), <span class="math notranslate nohighlight">\(\lambda=(1-\pi)u'(x-l)/\gamma\)</span>. Then (FOC<span class="math notranslate nohighlight">\(_G\)</span>) gives</p>
 <div class="math notranslate nohighlight">
 \[
 \nu=\pi\,u'(x)-\frac{(1-\gamma)(1-\pi)}{\gamma}\,u'(x-l) .
@@ -608,7 +608,7 @@
 \[
 G=\frac{\pi\,(x-\gamma l)}{1-\gamma},\qquad B=\frac{(1-\pi)(x-\gamma l)}{\gamma}.
 \]</div>
-<p>She spends the share <span class="math notranslate nohighlight">\(\pi\)</span> of her wealth on the good state and the share <span class="math notranslate nohighlight">\(1-\pi\)</span> on the bad state, whatever the prices. This is the Cobb–Douglas demand of ECON 20501, with the probabilities as the exponents. At <span class="math notranslate nohighlight">\(\gamma=0.4\)</span> her wealth is <span class="math notranslate nohighlight">\(81-0.4\times57=58.2\)</span>, so <span class="math notranslate nohighlight">\(G=64.67\)</span> and <span class="math notranslate nohighlight">\(B=48.5\)</span>, as in <a class="reference internal" href="ins.html#ex-cu-load">Example 3.5</a>.</p>
+<p>She spends the share <span class="math notranslate nohighlight">\(\pi\)</span> of her wealth on the good state and the share <span class="math notranslate nohighlight">\(1-\pi\)</span> on the bad state, whatever the prices. This is the Cobb–Douglas demand of ECON 20501, with the probabilities as the exponents. At <span class="math notranslate nohighlight">\(\gamma=0.4\)</span> her wealth is <span class="math notranslate nohighlight">\(81-0.4\times57=58.2\)</span>. So <span class="math notranslate nohighlight">\(G=64.67\)</span> and <span class="math notranslate nohighlight">\(B=48.5\)</span>, as in <a class="reference internal" href="ins.html#ex-cu-load">Example 3.5</a>.</p>
 </section>
 </div></section>
 <section id="do-richer-people-buy-more-insurance">
@@ -617,7 +617,7 @@ G=\frac{\pi\,(x-\gamma l)}{1-\gamma},\qquad B=\frac{(1-\pi)(x-\gamma l)}{\gamma}
 <div class="proof proposition admonition" id="prop-cu-wealth">
 <p class="admonition-title"><span class="caption-number">Proposition 3.10 </span> (Wealth and cover; Mossin 1968)</p>
 <section class="proposition-content" id="proof-content">
-<p>Under <a class="reference internal" href="#as-cu-smooth">Assumption 3.5</a>, let <span class="math notranslate nohighlight">\(1-\pi&lt;\gamma\)</span> and let the optimal cover <span class="math notranslate nohighlight">\(c^*\)</span> be positive. If absolute risk aversion <span class="math notranslate nohighlight">\(\lambda(x)\)</span> decreases with wealth, then <span class="math notranslate nohighlight">\(c^*\)</span> falls when wealth rises. If <span class="math notranslate nohighlight">\(\lambda\)</span> is constant, <span class="math notranslate nohighlight">\(c^*\)</span> does not change.</p>
+<p>Let <a class="reference internal" href="#as-cu-smooth">Assumption 3.5</a> hold. Let <span class="math notranslate nohighlight">\(1-\pi&lt;\gamma\)</span>, and let the optimal cover <span class="math notranslate nohighlight">\(c^*\)</span> be positive. If absolute risk aversion <span class="math notranslate nohighlight">\(\lambda(x)\)</span> decreases with wealth, then <span class="math notranslate nohighlight">\(c^*\)</span> falls when wealth rises. If <span class="math notranslate nohighlight">\(\lambda\)</span> is constant, <span class="math notranslate nohighlight">\(c^*\)</span> does not change.</p>
 </section>
 </div><div class="dropdown tip admonition">
 <p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-cu-wealth">Proposition 3.10</a>)</p>
@@ -674,7 +674,7 @@ c^*=\frac{x-G}{\gamma}=\frac1\gamma\Big(1-\frac{\pi}{1-\gamma}\Big)x+\frac{\pi l
 </section>
 </div><div class="dropdown tip admonition">
 <p class="admonition-title">Proof strategy (<a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a>)</p>
-<p>Expected utility is an integral of an exponential function against the normal density, which is also an exponential function. We combine the two exponents, complete the square, and recognise another normal density. The integral of a density is one, so nothing is left to calculate.</p>
+<p>Expected utility is an integral of an exponential function against the normal density, which is also an exponential function. We combine the two exponents and complete the square. We then recognise another normal density. The integral of a density is one, so nothing is left to calculate.</p>
 </div>
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a></p>
@@ -695,7 +695,7 @@ c^*=\frac{x-G}{\gamma}=\frac1\gamma\Big(1-\frac{\pi}{1-\gamma}\Big)x+\frac{\pi l
 <p><strong>Step 3: integrate.</strong> The last two terms do not depend on <span class="math notranslate nohighlight">\(w\)</span> and can be taken outside the integral. What remains inside is the density of a normal variable with mean <span class="math notranslate nohighlight">\(m-\theta\sigma^2\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>, and it integrates to one. So <span class="math notranslate nohighlight">\(\E[e^{-\theta\tilde w}]=e^{-\theta m+\theta^2\sigma^2/2}\)</span>.</p>
 <p><strong>Step 4: the certainty equivalent.</strong> It solves <span class="math notranslate nohighlight">\(-e^{-\theta c}=-e^{-\theta m+\theta^2\sigma^2/2}\)</span>. Taking logarithms, <span class="math notranslate nohighlight">\(c=m-\frac12\theta\sigma^2\)</span>.</p>
 </div>
-<p><strong>Interpretation.</strong> Under these assumptions a person needs to know only two things about a risk, its mean and its variance. Each unit of variance costs <span class="math notranslate nohighlight">\(\theta/2\)</span> pounds. This is why the formula is used so often in finance, and in the study of pay and incentives. It is also a warning. Without <a class="reference internal" href="#as-cu-cn">Assumption 3.6</a>, the variance alone does not describe a risk, as Exercise <a class="reference internal" href="ex.html#ex-cu-mpsq"><span class="std std-numref">Exercise 3.24</span></a> shows.</p>
+<p><strong>Interpretation.</strong> Under these assumptions a person needs to know only two things about a risk, its mean and its variance. Each unit of variance costs <span class="math notranslate nohighlight">\(\theta/2\)</span> pounds. This is why the formula is used so often in finance, and in the study of pay and incentives. It is also a warning. Without <a class="reference internal" href="#as-cu-cn">Assumption 3.6</a>, the variance alone does not describe a risk. Exercise <a class="reference internal" href="ex.html#ex-cu-mpsq"><span class="std std-numref">Exercise 3.24</span></a> shows this.</p>
 </section>
 <section id="several-risky-assets">
 <span id="sec-cu-port"></span><h2><span class="section-number">3.8.4. </span>Several risky assets<a class="headerlink" href="#several-risky-assets" title="Link to this heading">#</a></h2>
@@ -725,7 +725,7 @@ c^*=\frac{x-G}{\gamma}=\frac1\gamma\Big(1-\frac{\pi}{1-\gamma}\Big)x+\frac{\pi l
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-cu-port">Proposition 3.12</a></p>
 <p><strong>Step 1: the objective.</strong> By <a class="reference internal" href="#prop-cu-cn">Proposition 3.11</a> she maximises the certainty equivalent, which is the mean minus <span class="math notranslate nohighlight">\(\frac\theta2\)</span> times the variance. This is a quadratic function of <span class="math notranslate nohighlight">\((a_1,a_2)\)</span>, and there are no constraints.</p>
-<p><strong>Step 2: the first-order conditions.</strong> Differentiating with respect to <span class="math notranslate nohighlight">\(a_1\)</span>, <span class="math notranslate nohighlight">\((m_1-r)-\theta(\sigma_1^2a_1+\sigma_{12}a_2)=0\)</span>, and in the same way for <span class="math notranslate nohighlight">\(a_2\)</span>. These are the two equations.</p>
+<p><strong>Step 2: the first-order conditions.</strong> The derivative with respect to <span class="math notranslate nohighlight">\(a_1\)</span> gives <span class="math notranslate nohighlight">\((m_1-r)-\theta(\sigma_1^2a_1+\sigma_{12}a_2)=0\)</span>. The derivative with respect to <span class="math notranslate nohighlight">\(a_2\)</span> is similar. These are the two equations.</p>
 <p><strong>Step 3: the second-order conditions.</strong> The Hessian matrix is</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -735,7 +735,7 @@ H=-\theta\begin{pmatrix}\sigma_1^2&amp;\sigma_{12}\\\sigma_{12}&amp;\sigma_2^2\e
 <p>The first leading minor is negative and the determinant is positive, so <span class="math notranslate nohighlight">\(H\)</span> is negative definite and the solution is a maximum. The same determinant shows that the two equations have exactly one solution.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>If <span class="math notranslate nohighlight">\(\rho=1\)</span> or <span class="math notranslate nohighlight">\(\rho=-1\)</span> the determinant is zero. The two assets then move exactly together, or exactly opposite, and a mixture of them has no risk at all. We have assumed this away.</p>
+<p>If <span class="math notranslate nohighlight">\(\rho=1\)</span> or <span class="math notranslate nohighlight">\(\rho=-1\)</span> the determinant is zero. The two assets then move exactly together or exactly opposite. A mixture of them has no risk at all. We have assumed this away.</p>
 </div>
 </div>
 <p><strong>Interpretation.</strong> Three things follow.</p>
@@ -767,12 +767,13 @@ e^{-\theta(x_0-s)}=\delta R\,e^{-\theta(\bar x_1+Rs)+\theta^2\sigma^2/2} .
 \]</div>
 <p><strong>Step 3: take logarithms.</strong> <span class="math notranslate nohighlight">\(-\theta(x_0-s)=\ln(\delta R)-\theta(\bar x_1+Rs)+\frac12\theta^2\sigma^2\)</span>. This is linear in <span class="math notranslate nohighlight">\(s\)</span>, and solving it gives the formula.</p>
 </div>
-<p><strong>Interpretation.</strong> The formula has one term for each reason to save. The first, <span class="math notranslate nohighlight">\(x_0-\bar x_1\)</span>, is the wish to move income from a rich period to a poor one. The second is the reward for waiting, less impatience. The third is new: it is caution, and it rises with the variance of income and with risk aversion. It is <span class="math notranslate nohighlight">\(\theta\sigma^2/2\)</span>, which is exactly the risk premium of tomorrow’s income, divided by <span class="math notranslate nohighlight">\(1+R\)</span>. The consumer sets aside part of what the risk costs her.</p>
+<p><strong>Interpretation.</strong> The formula has one term for each reason to save. The first term is <span class="math notranslate nohighlight">\(x_0-\bar
+x_1\)</span>. It is the wish to move income from a rich period to a poor one. The second is the reward for waiting, less impatience. The third is new: it is caution, and it rises with the variance of income and with risk aversion. It is <span class="math notranslate nohighlight">\(\theta\sigma^2/2\)</span> divided by <span class="math notranslate nohighlight">\(1+R\)</span>. The number <span class="math notranslate nohighlight">\(\theta\sigma^2/2\)</span> is exactly the risk premium of tomorrow’s income. The consumer sets aside part of what the risk costs her.</p>
 </section>
 <section id="two-villages">
 <span id="sec-cu-villages"></span><h2><span class="section-number">3.8.6. </span>Two villages<a class="headerlink" href="#two-villages" title="Link to this heading">#</a></h2>
 <p>Insurance companies are not the only way to deal with risk. People have long helped their neighbours in bad years, and received help in return. We use the exchange economy of ECON 20501 to see how much can be achieved in this way.</p>
-<p><strong>The setting.</strong> There are two states, <span class="math notranslate nohighlight">\(s=1,2\)</span>, with probabilities <span class="math notranslate nohighlight">\(\pi_1\)</span> and <span class="math notranslate nohighlight">\(\pi_2\)</span>, and people <span class="math notranslate nohighlight">\(i=1,\dots,n\)</span>. Person <span class="math notranslate nohighlight">\(i\)</span> has income <span class="math notranslate nohighlight">\(x_{is}\)</span> in state <span class="math notranslate nohighlight">\(s\)</span>. Before the state is known, they trade promises: a promise costs <span class="math notranslate nohighlight">\(q_s\)</span> and pays one pound in state <span class="math notranslate nohighlight">\(s\)</span> only. So person <span class="math notranslate nohighlight">\(i\)</span> chooses <span class="math notranslate nohighlight">\(c_{i1}\)</span> and <span class="math notranslate nohighlight">\(c_{i2}\)</span> to maximise <span class="math notranslate nohighlight">\(\pi_1u_i(c_{i1})+\pi_2u_i(c_{i2})\)</span> subject to</p>
+<p><strong>The setting.</strong> There are two states <span class="math notranslate nohighlight">\(s=1,2\)</span> with probabilities <span class="math notranslate nohighlight">\(\pi_1\)</span> and <span class="math notranslate nohighlight">\(\pi_2\)</span>. There are <span class="math notranslate nohighlight">\(n\)</span> people, <span class="math notranslate nohighlight">\(i=1,\dots,n\)</span>. Person <span class="math notranslate nohighlight">\(i\)</span> has income <span class="math notranslate nohighlight">\(x_{is}\)</span> in state <span class="math notranslate nohighlight">\(s\)</span>. Before the state is known, they trade promises: a promise costs <span class="math notranslate nohighlight">\(q_s\)</span> and pays one pound in state <span class="math notranslate nohighlight">\(s\)</span> only. So person <span class="math notranslate nohighlight">\(i\)</span> chooses <span class="math notranslate nohighlight">\(c_{i1}\)</span> and <span class="math notranslate nohighlight">\(c_{i2}\)</span> to maximise <span class="math notranslate nohighlight">\(\pi_1u_i(c_{i1})+\pi_2u_i(c_{i2})\)</span> subject to</p>
 <div class="math notranslate nohighlight">
 \[
 q_1c_{i1}+q_2c_{i2}\le q_1x_{i1}+q_2x_{i2}.
@@ -783,7 +784,7 @@ q_1c_{i1}+q_2c_{i2}\le q_1x_{i1}+q_2x_{i2}.
 <section class="proposition-content" id="proof-content">
 <ul class="simple">
 <li><p><strong>(a)</strong> If total income is the same in both states, then <span class="math notranslate nohighlight">\(q_1/q_2=\pi_1/\pi_2\)</span>. Every person then consumes the same amount in both states, which is the expected value of their own income.</p></li>
-<li><p><strong>(b)</strong> If total income is lower in state 1, then <span class="math notranslate nohighlight">\(q_1/\pi_1&gt;q_2/\pi_2\)</span>, and every person consumes less in state 1.</p></li>
+<li><p><strong>(b)</strong> If total income is lower in state 1, then <span class="math notranslate nohighlight">\(q_1/\pi_1&gt;q_2/\pi_2\)</span>. Every person consumes less in state 1.</p></li>
 </ul>
 </section>
 </div><div class="dropdown tip admonition">
@@ -799,17 +800,17 @@ q_1c_{i1}+q_2c_{i2}\le q_1x_{i1}+q_2x_{i2}.
 \]</div>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>The right side is the same for everybody. If it is above one, then <span class="math notranslate nohighlight">\(u_i'\)</span> is higher in state 1, and every person consumes less in state 1, however risk averse they are.</p>
+<p>The right side is the same for everybody. If it is above one, then <span class="math notranslate nohighlight">\(u_i'\)</span> is higher in state 1. Every person then consumes less in state 1, however risk averse they are.</p>
 </div>
 <p><strong>Step 2: part (a).</strong> Suppose that <span class="math notranslate nohighlight">\(q_1/\pi_1&gt;q_2/\pi_2\)</span>. By Step 1 everyone consumes less in state 1, so total consumption is lower in state 1. This contradicts <span class="math notranslate nohighlight">\(X_1=X_2\)</span>. The opposite inequality fails in the same way. So the two ratios are equal, and <span class="math notranslate nohighlight">\(c_{i1}=c_{i2}\)</span> for everyone. We may choose <span class="math notranslate nohighlight">\(q_s=\pi_s\)</span>, and then the budget gives <span class="math notranslate nohighlight">\(c_i=\pi_1x_{i1}+\pi_2x_{i2}\)</span>.</p>
-<p><strong>Step 3: part (b).</strong> Now <span class="math notranslate nohighlight">\(X_1&lt;X_2\)</span>. If <span class="math notranslate nohighlight">\(q_1/\pi_1\le q_2/\pi_2\)</span>, everyone would consume at least as much in state 1 as in state 2, and so would the total. This is impossible.</p>
+<p><strong>Step 3: part (b).</strong> Now <span class="math notranslate nohighlight">\(X_1&lt;X_2\)</span>. If <span class="math notranslate nohighlight">\(q_1/\pi_1\le q_2/\pi_2\)</span>, everyone would consume at least as much in state 1 as in state 2. The total would then be at least as large too. This is impossible.</p>
 </div>
 <div class="proof example admonition" id="ex-cu-villages">
 <p class="admonition-title"><span class="caption-number">Example 3.7 </span> (Rain in one village or the other)</p>
 <section class="example-content" id="proof-content">
 <p>Two villages have the same number of farmers. In half of all years the rains fail in the first village, and in the other half they fail in the second. A farmer harvests <span class="math notranslate nohighlight">\(81\)</span> with rain and <span class="math notranslate nohighlight">\(24\)</span> without. Alone, a farmer with <span class="math notranslate nohighlight">\(u=\ln x\)</span> values this as <span class="math notranslate nohighlight">\(\sqrt{81\times24}=44.1\)</span> for sure. Together, the two villages always have the same total. By <a class="reference internal" href="#prop-cu-share">Proposition 3.14</a>(a) every farmer can consume <span class="math notranslate nohighlight">\(\frac12\times81+\frac12\times24=52.5\)</span> in every year, if those with rain support those without.</p>
 </section>
-</div><p><strong>Interpretation.</strong> A risk that strikes different people at different times can be shared until nothing is left of it. A drought that strikes everyone cannot be shared among them, and part (b) says that then all of them suffer. The price of a promise for the bad state is then above its probability, as if insurance were loaded, even though nobody makes a profit. The equilibrium is also efficient. The proof is that of <a class="reference internal" href="../ch1/math.html#prop-fm-fwt">Proposition 1.14</a>, with two states in place of two periods, and the condition in Step 1 is Borch’s rule (<a class="reference internal" href="gen.html#prop-cu-borch">Proposition 3.17</a>).</p>
+</div><p><strong>Interpretation.</strong> A risk that strikes different people at different times can be shared until nothing is left of it. A drought that strikes everyone cannot be shared among them, and part (b) says that then all of them suffer. The price of a promise for the bad state is then above its probability. It is as if insurance were loaded, even though nobody makes a profit. The equilibrium is also efficient. The proof is that of <a class="reference internal" href="../ch1/math.html#prop-fm-fwt">Proposition 1.14</a>, with two states in place of two periods. The condition in Step 1 is Borch’s rule (<a class="reference internal" href="gen.html#prop-cu-borch">Proposition 3.17</a>).</p>
 <p><strong>The evidence.</strong> <a class="reference external" href="https://doi.org/10.2307/2951659">Townsend (1994)</a> studied three poor villages in southern India, where farming depends on uncertain rain. He found that a household’s consumption moves with the average of its village, and is not much affected by its own income. This is close to the prediction of <a class="reference internal" href="#prop-cu-share">Proposition 3.14</a>. But insurance in these villages is not complete. In one of them, families without land were less well protected. It also explains what a rainfall insurance policy can add. Neighbours can help when one family has a bad year. When the whole district has a drought, help must come from outside.</p>
 </section>
 <section id="what-the-mathematics-adds">

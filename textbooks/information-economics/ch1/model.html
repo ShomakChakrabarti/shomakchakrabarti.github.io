@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/model';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -489,9 +489,9 @@
 <p>She ranks consumption plans <span class="math notranslate nohighlight">\((c_0,c_1)\)</span> by</p>
 <div class="math notranslate nohighlight">
 \[
-U(c_0,c_1)=u(c_0)+\delta\,u(c_1),
+U(c_0,c_1)=u(c_0)+\delta\,u(c_1).
 \]</div>
-<p>where <span class="math notranslate nohighlight">\(u\)</span> is twice differentiable, strictly increasing and strictly concave, with <span class="math notranslate nohighlight">\(u'(c)\to\infty\)</span> as <span class="math notranslate nohighlight">\(c\to0\)</span>. The number <span class="math notranslate nohighlight">\(\delta\in(0,1]\)</span> is her <em>discount factor</em>. A smaller <span class="math notranslate nohighlight">\(\delta\)</span> means a more impatient consumer.</p>
+<p>The function <span class="math notranslate nohighlight">\(u\)</span> is twice differentiable, strictly increasing and strictly concave. It also satisfies <span class="math notranslate nohighlight">\(u'(c)\to\infty\)</span> as <span class="math notranslate nohighlight">\(c\to0\)</span>. The number <span class="math notranslate nohighlight">\(\delta\in(0,1]\)</span> is her <em>discount factor</em>. A smaller <span class="math notranslate nohighlight">\(\delta\)</span> means a more impatient consumer.</p>
 </section>
 </div><p>If she saves <span class="math notranslate nohighlight">\(s_0=x_0-c_0\)</span> today (borrowing if <span class="math notranslate nohighlight">\(s_0&lt;0\)</span>), tomorrow she consumes <span class="math notranslate nohighlight">\(c_1=x_1+(1+r)s_0\)</span>. Eliminating <span class="math notranslate nohighlight">\(s_0\)</span>:</p>
 <div class="proof definition admonition" id="def-fm-budget">
@@ -507,7 +507,7 @@ c_0+\frac{c_1}{1+r}\;=\;x_0+\frac{x_1}{1+r}\;\equiv\;W.
 <div class="proof example admonition" id="ex-fm-alice">
 <p class="admonition-title"><span class="caption-number">Example 1.1 </span> (Maya, a footballer)</p>
 <section class="example-content" id="proof-content">
-<p>We divide Maya’s life into two periods of about ten years, and we measure income in hundreds of thousands of pounds. Maya plays football in the first period and earns <span class="math notranslate nohighlight">\(x_0=10\)</span>. In the second she coaches children, and earns <span class="math notranslate nohighlight">\(x_1=1\)</span>. Her utility is <span class="math notranslate nohighlight">\(u(c)=-1/c\)</span>, with <span class="math notranslate nohighlight">\(\delta=0.8\)</span>. The interest rate over ten years is <span class="math notranslate nohighlight">\(r=0.25\)</span>, which is a little more than <span class="math notranslate nohighlight">\(2\%\)</span> a year. Her wealth is <span class="math notranslate nohighlight">\(W=10+1/1.25=10.8\)</span>. Without a bank she must consume her income in each period, and her utility is <span class="math notranslate nohighlight">\(-\frac1{10}-0.8\times\frac11=-0.9\)</span>. The rest of the chapter reuses these numbers.</p>
+<p>We divide Maya’s life into two periods of about ten years. We measure income in hundreds of thousands of pounds. Maya plays football in the first period and earns <span class="math notranslate nohighlight">\(x_0=10\)</span>. In the second she coaches children, and earns <span class="math notranslate nohighlight">\(x_1=1\)</span>. Her utility is <span class="math notranslate nohighlight">\(u(c)=-1/c\)</span>, with <span class="math notranslate nohighlight">\(\delta=0.8\)</span>. The interest rate over ten years is <span class="math notranslate nohighlight">\(r=0.25\)</span>, which is a little more than <span class="math notranslate nohighlight">\(2\%\)</span> a year. Her wealth is <span class="math notranslate nohighlight">\(W=10+1/1.25=10.8\)</span>. Without a bank she must consume her income in each period, and her utility is <span class="math notranslate nohighlight">\(-\frac1{10}-0.8\times\frac11=-0.9\)</span>. The rest of the chapter reuses these numbers.</p>
 </section>
 </div><p><strong>About this utility function.</strong> The function <span class="math notranslate nohighlight">\(u(c)=-1/c\)</span> is increasing and strictly concave, as <a class="reference internal" href="#as-fm-pref">Assumption 1.2</a> requires. Its values are negative, but this has no importance. Only comparisons matter, and <span class="math notranslate nohighlight">\(-0.3\)</span> is better than <span class="math notranslate nohighlight">\(-0.9\)</span>.</p>
 </section>

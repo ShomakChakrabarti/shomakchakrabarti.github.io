@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1b/math';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -476,10 +476,10 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="the-full-mathematical-treatment">
 <span id="sec-fi-math"></span><h1><span class="section-number">2.10. </span>The full mathematical treatment<a class="headerlink" href="#the-full-mathematical-treatment" title="Link to this heading">#</a></h1>
-<p><strong>How to use this section.</strong> We will not cover this section in detail in the lectures. You should still be able to follow it. It uses the tools of your earlier courses, and every step is written out. Read it slowly, with a pen and paper, after you have understood the main results of the chapter.</p>
+<p><strong>How to use this section.</strong> We will not cover this section in detail in the lectures. You should still be able to follow it. It uses the tools of your earlier courses, and every step is written out. Read it slowly with a pen and paper, after you have understood the main results of the chapter.</p>
 <p>This section solves the firm’s problem with the methods of ECON 10071, and connects it to the theory of production in ECON 20501. We answer five questions.</p>
 <ol class="arabic simple">
-<li><p><em>Is it right to think of a firm as renting its own capital each year?</em> We write the whole problem, over many years, with a Lagrange function.</p></li>
+<li><p><em>Is it right to think of a firm as renting its own capital each year?</em> We write the whole problem over many years with a Lagrange function.</p></li>
 <li><p><em>What if a firm cannot borrow enough?</em> We use the Kuhn–Tucker conditions.</p></li>
 <li><p><em>What happens to employment when capital becomes more expensive?</em> We use the Hessian matrix.</p></li>
 <li><p><em>How long does it take a firm to adjust?</em> We solve a difference equation.</p></li>
@@ -535,7 +535,7 @@ V={}&amp;\sum_{t=0}^{T-1}\frac{R(K_t)-p_tI_t}{(1+r)^t}+\frac{R(K_T)+p_T(1-d)K_T}
 <div class="proof proposition admonition" id="prop-fi-lagr">
 <p class="admonition-title"><span class="caption-number">Proposition 2.8 </span> (The user cost from the full problem)</p>
 <section class="proposition-content" id="proof-content">
-<p>Under <a class="reference internal" href="capital.html#as-fi-prod">Assumption 2.2</a>, but with prices <span class="math notranslate nohighlight">\(p_0,\dots,p_T\)</span> that may change, the best capital stock in every year <span class="math notranslate nohighlight">\(t=1,\dots,T\)</span> satisfies</p>
+<p>Let <a class="reference internal" href="capital.html#as-fi-prod">Assumption 2.2</a> hold, but let the prices <span class="math notranslate nohighlight">\(p_0,\dots,p_T\)</span> change over time. The best capital stock in every year <span class="math notranslate nohighlight">\(t=1,\dots,T\)</span> satisfies</p>
 <div class="math notranslate nohighlight">
 \[
 R'(K_t)=(1+r)\,p_{t-1}-(1-d)\,p_t ,
@@ -563,7 +563,7 @@ V=R(K_0)+p(1-d)K_0+\sum_{t=1}^{T}\frac{R(K_t)-p(r+d)K_t}{(1+r)^t}.
 \frac{R'(K_t)+(1-d)\mu_t}{(1+r)^t}-\frac{\mu_{t-1}}{(1+r)^{t-1}}=0 ,
 \]</div>
 <p>that is, <span class="math notranslate nohighlight">\(R'(K_t)=(1+r)\mu_{t-1}-(1-d)\mu_t\)</span>. Now use <span class="math notranslate nohighlight">\(\mu_t=p_t\)</span>. For <span class="math notranslate nohighlight">\(t=T\)</span> the term <span class="math notranslate nohighlight">\((1-d)p_T\)</span> comes from the final sale, and the condition is the same.</p>
-<p><strong>Step 3: it is a maximum.</strong> The objective is concave, because <span class="math notranslate nohighlight">\(R\)</span> is, and the constraints are linear. So <a class="reference internal" href="../ch3/math.html#thm-ha-kt">Theorem 4.3</a> applies.</p>
+<p><strong>Step 3: it is a maximum.</strong> The objective is concave because <span class="math notranslate nohighlight">\(R\)</span> is concave. The constraints are linear. So <a class="reference internal" href="../ch3/math.html#thm-ha-kt">Theorem 4.3</a> applies.</p>
 <p><strong>Step 4: the value of the firm.</strong> Let the price be constant, and substitute <span class="math notranslate nohighlight">\(I_t=K_{t+1}-(1-d)K_t\)</span> in <span class="math notranslate nohighlight">\(V\)</span>. For <span class="math notranslate nohighlight">\(1\le t\le T\)</span> the terms with <span class="math notranslate nohighlight">\(K_t\)</span> are</p>
 <div class="math notranslate nohighlight">
 \[
@@ -585,18 +585,18 @@ K_t=\max\big\{K^*,\ (1-d)^tK_0\big\} .
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#cor-fi-irrev">Corollary 2.1</a></p>
-<p><strong>Step 1: a lower limit.</strong> With <span class="math notranslate nohighlight">\(I_t\ge0\)</span>, capital falls by at most the fraction <span class="math notranslate nohighlight">\(d\)</span> each year, so <span class="math notranslate nohighlight">\(K_t\ge(1-d)^tK_0\)</span> for every plan.</p>
-<p><strong>Step 2: the best stock in each year.</strong> By <a class="reference internal" href="#prop-fi-lagr">Proposition 2.8</a>, each year adds <span class="math notranslate nohighlight">\(\Pi(K_t)=R(K_t)-p(r+d)K_t\)</span> to value, discounted. This rises up to <span class="math notranslate nohighlight">\(K^*\)</span> and falls after it. So the best <span class="math notranslate nohighlight">\(K_t\)</span> above the lower limit is <span class="math notranslate nohighlight">\(K^*\)</span> if it is allowed, and otherwise the limit itself.</p>
-<p><strong>Step 3: the plan is possible.</strong> We must check that it never needs a sale, that is, <span class="math notranslate nohighlight">\(K_{t+1}\ge(1-d)K_t\)</span>. If <span class="math notranslate nohighlight">\(K_t=(1-d)^tK_0\)</span> this holds by Step 1, and if <span class="math notranslate nohighlight">\(K_t=K^*\)</span> it holds because <span class="math notranslate nohighlight">\(K_{t+1}\ge K^*\)</span>.</p>
+<p><strong>Step 1: a lower limit.</strong> With <span class="math notranslate nohighlight">\(I_t\ge0\)</span>, capital falls by at most the fraction <span class="math notranslate nohighlight">\(d\)</span> each year. So <span class="math notranslate nohighlight">\(K_t\ge(1-d)^tK_0\)</span> for every plan.</p>
+<p><strong>Step 2: the best stock in each year.</strong> By <a class="reference internal" href="#prop-fi-lagr">Proposition 2.8</a>, each year adds the discounted amount <span class="math notranslate nohighlight">\(\Pi(K_t)=R(K_t)-p(r+d)K_t\)</span> to value. This rises up to <span class="math notranslate nohighlight">\(K^*\)</span> and falls after it. So the best <span class="math notranslate nohighlight">\(K_t\)</span> above the lower limit is <span class="math notranslate nohighlight">\(K^*\)</span> if it is allowed, and otherwise the limit itself.</p>
+<p><strong>Step 3: the plan is possible.</strong> We must check that it never needs a sale. That is, we need <span class="math notranslate nohighlight">\(K_{t+1}\ge(1-d)K_t\)</span>. If <span class="math notranslate nohighlight">\(K_t=(1-d)^tK_0\)</span> this holds by Step 1, and if <span class="math notranslate nohighlight">\(K_t=K^*\)</span> it holds because <span class="math notranslate nohighlight">\(K_{t+1}\ge K^*\)</span>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
-<p>We solved an easier problem, with weaker constraints, and then showed that its solution is allowed in the harder one. So it is the best there too. This needs no multipliers.</p>
+<p>We solved an easier problem with weaker constraints. We then showed that its solution is allowed in the harder one. So it is the best there too. This needs no multipliers.</p>
 </div>
 </div>
 <div class="proof example admonition" id="ex-fi-irrev">
 <p class="admonition-title"><span class="caption-number">Example 2.5 </span> (The delivery firm after a rise in the interest rate)</p>
 <section class="example-content" id="proof-content">
-<p>In <a class="reference internal" href="capital.html#ex-fi-vans">Example 2.4</a> the firm holds <span class="math notranslate nohighlight">\(1600\)</span> units, and a rise in the interest rate lowers the desired stock to <span class="math notranslate nohighlight">\(900\)</span>. Suppose that it cannot sell. Its stock falls by <span class="math notranslate nohighlight">\(10\%\)</span> a year: <span class="math notranslate nohighlight">\(1440\)</span>, <span class="math notranslate nohighlight">\(1296\)</span>, <span class="math notranslate nohighlight">\(1166\)</span>, <span class="math notranslate nohighlight">\(1050\)</span>, <span class="math notranslate nohighlight">\(945\)</span>. In the sixth year it would be <span class="math notranslate nohighlight">\(850\)</span>, so the firm buys <span class="math notranslate nohighlight">\(50\)</span> units and stays at <span class="math notranslate nohighlight">\(900\)</span>. For five years it buys nothing at all.</p>
+<p>In <a class="reference internal" href="capital.html#ex-fi-vans">Example 2.4</a> the firm holds <span class="math notranslate nohighlight">\(1600\)</span> units, and a rise in the interest rate lowers the desired stock to <span class="math notranslate nohighlight">\(900\)</span>. Suppose that it cannot sell. Its stock falls by <span class="math notranslate nohighlight">\(10\%\)</span> a year. It takes the values <span class="math notranslate nohighlight">\(1440\)</span>, <span class="math notranslate nohighlight">\(1296\)</span>, <span class="math notranslate nohighlight">\(1166\)</span>, <span class="math notranslate nohighlight">\(1050\)</span> and <span class="math notranslate nohighlight">\(945\)</span>. In the sixth year it would be <span class="math notranslate nohighlight">\(850\)</span>, so the firm buys <span class="math notranslate nohighlight">\(50\)</span> units and stays at <span class="math notranslate nohighlight">\(900\)</span>. For five years it buys nothing at all.</p>
 </section>
 </div><p><strong>Interpretation.</strong> A small change in the interest rate can stop investment for years, in firms that already have more capital than they want. This is one reason why investment changes much more than consumption during a recession.</p>
 </section>
@@ -606,7 +606,7 @@ K_t=\max\big\{K^*,\ (1-d)^tK_0\big\} .
 <div class="proof assumption admonition" id="as-fi-ration">
 <p class="admonition-title"><span class="caption-number">Assumption 2.4 </span> (Several projects and a limited budget)</p>
 <section class="assumption-content" id="proof-content">
-<p>A firm has <span class="math notranslate nohighlight">\(n\)</span> projects. Investing <span class="math notranslate nohighlight">\(k_i\ge0\)</span> in project <span class="math notranslate nohighlight">\(i\)</span> today returns <span class="math notranslate nohighlight">\(f_i(k_i)\)</span> next year. Here <span class="math notranslate nohighlight">\(f_i(0)=0\)</span>, <span class="math notranslate nohighlight">\(f_i'&gt;0\)</span> and <span class="math notranslate nohighlight">\(f_i''&lt;0\)</span>, and <span class="math notranslate nohighlight">\(f_i'(k)\)</span> falls to zero as <span class="math notranslate nohighlight">\(k\)</span> grows. It has <span class="math notranslate nohighlight">\(B\)</span> pounds and cannot borrow. Money that it does not invest earns the rate <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<p>A firm has <span class="math notranslate nohighlight">\(n\)</span> projects. Investing <span class="math notranslate nohighlight">\(k_i\ge0\)</span> in project <span class="math notranslate nohighlight">\(i\)</span> today returns <span class="math notranslate nohighlight">\(f_i(k_i)\)</span> next year. Here <span class="math notranslate nohighlight">\(f_i(0)=0\)</span>, <span class="math notranslate nohighlight">\(f_i'&gt;0\)</span> and <span class="math notranslate nohighlight">\(f_i''&lt;0\)</span>. Also, <span class="math notranslate nohighlight">\(f_i'(k)\)</span> falls to zero as <span class="math notranslate nohighlight">\(k\)</span> grows. The firm has <span class="math notranslate nohighlight">\(B\)</span> pounds and cannot borrow. Money that it does not invest earns the rate <span class="math notranslate nohighlight">\(r\)</span>.</p>
 </section>
 </div><p><strong>What the assumption says.</strong> Each project has diminishing returns. The firm is not poor in every sense. Its projects may be excellent, but a lender may not be able to see this. <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> explains why.</p>
 <p><strong>The problem.</strong> The firm maximises the total net present value of its projects:</p>
@@ -626,7 +626,7 @@ K_t=\max\big\{K^*,\ (1-d)^tK_0\big\} .
 f_i'(k_i)=(1+r)(1+\lambda)\ \text{ if }k_i&gt;0,\qquad f_i'(0)\le(1+r)(1+\lambda)\ \text{ if }k_i=0 .
 \]</div>
 <ul class="simple">
-<li><p><strong>(a)</strong> If the plan with <span class="math notranslate nohighlight">\(\lambda=0\)</span> costs no more than <span class="math notranslate nohighlight">\(B\)</span>, it is the best plan, and the budget does not matter.</p></li>
+<li><p><strong>(a)</strong> If the plan with <span class="math notranslate nohighlight">\(\lambda=0\)</span> costs no more than <span class="math notranslate nohighlight">\(B\)</span>, it is the best plan. The budget does not matter.</p></li>
 <li><p><strong>(b)</strong> If it costs more than <span class="math notranslate nohighlight">\(B\)</span>, then <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> and the whole budget is used. No funded project is then larger than it would be without the limit.</p></li>
 </ul>
 </section>
@@ -641,9 +641,9 @@ f_i'(k_i)=(1+r)(1+\lambda)\ \text{ if }k_i&gt;0,\qquad f_i'(0)\le(1+r)(1+\lambda
 \[
 \frac{f_i'(k_i)}{1+r}-1-\lambda+\nu_i=0 .
 \]</div>
-<p>If <span class="math notranslate nohighlight">\(k_i&gt;0\)</span>, then <span class="math notranslate nohighlight">\(\nu_i=0\)</span>, and this is the first condition. If <span class="math notranslate nohighlight">\(k_i=0\)</span>, then <span class="math notranslate nohighlight">\(\nu_i\ge0\)</span> gives the second.</p>
-<p><strong>Step 2: each project’s size.</strong> Write <span class="math notranslate nohighlight">\(\rho=(1+r)(1+\lambda)\)</span>. Since <span class="math notranslate nohighlight">\(f_i'\)</span> is strictly decreasing, each <span class="math notranslate nohighlight">\(\rho\)</span> gives exactly one size <span class="math notranslate nohighlight">\(k_i(\rho)\)</span>. It is continuous, it falls as <span class="math notranslate nohighlight">\(\rho\)</span> rises, and it is zero when <span class="math notranslate nohighlight">\(\rho\ge f_i'(0)\)</span>.</p>
-<p><strong>Step 3: the budget.</strong> Let <span class="math notranslate nohighlight">\(\lambda=0\)</span>. If the sizes add up to at most <span class="math notranslate nohighlight">\(B\)</span>, all the conditions hold, which is case (a). If they add up to more than <span class="math notranslate nohighlight">\(B\)</span>, raise <span class="math notranslate nohighlight">\(\lambda\)</span>. The total falls continuously towards zero, so at some <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> it equals <span class="math notranslate nohighlight">\(B\)</span>. Complementary slackness then holds, which is case (b). Since <span class="math notranslate nohighlight">\(\rho\)</span> is higher than <span class="math notranslate nohighlight">\(1+r\)</span>, no <span class="math notranslate nohighlight">\(k_i\)</span> is larger than before.</p>
+<p>If <span class="math notranslate nohighlight">\(k_i&gt;0\)</span>, then <span class="math notranslate nohighlight">\(\nu_i=0\)</span>. This is the first condition. If <span class="math notranslate nohighlight">\(k_i=0\)</span>, then <span class="math notranslate nohighlight">\(\nu_i\ge0\)</span> gives the second.</p>
+<p><strong>Step 2: each project’s size.</strong> Write <span class="math notranslate nohighlight">\(\rho=(1+r)(1+\lambda)\)</span>. Since <span class="math notranslate nohighlight">\(f_i'\)</span> is strictly decreasing, each <span class="math notranslate nohighlight">\(\rho\)</span> gives exactly one size <span class="math notranslate nohighlight">\(k_i(\rho)\)</span>. It is continuous and falls as <span class="math notranslate nohighlight">\(\rho\)</span> rises. It is zero when <span class="math notranslate nohighlight">\(\rho\ge f_i'(0)\)</span>.</p>
+<p><strong>Step 3: the budget.</strong> Let <span class="math notranslate nohighlight">\(\lambda=0\)</span>. If the sizes add up to at most <span class="math notranslate nohighlight">\(B\)</span>, all the conditions hold. This is case (a). If they add up to more than <span class="math notranslate nohighlight">\(B\)</span>, raise <span class="math notranslate nohighlight">\(\lambda\)</span>. The total falls continuously towards zero, so at some <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> it equals <span class="math notranslate nohighlight">\(B\)</span>. Complementary slackness then holds, which is case (b). Since <span class="math notranslate nohighlight">\(\rho\)</span> is higher than <span class="math notranslate nohighlight">\(1+r\)</span>, no <span class="math notranslate nohighlight">\(k_i\)</span> is larger than before.</p>
 <p><strong>Step 4: it is a maximum.</strong> The objective is concave and the constraints are linear, so <a class="reference internal" href="../ch3/math.html#thm-ha-kt">Theorem 4.3</a> applies.</p>
 </div>
 <div class="proof example admonition" id="ex-fi-ration">
@@ -660,7 +660,7 @@ f_i'(k_i)=(1+r)(1+\lambda)\ \text{ if }k_i&gt;0,\qquad f_i'(0)\le(1+r)(1+\lambda
 </section>
 <section id="capital-and-labour-together">
 <span id="sec-fi-two"></span><h2><span class="section-number">2.10.3. </span>Capital and labour together<a class="headerlink" href="#capital-and-labour-together" title="Link to this heading">#</a></h2>
-<p>So far <span class="math notranslate nohighlight">\(R(K)\)</span> has hidden the firm’s other choices. We now add labour, as in ECON 20501, and ask what happens to employment when capital becomes more expensive.</p>
+<p>So far <span class="math notranslate nohighlight">\(R(K)\)</span> has hidden the firm’s other choices. We now add labour, as in ECON 20501. We ask what happens to employment when capital becomes more expensive.</p>
 <div class="proof assumption admonition" id="as-fi-two">
 <p class="admonition-title"><span class="caption-number">Assumption 2.5 </span> (Two inputs)</p>
 <section class="assumption-content" id="proof-content">
@@ -683,7 +683,7 @@ f_i'(k_i)=(1+r)(1+\lambda)\ \text{ if }k_i&gt;0,\qquad f_i'(0)\le(1+r)(1+\lambda
 </div>
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-two">Proposition 2.10</a></p>
-<p><strong>Step 1: the first-order conditions.</strong> The firm maximises <span class="math notranslate nohighlight">\(F(K,L)-cK-wL\)</span>. The Hessian matrix is that of <span class="math notranslate nohighlight">\(F\)</span>, which is negative definite, so the solution of <span class="math notranslate nohighlight">\(F_K=c\)</span> and <span class="math notranslate nohighlight">\(F_L=w\)</span> is the unique maximum.</p>
+<p><strong>Step 1: the first-order conditions.</strong> The firm maximises <span class="math notranslate nohighlight">\(F(K,L)-cK-wL\)</span>. The Hessian matrix is that of <span class="math notranslate nohighlight">\(F\)</span>, which is negative definite. The solution of <span class="math notranslate nohighlight">\(F_K=c\)</span> and <span class="math notranslate nohighlight">\(F_L=w\)</span> is therefore the unique maximum.</p>
 <p><strong>Step 2: differentiate both.</strong> When <span class="math notranslate nohighlight">\(c\)</span> changes and <span class="math notranslate nohighlight">\(w\)</span> does not,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -699,7 +699,7 @@ F_{KK}\,\frac{\partial K^*}{\partial c}+F_{KL}\,\frac{\partial L^*}{\partial c}&
 \left|\frac{F_{LL}}{D}\right|\ \ge\ \frac1{|F_{KK}|} .
 \]</div>
 </div>
-<p><strong>Interpretation.</strong> The sign of the effect on employment is the sign of <span class="math notranslate nohighlight">\(-F_{KL}\)</span>. If more capital makes workers more productive, then <span class="math notranslate nohighlight">\(F_{KL}&gt;0\)</span>, and a higher user cost reduces employment as well. Vans and drivers are an example. If machines do the work that people did, then <span class="math notranslate nohighlight">\(F_{KL}\)</span> may be negative, and employment rises when capital becomes more expensive. So economic theory does not tell us whether cheap capital is good for workers. It tells us what to measure. The last part of the proposition says that a firm responds more when it has time to adjust everything.</p>
+<p><strong>Interpretation.</strong> The sign of the effect on employment is the sign of <span class="math notranslate nohighlight">\(-F_{KL}\)</span>. If more capital makes workers more productive, then <span class="math notranslate nohighlight">\(F_{KL}&gt;0\)</span>. A higher user cost then reduces employment as well. Vans and drivers are an example. If machines do the work that people did, then <span class="math notranslate nohighlight">\(F_{KL}\)</span> may be negative. Employment then rises when capital becomes more expensive. So economic theory does not tell us whether cheap capital is good for workers. It tells us what to measure. The last part of the proposition says that a firm responds more when it has time to adjust everything.</p>
 <div class="proof example admonition" id="ex-fi-two">
 <p class="admonition-title"><span class="caption-number">Example 2.7 </span> (Cobb–Douglas)</p>
 <section class="example-content" id="proof-content">
@@ -712,7 +712,7 @@ F_{KK}\,\frac{\partial K^*}{\partial c}+F_{KL}\,\frac{\partial L^*}{\partial c}&
 <div class="proof proposition admonition" id="prop-fi-path">
 <p class="admonition-title"><span class="caption-number">Proposition 2.11 </span> (The path of capital)</p>
 <section class="proposition-content" id="proof-content">
-<p>Suppose that every unit of capital earns <span class="math notranslate nohighlight">\(m\)</span> a year for ever, so that <span class="math notranslate nohighlight">\(q=m/\big(p(r+d)\big)\)</span> does not change, and let <span class="math notranslate nohighlight">\(q&gt;1\)</span> and <span class="math notranslate nohighlight">\(0&lt;d&lt;1\)</span>. Then investment is <span class="math notranslate nohighlight">\(I=p(q-1)/\phi\)</span> in every year, and</p>
+<p>Suppose that every unit of capital earns <span class="math notranslate nohighlight">\(m\)</span> a year for ever. Then <span class="math notranslate nohighlight">\(q=m/\big(p(r+d)\big)\)</span> does not change. Let <span class="math notranslate nohighlight">\(q&gt;1\)</span> and <span class="math notranslate nohighlight">\(0&lt;d&lt;1\)</span>. Then investment is <span class="math notranslate nohighlight">\(I=p(q-1)/\phi\)</span> in every year, and</p>
 <div class="math notranslate nohighlight">
 \[
 K_t=\bar K+(1-d)^t\,(K_0-\bar K),\qquad\bar K=\frac Id .
@@ -721,8 +721,9 @@ K_t=\bar K+(1-d)^t\,(K_0-\bar K),\qquad\bar K=\frac Id .
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-path">Proposition 2.11</a></p>
-<p><strong>Step 1: the difference equation.</strong> By <a class="reference internal" href="invest.html#prop-fi-q">Proposition 2.5</a>, <span class="math notranslate nohighlight">\(I\)</span> is the same in every year, so <span class="math notranslate nohighlight">\(K_{t+1}=(1-d)K_t+I\)</span>. This is a linear first-order difference equation with constant coefficients.</p>
-<p><strong>Step 2: the steady state.</strong> The stock stays the same when <span class="math notranslate nohighlight">\(\bar K=(1-d)\bar K+I\)</span>, that is, <span class="math notranslate nohighlight">\(\bar K=I/d\)</span>.</p>
+<p><strong>Step 1: the difference equation.</strong> By <a class="reference internal" href="invest.html#prop-fi-q">Proposition 2.5</a>, <span class="math notranslate nohighlight">\(I\)</span> is the same in every year. So <span class="math notranslate nohighlight">\(K_{t+1}=(1-d)K_t+I\)</span>. This is a linear first-order difference equation with constant coefficients.</p>
+<p><strong>Step 2: the steady state.</strong> The stock stays the same when <span class="math notranslate nohighlight">\(\bar K=(1-d)\bar K+I\)</span>. This gives <span class="math notranslate nohighlight">\(\bar
+K=I/d\)</span>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Why this step?</p>
 <p>At <span class="math notranslate nohighlight">\(\bar K\)</span> the firm buys exactly what wears out.</p>
@@ -732,7 +733,8 @@ K_t=\bar K+(1-d)^t\,(K_0-\bar K),\qquad\bar K=\frac Id .
 <div class="proof example admonition" id="ex-fi-path">
 <p class="admonition-title"><span class="caption-number">Example 2.8 </span> (A slow adjustment)</p>
 <section class="example-content" id="proof-content">
-<p>Let <span class="math notranslate nohighlight">\(p=1\)</span>, <span class="math notranslate nohighlight">\(d=0.1\)</span>, <span class="math notranslate nohighlight">\(m=0.18\)</span> and <span class="math notranslate nohighlight">\(\phi=0.002\)</span>. At <span class="math notranslate nohighlight">\(r=5\%\)</span>, <span class="math notranslate nohighlight">\(q=0.18/0.15=1.2\)</span>, so <span class="math notranslate nohighlight">\(I=100\)</span> and <span class="math notranslate nohighlight">\(\bar K=1000\)</span>. Let the interest rate rise to <span class="math notranslate nohighlight">\(6\%\)</span>. Then <span class="math notranslate nohighlight">\(q=0.18/0.16=1.125\)</span>, so <span class="math notranslate nohighlight">\(I=62.5\)</span> and <span class="math notranslate nohighlight">\(\bar K=625\)</span>. Investment falls by more than a third at once. The stock of capital falls slowly: half of the distance is covered after <span class="math notranslate nohighlight">\(\ln0.5/\ln0.9\approx6.6\)</span> years.</p>
+<p>Let <span class="math notranslate nohighlight">\(p=1\)</span>, <span class="math notranslate nohighlight">\(d=0.1\)</span>, <span class="math notranslate nohighlight">\(m=0.18\)</span> and <span class="math notranslate nohighlight">\(\phi=0.002\)</span>. At <span class="math notranslate nohighlight">\(r=5\%\)</span> we have <span class="math notranslate nohighlight">\(q=0.18/0.15=1.2\)</span>, so <span class="math notranslate nohighlight">\(I=100\)</span> and <span class="math notranslate nohighlight">\(\bar
+K=1000\)</span>. Let the interest rate rise to <span class="math notranslate nohighlight">\(6\%\)</span>. Then <span class="math notranslate nohighlight">\(q=0.18/0.16=1.125\)</span>, so <span class="math notranslate nohighlight">\(I=62.5\)</span> and <span class="math notranslate nohighlight">\(\bar K=625\)</span>. Investment falls by more than a third at once. The stock of capital falls slowly: half of the distance is covered after <span class="math notranslate nohighlight">\(\ln0.5/\ln0.9\approx6.6\)</span> years.</p>
 </section>
 </div><p><strong>Interpretation.</strong> Investment is a flow and capital is a stock. A change in the interest rate moves the flow immediately, but the stock only over many years. So the full effect of a change in interest rates on what an economy can produce is seen long after the change itself. In your macroeconomics course the same equation describes the growth of a whole economy.</p>
 </section>
@@ -741,7 +743,7 @@ K_t=\bar K+(1-d)^t\,(K_0-\bar K),\qquad\bar K=\frac Id .
 <div class="proof proposition admonition" id="prop-fi-duration">
 <p class="admonition-title"><span class="caption-number">Proposition 2.12 </span> (Sensitivity to the interest rate)</p>
 <section class="proposition-content" id="proof-content">
-<p>Let a project pay <span class="math notranslate nohighlight">\(\pi_t\ge0\)</span> in years <span class="math notranslate nohighlight">\(t=1,\dots,T\)</span>, not all zero, and let <span class="math notranslate nohighlight">\(P(r)=\sum_t\pi_t/(1+r)^t\)</span>. Then</p>
+<p>Let a project pay <span class="math notranslate nohighlight">\(\pi_t\ge0\)</span> in years <span class="math notranslate nohighlight">\(t=1,\dots,T\)</span>, where not all payments are zero. Let <span class="math notranslate nohighlight">\(P(r)=\sum_t\pi_t/(1+r)^t\)</span>. Then</p>
 <div class="math notranslate nohighlight">
 \[
 -\frac{dP}{dr}\cdot\frac{1+r}{P}=\sum_{t=1}^{T}t\,\omega_t,\qquad\omega_t=\frac{\pi_t/(1+r)^t}{P}.
@@ -752,7 +754,7 @@ K_t=\bar K+(1-d)^t\,(K_0-\bar K),\qquad\bar K=\frac Id .
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fi-duration">Proposition 2.12</a></p>
 <p>Differentiate each term: <span class="math notranslate nohighlight">\(\dfrac{d}{dr}\,\pi_t(1+r)^{-t}=-t\,\pi_t(1+r)^{-t-1}\)</span>. Add over <span class="math notranslate nohighlight">\(t\)</span>, and multiply by <span class="math notranslate nohighlight">\(-(1+r)/P\)</span>. The shares <span class="math notranslate nohighlight">\(\omega_t\)</span> are non-negative and add up to one, so the result is an average of <span class="math notranslate nohighlight">\(t\)</span>.</p>
 </div>
-<p><strong>Interpretation.</strong> The left side is an elasticity: the percentage fall in present value when <span class="math notranslate nohighlight">\(1+r\)</span> rises by one per cent. For a single payment in one year it is <span class="math notranslate nohighlight">\(1\)</span>, and in thirty years it is <span class="math notranslate nohighlight">\(30\)</span>. For a perpetuity, <span class="math notranslate nohighlight">\(P=C/r\)</span>, and the duration is <span class="math notranslate nohighlight">\((1+r)/r\)</span>, which is <span class="math notranslate nohighlight">\(21\)</span> years at <span class="math notranslate nohighlight">\(r=5\%\)</span>. So a rise in interest rates does most harm to projects whose income is far away, such as bridges and railways. This is also why the prices of long-term government bonds move so much when interest rates change.</p>
+<p><strong>Interpretation.</strong> The left side is an elasticity: the percentage fall in present value when <span class="math notranslate nohighlight">\(1+r\)</span> rises by one per cent. For a single payment in one year it is <span class="math notranslate nohighlight">\(1\)</span>, and in thirty years it is <span class="math notranslate nohighlight">\(30\)</span>. For a perpetuity, <span class="math notranslate nohighlight">\(P=C/r\)</span> and the duration is <span class="math notranslate nohighlight">\((1+r)/r\)</span>. This is <span class="math notranslate nohighlight">\(21\)</span> years at <span class="math notranslate nohighlight">\(r=5\%\)</span>. So a rise in interest rates does most harm to projects whose income is far away, such as bridges and railways. This is also why the prices of long-term government bonds move so much when interest rates change.</p>
 </section>
 <section id="what-the-mathematics-adds">
 <h2><span class="section-number">2.10.6. </span>What the mathematics adds<a class="headerlink" href="#what-the-mathematics-adds" title="Link to this heading">#</a></h2>

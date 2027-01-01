@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch5/model';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -479,10 +479,10 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="the-model">
 <span id="sec-sg-model"></span><h1><span class="section-number">6.2. </span>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h1>
-<p>This section turns the certificate example into a model. We state each assumption, say what it means, and note where it will be used.</p>
+<p>This section turns the certificate example into a model. We state each assumption and say what it means. We also note where it will be used.</p>
 <section id="the-setting">
 <h2><span class="section-number">6.2.1. </span>The setting<a class="headerlink" href="#the-setting" title="Link to this heading">#</a></h2>
-<p>An applicant for a job is more or less able, and only the applicant knows which. We call the applicant the <em>worker</em>. The worker chooses how demanding a course to take, which we measure by the hours of study that it needs. Study takes time and trouble, and more so for a less able worker. We assume that it does not make the worker any better at this job. Two employers, whom we call <em>firms</em>, see the certificate and compete for the worker by offering wages. The worker takes the better offer.</p>
+<p>An applicant for a job is more or less able, and only the applicant knows which. We call the applicant the <em>worker</em>. The worker chooses how demanding a course to take, which we measure by the hours of study that it needs. Study takes time and trouble, and more so for a less able worker. We assume that it does not make the worker any better at this job. There are two employers, whom we call <em>firms</em>. They see the certificate and compete for the worker by offering wages. The worker takes the better offer.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>In the example</p></th>
@@ -535,7 +535,7 @@
 <div class="proof assumption admonition" id="as-sg-cost">
 <p class="admonition-title"><span class="caption-number">Assumption 6.2 </span> (Signal cost)</p>
 <section class="assumption-content" id="proof-content">
-<p>For each <span class="math notranslate nohighlight">\(\theta\)</span>, <span class="math notranslate nohighlight">\(c(\cdot\,;\theta)\)</span> is continuous and strictly increasing, with <span class="math notranslate nohighlight">\(c(0;\theta)=0\)</span> and <span class="math notranslate nohighlight">\(c(a;\theta)\to\infty\)</span> as <span class="math notranslate nohighlight">\(a\to\infty\)</span>.</p>
+<p>For each <span class="math notranslate nohighlight">\(\theta\)</span>, the function <span class="math notranslate nohighlight">\(c(\cdot\,;\theta)\)</span> is continuous and strictly increasing. It satisfies <span class="math notranslate nohighlight">\(c(0;\theta)=0\)</span> and <span class="math notranslate nohighlight">\(c(a;\theta)\to\infty\)</span> as <span class="math notranslate nohighlight">\(a\to\infty\)</span>.</p>
 </section>
 </div><div class="proof assumption admonition" id="as-sg-sc">
 <p class="admonition-title"><span class="caption-number">Assumption 6.3 </span> (Single crossing; Spence–Mirrlees)</p>
@@ -552,7 +552,7 @@ c(a;\theta_l)-c(a';\theta_l)\ &gt;\ c(a;\theta_h)-c(a';\theta_h).
 <section class="assumption-content" id="proof-content">
 <p>The signal does not affect productivity: a type-<span class="math notranslate nohighlight">\(\theta\)</span> worker produces <span class="math notranslate nohighlight">\(\theta\)</span> whatever <span class="math notranslate nohighlight">\(a\)</span> she chose.</p>
 </section>
-</div><p><strong>Interpretation of the costs.</strong> <a class="reference internal" href="#as-sg-cost">Assumption 6.2</a> says that study is unpleasant, that doing nothing is free, and that no amount of money could persuade anyone to study without limit. We use the last part only to be sure that certain thresholds exist.</p>
+</div><p><strong>Interpretation of the costs.</strong> <a class="reference internal" href="#as-sg-cost">Assumption 6.2</a> says that study is unpleasant and that doing nothing is free. It also says that no amount of money could persuade anyone to study without limit. We use the last part only to be sure that certain thresholds exist.</p>
 <p><strong>Interpretation of single crossing.</strong> Suppose that a worker takes a longer course, and studies for <span class="math notranslate nohighlight">\(a\)</span> hours instead of <span class="math notranslate nohighlight">\(a'\)</span>. The left side is what the extra study costs the low type, and the right side is what it costs the high type. The assumption says that the low type always finds the extra study more trouble. When costs are differentiable, this means that the <em>marginal</em> cost of study is lower for the high type. It is a statement about differences, because a choice between two courses depends on the difference between their costs. The name comes from the picture. In the plane of signal and wage, an indifference curve of the low type and one of the high type cross only once (<a class="reference internal" href="sep.html#fig-sg-ic"><span class="std std-numref">Fig. 6.1</span></a>). To the right of the crossing, there are offers that the high type would accept and the low type would refuse.</p>
 <p><strong>Interpretation of the unproductive signal.</strong> The certificate does not make anyone better at the job. We assume this to isolate one question: can an action be rewarded <em>only</em> because of what it reveals? If the signal also raised productivity, we could not tell the two reasons apart.</p>
 </section>
@@ -569,7 +569,7 @@ c(a;\theta_l)-c(a';\theta_l)\ &gt;\ c(a;\theta_h)-c(a';\theta_h).
 <section class="assumption-content" id="proof-content">
 <p>Both firms see <span class="math notranslate nohighlight">\(a\)</span>. They then offer wages <span class="math notranslate nohighlight">\(w_1,w_2\ge0\)</span> at the same time. The worker accepts the higher offer, and chooses each firm with probability <span class="math notranslate nohighlight">\(\frac12\)</span> if the offers are equal.</p>
 </section>
-</div><p><strong>Interpretation.</strong> Competition is what turns a belief into a wage. With a single employer, the worker would be offered as little as she would accept, whatever the employer thought of her. Nobody would then study for a certificate. Two firms are enough.</p>
+</div><p><strong>Interpretation.</strong> Competition is what turns a belief into a wage. A single employer would offer the worker as little as she would accept. This would be true whatever the employer thought of her. Nobody would then study for a certificate. Two firms are enough.</p>
 </section>
 <section id="timing">
 <h2><span class="section-number">6.2.5. </span>Timing<a class="headerlink" href="#timing" title="Link to this heading">#</a></h2>
@@ -578,16 +578,16 @@ c(a;\theta_l)-c(a';\theta_l)\ &gt;\ c(a;\theta_h)-c(a';\theta_h).
 </section>
 <section id="strategies-beliefs-and-equilibrium">
 <h2><span class="section-number">6.2.6. </span>Strategies, beliefs and equilibrium<a class="headerlink" href="#strategies-beliefs-and-equilibrium" title="Link to this heading">#</a></h2>
-<p>A <em>strategy for the worker</em> is a signal for each type, <span class="math notranslate nohighlight">\(a(\theta)\)</span>, and a rule for accepting offers. A <em>strategy for firm <span class="math notranslate nohighlight">\(i\)</span></em> is a wage schedule <span class="math notranslate nohighlight">\(w_i(a)\)</span>: a wage offer for every signal it might observe. A <em>belief system</em> <span class="math notranslate nohighlight">\(\mu(a)\coloneqq\mu(\theta_h\mid a)\)</span> gives the probability firms assign to the high type after seeing <span class="math notranslate nohighlight">\(a\)</span>.</p>
+<p>A <em>strategy for the worker</em> is a signal <span class="math notranslate nohighlight">\(a(\theta)\)</span> for each type and a rule for accepting offers. A <em>strategy for firm <span class="math notranslate nohighlight">\(i\)</span></em> is a wage schedule <span class="math notranslate nohighlight">\(w_i(a)\)</span>: a wage offer for every signal it might observe. A <em>belief system</em> <span class="math notranslate nohighlight">\(\mu(a)\coloneqq\mu(\theta_h\mid a)\)</span> gives the probability firms assign to the high type after seeing <span class="math notranslate nohighlight">\(a\)</span>.</p>
 <div class="proof definition admonition" id="def-sg-pbe">
 <p class="admonition-title"><span class="caption-number">Definition 6.2 </span> (Perfect Bayesian equilibrium)</p>
 <section class="definition-content" id="proof-content">
 <p>A <em>perfect Bayesian equilibrium</em> (PBE) consists of signals <span class="math notranslate nohighlight">\(a^*(\theta)\)</span>, wage schedules <span class="math notranslate nohighlight">\(w_1^*(a),w_2^*(a)\)</span>, acceptance decisions and beliefs <span class="math notranslate nohighlight">\(\mu^*(a)\)</span> such that:</p>
 <ul class="simple">
 <li><p><strong>(a)</strong> each type chooses <span class="math notranslate nohighlight">\(a^*(\theta)\)</span> to maximise <span class="math notranslate nohighlight">\(\max_iw^*_i(a)-c(a;\theta)\)</span>, given the wage schedules;</p></li>
-<li><p><strong>(b)</strong> after each <span class="math notranslate nohighlight">\(a\)</span>, each firm’s offer maximises its expected profit given the belief <span class="math notranslate nohighlight">\(\mu^*(a)\)</span> and the other firm’s offer, and both firms hold the same belief;</p></li>
-<li><p><strong>(c)</strong> after each <span class="math notranslate nohighlight">\(a\)</span> and pair of offers, the worker accepts the higher one (if they are equal, each firm with probability <span class="math notranslate nohighlight">\(\tfrac12\)</span>);</p></li>
-<li><p><strong>(d)</strong> beliefs follow Bayes’ rule whenever <span class="math notranslate nohighlight">\(a\)</span> is chosen by some type with positive probability; after other signals they are arbitrary.</p></li>
+<li><p><strong>(b)</strong> after each <span class="math notranslate nohighlight">\(a\)</span>, both firms hold the same belief <span class="math notranslate nohighlight">\(\mu^*(a)\)</span>, and each firm’s offer maximises its expected profit given this belief and the other firm’s offer;</p></li>
+<li><p><strong>(c)</strong> after each <span class="math notranslate nohighlight">\(a\)</span> and pair of offers, the worker accepts the higher one. If they are equal, she accepts each with probability <span class="math notranslate nohighlight">\(\tfrac12\)</span>;</p></li>
+<li><p><strong>(d)</strong> beliefs follow Bayes’ rule whenever <span class="math notranslate nohighlight">\(a\)</span> is chosen by some type with positive probability. After other signals they are arbitrary.</p></li>
 </ul>
 </section>
 </div><p>An equilibrium is <em>separating</em> if <span class="math notranslate nohighlight">\(a^*(\theta_h)\ne a^*(\theta_l)\)</span> and <em>pooling</em> if <span class="math notranslate nohighlight">\(a^*(\theta_h)=a^*(\theta_l)\)</span>.</p>
@@ -672,7 +672,7 @@ c(a;\theta_l)-c(a';\theta_l)\ &gt;\ c(a;\theta_h)-c(a';\theta_h).
 <div class="proof example admonition" id="ex-sg-run">
 <p class="admonition-title"><span class="caption-number">Example 6.1 </span> (A certificate for a short job)</p>
 <section class="example-content" id="proof-content">
-<p>A firm needs a small piece of work. It is worth £20 to the firm if the low type does it and £38 if the high type does it, so <span class="math notranslate nohighlight">\(\theta_l=20\)</span>, <span class="math notranslate nohighlight">\(\theta_h=38\)</span> and <span class="math notranslate nohighlight">\(\Delta=18\)</span>. Half of all applicants are able, so <span class="math notranslate nohighlight">\(\mu_0=\frac12\)</span> and <span class="math notranslate nohighlight">\(\bar\theta=29\)</span>. The signal <span class="math notranslate nohighlight">\(a\)</span> is the number of hours of study that the certificate requires, and it costs</p>
+<p>A firm needs a small piece of work. It is worth £20 to the firm if the low type does it and £38 if the high type does it. So <span class="math notranslate nohighlight">\(\theta_l=20\)</span>, <span class="math notranslate nohighlight">\(\theta_h=38\)</span> and <span class="math notranslate nohighlight">\(\Delta=18\)</span>. Half of all applicants are able, so <span class="math notranslate nohighlight">\(\mu_0=\frac12\)</span> and <span class="math notranslate nohighlight">\(\bar\theta=29\)</span>. The signal <span class="math notranslate nohighlight">\(a\)</span> is the number of hours of study that the certificate requires, and it costs</p>
 <div class="math notranslate nohighlight">
 \[
 c(a;\theta_l)=2a^2,\qquad c(a;\theta_h)=a^2 .

@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch4/both';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -475,7 +475,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="hidden-information-and-hidden-action-together">
 <span id="sec-ad-both"></span><h1><span class="section-number">5.8. </span>Hidden information and hidden action together<a class="headerlink" href="#hidden-information-and-hidden-action-together" title="Link to this heading">#</a></h1>
 <p>In this section we turn to private health insurance, which is the example in the lecture. Here hidden information and hidden action are both likely, and there are good data on both. In the model, a high <span class="math notranslate nohighlight">\(\theta\)</span> now means that a person expects to use <em>little</em> care.</p>
-<p>Insured people use more care than people who are not insured. We can now give two reasons for this. The first is <em>adverse selection</em>: people who expect to use more care are more likely to buy insurance. The second is <em>moral hazard</em>, the subject of <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a>. When care is paid for, or is quicker to obtain, people use more of it. The first difference exists before the insurance is bought, and the second arises after it. Both can be present in the same market, and a policy that helps with one may do nothing for the other. So we need to know how to tell them apart.</p>
+<p>Insured people use more care than people who are not insured. We can now give two reasons for this. The first is <em>adverse selection</em>: people who expect to use more care are more likely to buy insurance. The second is <em>moral hazard</em>, the subject of <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a>. People use more care when it is paid for or is quicker to obtain. The first difference exists before the insurance is bought, and the second arises after it. Both can be present in the same market, and a policy that helps with one may do nothing for the other. So we need to know how to tell them apart.</p>
 <section id="why-a-simple-comparison-is-not-enough">
 <h2><span class="section-number">5.8.1. </span>Why a simple comparison is not enough<a class="headerlink" href="#why-a-simple-comparison-is-not-enough" title="Link to this heading">#</a></h2>
 <p>Let <span class="math notranslate nohighlight">\(n_i\)</span> be the care that person <span class="math notranslate nohighlight">\(i\)</span> would use without insurance, and suppose that insurance adds the same amount <span class="math notranslate nohighlight">\(m\ge0\)</span> to everybody’s use. Then person <span class="math notranslate nohighlight">\(i\)</span> uses <span class="math notranslate nohighlight">\(n_i+m\)</span> if insured and <span class="math notranslate nohighlight">\(n_i\)</span> if not. Adverse selection concerns who has a high <span class="math notranslate nohighlight">\(n_i\)</span>, and moral hazard is <span class="math notranslate nohighlight">\(m\)</span>.</p>
@@ -529,7 +529,7 @@
 </tbody>
 </table>
 </div>
-<p>The UK study adds one more comparison. People who had bought insurance were 2.4 points more likely to have been in hospital than people with the NHS alone. So people who had been given insurance went to hospital about as often as people with none. For hospital stays in the UK, insurance itself seems to change little, and selection explains the difference. In Oregon the people in the lottery had no insurance before, and gaining it changed what they did. The two problems can therefore have very different sizes in different places.</p>
+<p>The UK study adds one more comparison. People who had bought insurance were 2.4 points more likely to have been in hospital than people with the NHS alone. So people who had been given insurance went to hospital about as often as people with none. For hospital stays in the UK, insurance itself seems to change little. Selection explains the difference. In Oregon the people in the lottery had no insurance before, and gaining it changed what they did. The two problems can therefore have very different sizes in different places.</p>
 <p>A caution is needed. More care is not always wasted care. In Oregon, those who gained insurance also reported better health. Economists call the extra use <em>moral hazard</em> whether or not it is good for the patient. It is a loss only to the extent that the care is worth less than it costs.</p>
 </section>
 <section id="how-moral-hazard-changes-the-market">
@@ -547,7 +547,7 @@
 <ul class="simple">
 <li><p><strong>(a)</strong> If <span class="math notranslate nohighlight">\(k&lt;2+2(1-\beta)m\)</span>, nobody is insured.</p></li>
 <li><p><strong>(b)</strong> If <span class="math notranslate nohighlight">\(k\ge2+2(1-\beta)m\)</span>, everybody is insured.</p></li>
-<li><p><strong>(c)</strong> If everybody must be insured, there is no adverse selection, and total surplus is <span class="math notranslate nohighlight">\((k-1)/2-(1-\beta)m\)</span> per person.</p></li>
+<li><p><strong>(c)</strong> If everybody must be insured, there is no adverse selection. Total surplus is <span class="math notranslate nohighlight">\((k-1)/2-(1-\beta)m\)</span> per person.</p></li>
 </ul>
 </section>
 </div><div class="dropdown tip admonition">
@@ -556,18 +556,18 @@
 </div>
 <div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-ad-mh">Proposition 5.10</a></p>
-<p><strong>Step 1: who buys.</strong> At premium <span class="math notranslate nohighlight">\(P\)</span>, person <span class="math notranslate nohighlight">\(\theta\)</span> buys if and only if <span class="math notranslate nohighlight">\(\theta\le c\)</span>, where <span class="math notranslate nohighlight">\(c=A+\beta m-P\)</span>.</p>
-<p><strong>Step 2: what those who buy cost.</strong> If <span class="math notranslate nohighlight">\(0&lt;c\le1\)</span>, the average quality of those who buy is <span class="math notranslate nohighlight">\(c/2\)</span>, and their average cost is <span class="math notranslate nohighlight">\(A-kc/2+m\)</span>. The insurer does not lose money if <span class="math notranslate nohighlight">\(P\ge A-kc/2+m\)</span>. Substituting <span class="math notranslate nohighlight">\(P=A+\beta m-c\)</span> and cancelling <span class="math notranslate nohighlight">\(A\)</span>, this becomes</p>
+<p><strong>Step 1: who buys.</strong> At premium <span class="math notranslate nohighlight">\(P\)</span>, person <span class="math notranslate nohighlight">\(\theta\)</span> buys if and only if <span class="math notranslate nohighlight">\(\theta\le c\)</span>. Here <span class="math notranslate nohighlight">\(c=A+\beta m-P\)</span>.</p>
+<p><strong>Step 2: what those who buy cost.</strong> If <span class="math notranslate nohighlight">\(0&lt;c\le1\)</span>, the average quality of those who buy is <span class="math notranslate nohighlight">\(c/2\)</span>. Their average cost is <span class="math notranslate nohighlight">\(A-kc/2+m\)</span>. The insurer does not lose money if <span class="math notranslate nohighlight">\(P\ge A-kc/2+m\)</span>. Substituting <span class="math notranslate nohighlight">\(P=A+\beta m-c\)</span> and cancelling <span class="math notranslate nohighlight">\(A\)</span>, this becomes</p>
 <div class="math notranslate nohighlight">
 \[
 \Big(\frac k2-1\Big)c\;\ge\;(1-\beta)m .
 \]</div>
-<p><strong>Step 3: when it is possible.</strong> The right side is positive. If <span class="math notranslate nohighlight">\(k\le2\)</span> the left side is not positive, so no <span class="math notranslate nohighlight">\(c&gt;0\)</span> works. If <span class="math notranslate nohighlight">\(k&gt;2\)</span> the left side is largest at <span class="math notranslate nohighlight">\(c=1\)</span>, so some <span class="math notranslate nohighlight">\(c\)</span> in <span class="math notranslate nohighlight">\((0,1]\)</span> works if and only if <span class="math notranslate nohighlight">\(k/2-1\ge(1-\beta)m\)</span>. If the premium is so low that <span class="math notranslate nohighlight">\(c&gt;1\)</span>, everyone buys and the cost no longer changes, so the insurer would only receive less than at <span class="math notranslate nohighlight">\(c=1\)</span>. This proves (a).</p>
+<p><strong>Step 3: when it is possible.</strong> The right side is positive. If <span class="math notranslate nohighlight">\(k\le2\)</span> the left side is not positive, so no <span class="math notranslate nohighlight">\(c&gt;0\)</span> works. If <span class="math notranslate nohighlight">\(k&gt;2\)</span> the left side is largest at <span class="math notranslate nohighlight">\(c=1\)</span>, so some <span class="math notranslate nohighlight">\(c\)</span> in <span class="math notranslate nohighlight">\((0,1]\)</span> works if and only if <span class="math notranslate nohighlight">\(k/2-1\ge(1-\beta)m\)</span>. If the premium is so low that <span class="math notranslate nohighlight">\(c&gt;1\)</span>, everyone buys and the cost no longer changes. The insurer would then only receive less than at <span class="math notranslate nohighlight">\(c=1\)</span>. This proves (a).</p>
 <p><strong>Step 4: full cover.</strong> If the condition holds, a premium at which everyone buys is acceptable to insurers. Competition lowers the premium to the average cost of everybody. A lower premium would make a loss, so everybody is insured. This proves (b).</p>
 <p><strong>Step 5: a mandate.</strong> If everybody is insured, the average gain is <span class="math notranslate nohighlight">\(\E[(A-\theta+\beta m)-(A-k\theta+m)]=(k-1)/2-(1-\beta)m\)</span>. This proves (c).</p>
 </div>
-<p><strong>Why we prove it in this way.</strong> Moral hazard changes both what insurance costs and what it is worth, so it seems to complicate every step. Writing the problem in terms of <span class="math notranslate nohighlight">\(c\)</span> shows that only the difference, <span class="math notranslate nohighlight">\((1-\beta)m\)</span>, matters. It acts like a tax of that size on each contract.</p>
-<p><strong>Interpretation.</strong> Without moral hazard, trade survives when <span class="math notranslate nohighlight">\(k\ge2\)</span>. The condition is now stricter. Extra use raises the premium for everyone, and the people who leave first are again those who expect to use little care. So the two problems add to each other. Part (c) explains the limits of a mandate. It stops people from leaving, and this removes adverse selection, but insured people still use the extra care. A mandate is worth having only if the average gain from insurance is larger than the waste.</p>
+<p><strong>Why we prove it in this way.</strong> Moral hazard changes both what insurance costs and what it is worth, so it seems to complicate every step. Writing the problem in terms of <span class="math notranslate nohighlight">\(c\)</span> shows that only the difference matters. This difference is <span class="math notranslate nohighlight">\((1-\beta)m\)</span>. It acts like a tax of that size on each contract.</p>
+<p><strong>Interpretation.</strong> Without moral hazard, trade survives when <span class="math notranslate nohighlight">\(k\ge2\)</span>. The condition is now stricter. Extra use raises the premium for everyone, and the people who leave first are again those who expect to use little care. So the two problems add to each other. Part (c) explains the limits of a mandate. It stops people from leaving, and this removes adverse selection. However, insured people still use the extra care. A mandate is worth having only if the average gain from insurance is larger than the waste.</p>
 </section>
 <section id="what-each-theory-leads-us-to-expect">
 <h2><span class="section-number">5.8.4. </span>What each theory leads us to expect<a class="headerlink" href="#what-each-theory-leads-us-to-expect" title="Link to this heading">#</a></h2>
@@ -602,7 +602,7 @@
 </tbody>
 </table>
 </div>
-<p>A remedy for one problem can make the other worse. If patients pay the first £250 of any treatment, they think more carefully before they use care. But people who expect to need a lot of care look for another insurer. If everyone must have full insurance, nobody leaves the market, but nobody has a reason to use less care either. The NHS covers everyone, so there is no adverse selection. Extra use may remain, and waiting lists and referrals by GPs limit it.</p>
+<p>A remedy for one problem can make the other worse. If patients pay the first £250 of any treatment, they think more carefully before they use care. But people who expect to need a lot of care look for another insurer. If everyone must have full insurance, nobody leaves the market. However, nobody has a reason to use less care either. The NHS covers everyone, so there is no adverse selection. Extra use may remain, and waiting lists and referrals by GPs limit it.</p>
 </section>
 </section>
 

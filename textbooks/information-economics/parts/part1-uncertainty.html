@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -70,7 +70,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'parts/part1-uncertainty';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -476,17 +476,17 @@
 <section id="decisions-whose-outcomes-are-not-yours-to-choose">
 <span id="sec-p1-why"></span><h2>Decisions whose outcomes are not yours to choose<a class="headerlink" href="#decisions-whose-outcomes-are-not-yours-to-choose" title="Link to this heading">#</a></h2>
 <p>Almost every economic decision is taken before the facts are in. A farmer plants before the weather is known. A firm hires before it knows how good the worker is. A student chooses a degree before knowing which jobs will exist when she graduates. In each case the decision maker chooses an <em>action</em>. But the outcome depends also on a <em>state of the world</em> that she does not control and does not know.</p>
-<p>Economics before the twentieth century had little to say about such choices beyond “maximise the expected payoff”. Daniel Bernoulli showed in 1738 why that rule cannot be the whole story. Consider a gamble that pays £2 if the first head comes on the first toss, £4 if on the second, £8 if on the third, and so on. It has an infinite expected value, yet nobody would pay more than a few pounds to take part in it. This is the St Petersburg paradox. Bernoulli’s answer was that people care about the <em>utility</em> of money, and that each extra pound is worth less than the one before. Two centuries later von Neumann and Morgenstern (1944) turned the idea into a theory. If a person’s choices among risky options obey a few consistency rules, she behaves <em>as if</em> she maximises the expected value of a utility function. That theory, expected utility, is the foundation of this part and of everything that follows.</p>
+<p>Economics before the twentieth century had little to say about such choices beyond “maximise the expected payoff”. Daniel Bernoulli showed in 1738 why that rule cannot be the whole story. Consider a gamble that depends on when a coin first shows a head. It pays £2 if this happens on the first toss and £4 if it happens on the second. It pays £8 on the third, and so on. It has an infinite expected value, yet nobody would pay more than a few pounds to take part in it. This is the St Petersburg paradox. Bernoulli’s answer was that people care about the <em>utility</em> of money, and that each extra pound is worth less than the one before. Two centuries later von Neumann and Morgenstern (1944) turned the idea into a theory. If a person’s choices among risky options obey a few consistency rules, she behaves <em>as if</em> she maximises the expected value of a utility function. That theory is called expected utility. It is the foundation of this part and of everything that follows.</p>
 </section>
 <section id="risk-and-uncertainty">
 <span id="sec-p1-risk"></span><h2>Risk and uncertainty<a class="headerlink" href="#risk-and-uncertainty" title="Link to this heading">#</a></h2>
-<p>Frank Knight (1921) distinguished <em>risk</em> from <em>uncertainty</em>. With risk, the probabilities of the possible outcomes are known, as with a fair die or an insurance pool with well-understood claim rates. With uncertainty they are not, as with a new technology or a pandemic. This book works throughout with risk in Knight’s sense, and follows modern usage in calling it “choice under uncertainty”. The probabilities may be objective, like those of a die, or subjective, the decision maker’s own beliefs. What matters is that she can state them. She must also update them consistently, by Bayes’ rule, when she learns something new.</p>
+<p>Frank Knight (1921) distinguished <em>risk</em> from <em>uncertainty</em>. With risk, the probabilities of the possible outcomes are known. A fair die is an example, and so is an insurance pool with well-understood claim rates. With uncertainty they are not, as with a new technology or a pandemic. This book works throughout with risk in Knight’s sense, and follows modern usage in calling it “choice under uncertainty”. The probabilities may be objective, like those of a die. They may also be subjective, which means that they are the decision maker’s own beliefs. What matters is that she can state them. When she learns something new, she must also update them consistently by Bayes’ rule.</p>
 </section>
 <section id="three-questions-this-part-answers">
 <span id="sec-p1-questions"></span><h2>Three questions this part answers<a class="headerlink" href="#three-questions-this-part-answers" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p><strong>How should we describe a risky choice?</strong> As a choice among <em>lotteries</em>: probability distributions over outcomes. The decision maker ranks the lotteries, not the outcomes.</p></li>
-<li><p><strong>When can that ranking be summarised by expected utility?</strong> Exactly when it satisfies four axioms: completeness, transitivity, continuity and independence. The utility function is then unique up to positive affine transformations, so differences in utility have meaning.</p></li>
+<li><p><strong>When can that ranking be summarised by expected utility?</strong> It can be summarised in this way exactly when it satisfies four axioms. These are completeness, transitivity, continuity and independence. The utility function is then unique up to positive affine transformations, so differences in utility have meaning.</p></li>
 <li><p><strong>What does the shape of the utility function tell us?</strong> Its curvature measures attitude to risk. Concavity is risk aversion, and the Arrow–Pratt coefficients measure how much. Risk aversion explains why people buy insurance, and how much of it.</p></li>
 </ol>
 </section>
@@ -497,7 +497,7 @@
 <ul class="simple">
 <li><p>In <a class="reference internal" href="../ch3/index.html#ch-ha"><span class="std std-ref">Hidden actions: moral hazard</span></a> (moral hazard), a risk-averse agent’s dislike of risk is what makes incentives costly. The principal must pay a risk premium to make the agent’s pay depend on output. The certainty equivalent and Jensen’s inequality from <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> measure that cost.</p></li>
 <li><p>In <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> and <a class="reference internal" href="../ch5/index.html#ch-sg"><span class="std std-ref">Hidden information: signalling</span></a> (adverse selection and signalling), buyers and employers form beliefs about quality they cannot see. Bayes’ rule from <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a> tells them what to believe after seeing who sells, or which credential a worker holds.</p></li>
-<li><p>Throughout, efficiency is judged in expected-utility terms. Insurance, the last model of <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a>, is the benchmark against which every contract in Part III is compared.</p></li>
+<li><p>Throughout, efficiency is judged in expected-utility terms. Insurance is the last model of <a class="reference internal" href="../ch2/index.html#ch-cu"><span class="std std-ref">Choice under uncertainty</span></a>. It is the benchmark against which every contract in Part III is compared.</p></li>
 </ul>
 </section>
 <section id="how-to-read-this-part">

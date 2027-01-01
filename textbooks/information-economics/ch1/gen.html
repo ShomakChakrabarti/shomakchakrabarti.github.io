@@ -41,7 +41,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=cd343283" />
-    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8e4593ee" />
+    <link rel="stylesheet" type="text/css" href="../_static/ie-theme.css?v=8fb6fc4a" />
     <link rel="stylesheet" type="text/css" href="../_static/slides.css?v=d9a86301" />
     <link rel="stylesheet" type="text/css" href="../_static/protect.css?v=3e74be81" />
   
@@ -72,7 +72,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/gen';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/labs-embed.js?v=ba1653ce"></script>
-    <script src="../_static/text-width.js?v=cdcadc06"></script>
+    <script src="../_static/text-width.js?v=4952e519"></script>
     <script src="../_static/slides.js?v=e6a28245"></script>
     <script src="../_static/protect.js?v=fdd48d41"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -483,14 +483,14 @@
 </div>
 <section id="many-periods">
 <h2><span class="section-number">1.9.1. </span>Many periods<a class="headerlink" href="#many-periods" title="Link to this heading">#</a></h2>
-<p>Suppose that income is <span class="math notranslate nohighlight">\(x_0,\dots,x_T\)</span> and utility is <span class="math notranslate nohighlight">\(\sum_{t=0}^T\delta^tu(c_t)\)</span>. The budget becomes <span class="math notranslate nohighlight">\(\sum_t c_t/(1+r)^t=\sum_t x_t/(1+r)^t\)</span>. The argument of <a class="reference internal" href="saving.html#thm-fm-euler">Theorem 1.1</a> then gives the Euler equation between any two adjacent periods, <span class="math notranslate nohighlight">\(u'(c_t)=\delta(1+r)\,u'(c_{t+1})\)</span>. With <span class="math notranslate nohighlight">\(u=\ln c\)</span>, <span class="math notranslate nohighlight">\(c_t=\big(\delta(1+r)\big)^tc_0\)</span>: consumption grows if and only if <span class="math notranslate nohighlight">\(\delta(1+r)&gt;1\)</span>, whatever the timing of income. This is the core of the permanent income hypothesis.</p>
+<p>Suppose that income is <span class="math notranslate nohighlight">\(x_0,\dots,x_T\)</span> and utility is <span class="math notranslate nohighlight">\(\sum_{t=0}^T\delta^tu(c_t)\)</span>. The budget becomes <span class="math notranslate nohighlight">\(\sum_t c_t/(1+r)^t=\sum_t x_t/(1+r)^t\)</span>. The argument of <a class="reference internal" href="saving.html#thm-fm-euler">Theorem 1.1</a> then gives the Euler equation between any two adjacent periods, <span class="math notranslate nohighlight">\(u'(c_t)=\delta(1+r)\,u'(c_{t+1})\)</span>. With <span class="math notranslate nohighlight">\(u=\ln c\)</span>, we have <span class="math notranslate nohighlight">\(c_t=\big(\delta(1+r)\big)^tc_0\)</span>. Consumption grows if and only if <span class="math notranslate nohighlight">\(\delta(1+r)&gt;1\)</span>, whatever the timing of income. This is the core of the permanent income hypothesis.</p>
 </section>
 <section id="fisher-separation">
 <h2><span class="section-number">1.9.2. </span>Fisher separation<a class="headerlink" href="#fisher-separation" title="Link to this heading">#</a></h2>
 <div class="proof theorem admonition" id="thm-fm-fisher">
 <p class="admonition-title"><span class="caption-number">Theorem 1.3 </span> (Fisher separation)</p>
 <section class="theorem-content" id="proof-content">
-<p>A consumer has income <span class="math notranslate nohighlight">\((x_0,x_1)\)</span>. She can invest <span class="math notranslate nohighlight">\(k\in[0,x_0]\)</span> today in a technology that returns <span class="math notranslate nohighlight">\(f(k)\)</span> tomorrow, with <span class="math notranslate nohighlight">\(f\)</span> increasing and strictly concave. She can also borrow and lend at rate <span class="math notranslate nohighlight">\(r\)</span>. Then her optimal investment maximises <span class="math notranslate nohighlight">\(-k+f(k)/(1+r)\)</span>, the project’s NPV, whatever her preferences.</p>
+<p>A consumer has income <span class="math notranslate nohighlight">\((x_0,x_1)\)</span>. She can invest <span class="math notranslate nohighlight">\(k\in[0,x_0]\)</span> today in a technology that returns <span class="math notranslate nohighlight">\(f(k)\)</span> tomorrow, with <span class="math notranslate nohighlight">\(f\)</span> increasing and strictly concave. She can also borrow and lend at rate <span class="math notranslate nohighlight">\(r\)</span>. Then her optimal investment maximises the project’s NPV, which is <span class="math notranslate nohighlight">\(-k+f(k)/(1+r)\)</span>. This is true whatever her preferences.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#thm-fm-fisher">Theorem 1.3</a></p>
@@ -505,15 +505,15 @@
 </section>
 <section id="borrowing-constraints">
 <h2><span class="section-number">1.9.3. </span>Borrowing constraints<a class="headerlink" href="#borrowing-constraints" title="Link to this heading">#</a></h2>
-<p>If the consumer cannot borrow (<span class="math notranslate nohighlight">\(s_0\ge0\)</span>), the budget line stops at the endowment. A would-be borrower (<a class="reference internal" href="saving.html#prop-fm-lender">Proposition 1.1</a>) then consumes her income, and her Euler equation holds as an inequality, <span class="math notranslate nohighlight">\(u'(x_0)&gt;\delta(1+r)u'(x_1)\)</span>. Students, young households and small firms are the usual examples. Why lenders limit borrowing, rather than raising the rate, is a question about hidden information that <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> answers.</p>
+<p>If the consumer cannot borrow (<span class="math notranslate nohighlight">\(s_0\ge0\)</span>), the budget line stops at the endowment. A would-be borrower (<a class="reference internal" href="saving.html#prop-fm-lender">Proposition 1.1</a>) then consumes her income. Her Euler equation holds as an inequality, namely <span class="math notranslate nohighlight">\(u'(x_0)&gt;\delta(1+r)u'(x_1)\)</span>. Students, young households and small firms are the usual examples. Why do lenders limit borrowing rather than raise the rate? This is a question about hidden information, and <a class="reference internal" href="../ch4/index.html#ch-ad"><span class="std std-ref">Hidden information: adverse selection</span></a> answers it.</p>
 </section>
 <section id="different-rates-for-borrowing-and-lending">
 <h2><span class="section-number">1.9.4. </span>Different rates for borrowing and lending<a class="headerlink" href="#different-rates-for-borrowing-and-lending" title="Link to this heading">#</a></h2>
-<p>In practice a household lends at a lower rate than it borrows at. Let it lend at <span class="math notranslate nohighlight">\(r_L\)</span> and borrow at <span class="math notranslate nohighlight">\(r_B&gt;r_L\)</span>. The budget set is then bounded by two line segments meeting at the endowment: to the left the slope is <span class="math notranslate nohighlight">\(-(1+r_L)\)</span>, to the right <span class="math notranslate nohighlight">\(-(1+r_B)\)</span>. The set is still convex, so the optimum is unique, and three cases arise.</p>
+<p>In practice a household lends at a lower rate than it borrows at. Let it lend at <span class="math notranslate nohighlight">\(r_L\)</span> and borrow at <span class="math notranslate nohighlight">\(r_B&gt;r_L\)</span>. The budget set is then bounded by two line segments meeting at the endowment: to the left the slope is <span class="math notranslate nohighlight">\(-(1+r_L)\)</span>, to the right <span class="math notranslate nohighlight">\(-(1+r_B)\)</span>. The set is still convex, so the optimum is unique. Three cases arise.</p>
 <div class="proof proposition admonition" id="prop-fm-kink">
 <p class="admonition-title"><span class="caption-number">Proposition 1.15 </span> (Three regimes)</p>
 <section class="proposition-content" id="proof-content">
-<p>Let <span class="math notranslate nohighlight">\(M(x)=u'(x_0)/\big(\delta u'(x_1)\big)\)</span> be the slope of the indifference curve at the endowment. The consumer lends if <span class="math notranslate nohighlight">\(M&lt;1+r_L\)</span>, borrows if <span class="math notranslate nohighlight">\(M&gt;1+r_B\)</span>, and consumes her income if <span class="math notranslate nohighlight">\(1+r_L\le M\le1+r_B\)</span>.</p>
+<p>Let <span class="math notranslate nohighlight">\(M(x)=u'(x_0)/\big(\delta u'(x_1)\big)\)</span> be the slope of the indifference curve at the endowment. The consumer lends if <span class="math notranslate nohighlight">\(M&lt;1+r_L\)</span> and borrows if <span class="math notranslate nohighlight">\(M&gt;1+r_B\)</span>. She consumes her income if <span class="math notranslate nohighlight">\(1+r_L\le M\le1+r_B\)</span>.</p>
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fm-kink">Proposition 1.15</a></p>
@@ -523,12 +523,12 @@
 </section>
 <section id="saving-over-the-life-cycle">
 <h2><span class="section-number">1.9.5. </span>Saving over the life cycle<a class="headerlink" href="#saving-over-the-life-cycle" title="Link to this heading">#</a></h2>
-<p>Let a consumer live for <span class="math notranslate nohighlight">\(T+1\)</span> periods, working in the first <span class="math notranslate nohighlight">\(N\)</span> and retired in the rest, with income <span class="math notranslate nohighlight">\(y\)</span> while working and none afterwards. Suppose <span class="math notranslate nohighlight">\(\delta(1+r)=1\)</span>. By the many-period Euler equation, consumption is the same in every period, <span class="math notranslate nohighlight">\(c\)</span>, and the budget gives</p>
+<p>Let a consumer live for <span class="math notranslate nohighlight">\(T+1\)</span> periods. She works in the first <span class="math notranslate nohighlight">\(N\)</span> periods and is retired in the rest. Her income is <span class="math notranslate nohighlight">\(y\)</span> while she works and zero afterwards. Suppose <span class="math notranslate nohighlight">\(\delta(1+r)=1\)</span>. By the many-period Euler equation, consumption is the same in every period. Call it <span class="math notranslate nohighlight">\(c\)</span>. The budget gives</p>
 <div class="math notranslate nohighlight">
 \[
 c\sum_{t=0}^{T}(1+r)^{-t}=y\sum_{t=0}^{N-1}(1+r)^{-t}.
 \]</div>
-<p>During working life she consumes less than she earns, so her assets rise. In retirement she draws them down to zero. The resulting path of wealth, rising and then falling, is the <em>life-cycle hypothesis</em> of Modigliani and Brumberg (1954). It explains why saving rates differ by age, and why a population that is ageing tends to save less.</p>
+<p>During working life she consumes less than she earns, so her assets rise. In retirement she draws them down to zero. The resulting path of wealth rises and then falls. This is the <em>life-cycle hypothesis</em> of Modigliani and Brumberg (1954). It explains why saving rates differ by age, and why a population that is ageing tends to save less.</p>
 </section>
 <section id="the-interest-rate-in-an-economy-without-production">
 <h2><span class="section-number">1.9.6. </span>The interest rate in an economy without production<a class="headerlink" href="#the-interest-rate-in-an-economy-without-production" title="Link to this heading">#</a></h2>
@@ -545,7 +545,7 @@ c\sum_{t=0}^{T}(1+r)^{-t}=y\sum_{t=0}^{N-1}(1+r)^{-t}.
 </section>
 </div><div class="dropdown proof-box admonition">
 <p class="admonition-title">Proof of <a class="reference internal" href="#prop-fm-eqr">Proposition 1.16</a></p>
-<p><strong>Step 1: nobody can lend on balance.</strong> Every consumer is the same. If one wished to lend, all would, and there would be no borrowers. In equilibrium the desired saving of each must therefore be zero.</p>
+<p><strong>Step 1: nobody can lend on balance.</strong> Every consumer is the same. If one wished to lend, all of them would. There would then be no borrowers. In equilibrium the desired saving of each must therefore be zero.</p>
 <p><strong>Step 2: the rate that makes zero saving optimal.</strong> By <a class="reference internal" href="saving.html#prop-fm-lender">Proposition 1.1</a>, a consumer whose endowment is <span class="math notranslate nohighlight">\((X_0,X_1)\)</span> neither lends nor borrows exactly when <span class="math notranslate nohighlight">\(u'(X_0)/(\delta u'(X_1))=1+r\)</span>.</p>
 </div>
 <p><strong>Interpretation.</strong> The interest rate is high when people are impatient (<span class="math notranslate nohighlight">\(\delta\)</span> small). It is also high when the future is expected to be richer than the present (<span class="math notranslate nohighlight">\(X_1&gt;X_0\)</span>) and people dislike uneven consumption (<span class="math notranslate nohighlight">\(\gamma\)</span> large). In the second case everyone would like to borrow against the richer future, and the rate must rise until nobody wishes to. This is why rapidly growing economies tend to have high real interest rates. With production, <a class="reference internal" href="../ch1b/market.html#sec-fi-market"><span class="std std-ref">Investment, saving and the interest rate</span></a> adds the investment of firms to the picture.</p>
